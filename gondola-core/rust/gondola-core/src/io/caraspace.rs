@@ -5,6 +5,8 @@ mod reader;
 pub use reader::CRReader;
 pub mod writer;
 pub use writer::CRWriter;
+pub mod frame_header; 
+pub use frame_header::CRFrameHeader;
 
 pub mod frame;
 pub use frame::{

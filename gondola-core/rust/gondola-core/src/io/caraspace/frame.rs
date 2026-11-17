@@ -16,6 +16,7 @@ pub enum CRFrameObjectType {
   TofPacket        = 10u8,
   TelemetryPacket  = 20u8,
   McTree           = 30u8,
+  CRFrameHeader    = 40u8,
 }
 
 expand_and_test_enum!(CRFrameObjectType, test_crframeobjecttype_repr);
