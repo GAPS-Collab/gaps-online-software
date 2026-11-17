@@ -592,8 +592,15 @@ impl TofHit {
   /// Both peaks are corrected for the attenuation, averaged, and
   /// the Birk's law relation peak = 35.26*E/(1 + 0.021*E) is inverted.
   /// Needs the paddle (set_paddle) for the position along it.
+  ///
+  /// Returns NaN if the paddle length is not set.
   pub fn get_edep(&self) -> f32 {
     let len   = self.paddle_len;
+    // f32::clamp below panics for a NaN bound
+    if !(len > 0.0) {
+      error!("Paddle length {} for paddle {} is not valid, was set_paddle called? Can't calculate edep!", len, self.paddle_id);
+      return f32::NAN;
+    }
     // distance from side A, within the paddle
     let x_a   = self.get_pos().clamp(0.0, len);
     let att   = |p0 : f32, p1 : f32, p2 : f32, dist : f32| {
@@ -1059,6 +1066,17 @@ fn serialization_tofhit() {
     assert_eq!(pos, TofHit::SIZE);
     assert_eq!(data, test);
   }
+}
+
+#[test]
+fn edep_without_paddle_is_nan() {
+  // a hit without set_paddle has a NaN paddle length
+  let h = TofHit::new();
+  assert!(h.paddle_len.is_nan());
+  assert!(h.get_edep().is_nan());
+  let mut h = TofHit::new();
+  h.paddle_len = 0.0;
+  assert!(h.get_edep().is_nan());
 }
 
 #[test]
