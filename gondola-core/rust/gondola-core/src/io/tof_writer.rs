@@ -191,9 +191,7 @@ impl TofPacketWriter {
   }
 }
 
-impl Default for TofPacketWriter {
-  fn default() -> TofPacketWriter {
-    TofPacketWriter::new(String::from(""), FileType::Unknown)
-  }
-}
+// deliberately no Default: there is no sensible default 
+// location to write files to (an empty path would write 
+// into the root directory "/")
 
