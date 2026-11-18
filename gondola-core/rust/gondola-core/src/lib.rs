@@ -336,6 +336,10 @@ fn io_py<'_py>(m: &Bound<'_py, PyModule>) -> PyResult<()> {
 
   m.add_class::<CRFrameObject>()?;
   m.add_class::<CRFrameObjectType>()?;
+  m.add_class::<CRFrameHeader>()?;
+  m.add_class::<CRFileSummary>()?;
+  m.add_class::<CRFrameType>()?;
+  m.add_class::<GapsDataSource>()?;
   m.add_class::<CRFrame>()?;
   m.add_class::<DataSourceKind>()?;
   m.add_class::<CRReader>()?;
