@@ -16,6 +16,54 @@ pub static GENERIC_TELEMETRY_FILE_PATTERN_CAPTURE : &str = r"RAW(?P<utctime>\d{6
 /// The TimeStamp format for Human readable timestamps
 pub static HUMAN_TIMESTAMP_FORMAT : &str = "%y%m%d_%H%M%S%Z"; 
 
+/// Reference time for un-wrapping the 48bit GPS timestamps
+/// (MTB timestamp16/timestamp32, 10ns ticks since the UNIX epoch).
+///
+/// Only the lower 48 bits are transmitted, which wrap every 
+/// 2^48 * 10ns = 32.58 days. The upper bits are chosen such 
+/// that the timestamp is the one closest to this reference. 
+/// Timestamps are therefore only valid within +- 16.29 days
+/// around it.
+///
+/// Value: 2025-12-28 00:00:00 UTC (middle of the 2025/26 flight,
+/// 2025-12-15 - 2026-01-09) -> valid window is 
+/// 2025-12-11 17:03 UTC - 2026-01-13 06:56 UTC 
+///
+/// <div class="warning">This MUST be changed for any data taken outside 
+/// of that window (e.g. the next flight)!</div>
+pub const GPS_TIMESTAMP48_REFERENCE : u64 = 1766880000 * 100_000_000;
+
+/// Expand a 48bit GPS timestamp (10ns ticks) to the full
+/// timestamp since the UNIX epoch, by choosing the 
+/// 2^48 period which is closest to GPS_TIMESTAMP48_REFERENCE
+pub const fn expand_gps_timestamp48(ts48 : u64) -> u64 {
+  const PERIOD : u64 = 1 << 48;
+  let ts48 = ts48 & (PERIOD - 1);
+  let full = (GPS_TIMESTAMP48_REFERENCE & !(PERIOD - 1)) | ts48;
+  if full > GPS_TIMESTAMP48_REFERENCE + PERIOD/2 {
+    full - PERIOD
+  } else if full + PERIOD/2 < GPS_TIMESTAMP48_REFERENCE {
+    full + PERIOD
+  } else {
+    full
+  }
+}
+
+#[test]
+fn expand_gps_timestamp48_flight() {
+  const PERIOD : u64 = 1 << 48;
+  // 2025-12-15 00:00 UTC (before the rollover on 2026-01-06 01:27 UTC)
+  let t0 : u64 = 1765756800 * 100_000_000;
+  assert_eq!(expand_gps_timestamp48(t0 % PERIOD), t0);
+  // 2026-01-09 23:59:59 UTC (after the rollover)
+  let t1 : u64 = 1768003199 * 100_000_000;
+  assert_eq!(expand_gps_timestamp48(t1 % PERIOD), t1);
+  // just before and after the rollover
+  let tr : u64 = 0x274 * PERIOD;
+  assert_eq!(expand_gps_timestamp48((tr - 1) % PERIOD), tr - 1);
+  assert_eq!(expand_gps_timestamp48(tr % PERIOD), tr);
+}
+
 /// Speed of light in the scintillator paddles
 /// (divine number from the TOF team)
 /// This value is in cm/ns

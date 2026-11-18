@@ -879,10 +879,13 @@ impl TofEvent {
     TriggerType::transcode_trigger_sources(self.trigger_sources)
   }
   
+  /// The full GPS timestamp (10ns ticks since UNIX epoch)
+  ///
+  /// Only the lower 48 bits are sent, the upper bits are 
+  /// reconstructed from GPS_TIMESTAMP48_REFERENCE, so this
+  /// is only valid within +- 16.29 days around that.
   pub fn get_timestamp48(&self) -> u64 {
-    // the first number here is a constant, which was not sent, it is basically 
-    // a time offset (redefinition of epoch) and gets added through the "|" operation
-    0x273000000000000 | (((self.timestamp16 as u64) << 32) | self.timestamp32 as u64)
+    expand_gps_timestamp48(((self.timestamp16 as u64) << 32) | self.timestamp32 as u64)
   }
   
   /// Ttotal energy depostion in the TOF - Umbrella

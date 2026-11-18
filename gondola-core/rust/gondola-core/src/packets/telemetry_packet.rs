@@ -293,7 +293,7 @@ impl TelemetryPacket {
     let mut pos = 35usize;
     let ts32 = parse_u32(&self.payload, &mut pos);
     let ts16 = parse_u16(&self.payload, &mut pos);
-    let ts   = 0x273000000000000 | (((ts16 as u64) << 32) | ts32 as u64);
+    let ts   = expand_gps_timestamp48(((ts16 as u64) << 32) | ts32 as u64);
     return Some(Ok(ts));
   }
 
