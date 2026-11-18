@@ -61,6 +61,12 @@ pub struct CRReader {
   pub do_trk_calib     : bool,
   /// TRK subtract CMN 
   pub do_trk_cmn_noise : bool,
+  /// The summaries from the footers of the files, in the 
+  /// same order as filenames (None for files without footer)
+  pub summaries        : Vec<Option<CRFileSummary>>,
+  /// Where the footer starts in each file. Reading of a 
+  /// file stops there, so the footer is not returned as a frame
+  footer_starts        : Vec<Option<u64>>,
 }
 
 
@@ -117,6 +123,8 @@ impl CRReader {
       error!("Unable to read files from {filename_or_directory}. Is this a valid path?");
       return Err(io::Error::new(io::ErrorKind::NotFound, "Unable to find given path!"))
     }
+    // read the footers first, before anything else
+    let (summaries, footer_starts) = Self::read_summaries(&infiles)?;
     let firstfile = infiles[0].clone(); 
     let file = OpenOptions::new().create(false).append(false).read(true).open(&firstfile).expect("Unable to open file {filename}");
     let packet_reader = Self { 
@@ -141,9 +149,103 @@ impl CRReader {
       db_loaded        : db_loaded,
       do_trk_calib     : false,
       do_trk_cmn_noise : false,
+      summaries        : summaries,
+      footer_starts    : footer_starts,
     };
     Ok(packet_reader)
   } 
+
+  /// Read the summary from the footer of a file 
+  ///
+  /// # Returns:
+  ///   * Ok(None)                       : the file does not have a footer
+  ///   * Ok(Some((summary, footer_pos))) : the summary and the position 
+  ///                                       where the footer starts
+  ///   * Err                            : the file has a footer, but it 
+  ///                                       is broken
+  pub fn read_summary(filename : &str) -> Result<Option<(CRFileSummary, u64)>, io::Error> {
+    let broken = |reason : String| {
+      let msg = format!("Broken footer in {}: {}", filename, reason);
+      error!("{}", msg);
+      io::Error::new(io::ErrorKind::InvalidData, msg)
+    };
+    let mut file = File::open(filename)?;
+    let file_len = file.metadata()?.len();
+    if file_len < CRFileSummary::TRAILER_SIZE as u64 {
+      return Ok(None);
+    }
+    let mut trailer = vec![0u8; CRFileSummary::TRAILER_SIZE];
+    file.seek(SeekFrom::End(-(CRFileSummary::TRAILER_SIZE as i64)))?;
+    file.read_exact(&mut trailer)?;
+    if trailer[0..4] != CRFILESUMMARY_MAGIC {
+      // no footer, e.g. an older file
+      return Ok(None);
+    }
+    // from here on, the file claims to have a footer
+    let footer_len = match CRFileSummary::footer_len_from_trailer(&trailer) {
+      None      => return Err(broken(String::from("found the magic bytes, but the trailer is invalid"))),
+      Some(len) => len
+    };
+    if footer_len > file_len {
+      return Err(broken(format!("footer size {} is larger than the file ({} bytes)", footer_len, file_len)));
+    }
+    let footer_pos = file_len - footer_len;
+    let mut footer = vec![0u8; footer_len as usize];
+    file.seek(SeekFrom::Start(footer_pos))?;
+    file.read_exact(&mut footer)?;
+    let mut pos = 0usize;
+    let frame = match CRFrame::from_bytestream(&footer, &mut pos) {
+      Err(err) => return Err(broken(format!("no valid frame at byte {}: {}", footer_pos, err))),
+      Ok(f)    => f
+    };
+    if pos != footer.len() {
+      return Err(broken(format!("the footer frame has {} bytes, expected {}", pos, footer.len())));
+    }
+    let summary = match frame.get::<CRFileSummary>(CRFILESUMMARY_NAME) {
+      Err(err) => return Err(broken(format!("no {} in the footer frame: {}", CRFILESUMMARY_NAME, err))),
+      Ok(s)    => s
+    };
+    if summary.footer_len != footer_len {
+      return Err(broken(format!("footer size in summary ({}) and trailer ({}) differ", summary.footer_len, footer_len)));
+    }
+    Ok(Some((summary, footer_pos)))
+  }
+
+  /// Read the summaries of all files 
+  fn read_summaries(filenames : &Vec<String>) 
+    -> Result<(Vec<Option<CRFileSummary>>, Vec<Option<u64>>), io::Error> {
+    let mut summaries     = Vec::<Option<CRFileSummary>>::with_capacity(filenames.len());
+    let mut footer_starts = Vec::<Option<u64>>::with_capacity(filenames.len());
+    for fname in filenames {
+      match Self::read_summary(fname)? {
+        None => {
+          summaries.push(None);
+          footer_starts.push(None);
+        }
+        Some((summary, footer_pos)) => {
+          summaries.push(Some(summary));
+          footer_starts.push(Some(footer_pos));
+        }
+      }
+    }
+    Ok((summaries, footer_starts))
+  }
+
+  /// Has the reader reached the footer of the current file?
+  fn at_footer(&self) -> bool {
+    match self.footer_starts.get(self.file_idx) {
+      Some(Some(footer_pos)) => self.cursor as u64 >= *footer_pos,
+      _                      => false
+    }
+  }
+
+  /// The summary of the file which is currently read
+  pub fn get_current_summary(&self) -> Option<CRFileSummary> {
+    match self.summaries.get(self.file_idx) {
+      Some(Some(summary)) => Some(summary.clone()),
+      _                   => None
+    }
+  }
     
   #[cfg(feature="database")]
   pub fn set_tracker_calibrations_from_fnames(&mut self,
@@ -236,6 +338,16 @@ impl CRReader {
     bar.set_style   (bar_style);
     bar.set_position(self.file_idx as u64);
     loop {
+      if self.at_footer() {
+        // the footer is not a frame, go to the next file
+        match self.prime_next_file() {
+          None    => break,
+          Some(_) => {
+            bar.set_position(self.file_idx as u64);
+            continue;
+          }
+        }
+      }
       match self.file_reader.read_exact(&mut buffer) {
         Err(err) => {
           debug!("Unable to read from file! {err}");
@@ -328,6 +440,11 @@ impl CRReader {
   
     let mut buffer = [0];
     loop {
+      if self.at_footer() {
+        // the footer is not a frame, go to the next file
+        self.prime_next_file()?;
+        return self.read_next_item();
+      }
       match self.file_reader.read_exact(&mut buffer) {
         Err(err) => {
           debug!("Unable to read from file! {err}");
@@ -522,11 +639,35 @@ impl CRReader {
       }
       Ok(mut reader) => {
         if fnames.len() > 0 {
+          // the summaries have to be read for all given files
+          match Self::read_summaries(&fnames) {
+            Err(err) => return Err(PyValueError::new_err(err.to_string())),
+            Ok((summaries, footer_starts)) => {
+              reader.summaries     = summaries;
+              reader.footer_starts = footer_starts;
+            }
+          }
           reader.filenames = fnames;
         }
         return Ok(reader);
       }
     }
+  }
+
+  /// The summaries from the footers of all files, in the 
+  /// same order as the files (None for files without footer)
+  #[getter]
+  #[pyo3(name="summaries")]
+  fn get_summaries_py(&self) -> Vec<Option<CRFileSummary>> {
+    self.summaries.clone()
+  }
+
+  /// The summary of the file which is currently read 
+  /// (None if it does not have a footer)
+  #[getter]
+  #[pyo3(name="summary")]
+  fn get_current_summary_py(&self) -> Option<CRFileSummary> {
+    self.get_current_summary()
   }
 
   #[pyo3(name="set_tracker_calibrations_from_fnames")]
@@ -583,3 +724,137 @@ impl CRReader {
 
 #[cfg(feature="pybindings")]
 pythonize_display!(CRReader);
+
+//---------------------------------------------------
+
+#[cfg(test)]
+mod tests {
+  use super::*;
+
+  fn event_frame(evid : u32) -> CRFrame {
+    let mut frame   = CRFrame::new();
+    let mut header  = CRFrameHeader::new();
+    header.event_id = evid;
+    header.add_datasource(GapsDataSource::TOFCPU);
+    frame.put(header, CRFRAMEHEADER_NAME);
+    frame.put(TofPacket::new(), "TofPacket");
+    frame
+  }
+
+  /// A file written by CRWriter, with footer
+  fn write_with_footer(dir : &Path, subrun : u64, ts : &str, evids : std::ops::Range<u32>) -> String {
+    let mut wr = CRWriter::new(dir.to_str().unwrap().to_string(), 42, Some(subrun), Some(String::from(ts)), None);
+    for evid in evids {
+      wr.add_frame(&event_frame(evid));
+    }
+    wr.close();
+    wr.file_name.clone()
+  }
+
+  /// A file without footer (as written before there were footers)
+  fn write_without_footer(dir : &Path, subrun : u64, ts : &str, evids : std::ops::Range<u32>) -> String {
+    let fname = format!("{}/Run42_{}.{}.gaps", dir.display(), subrun, ts);
+    let mut bytes = Vec::<u8>::new();
+    for evid in evids {
+      bytes.extend_from_slice(&event_frame(evid).to_bytestream());
+    }
+    fs::write(&fname, bytes).unwrap();
+    fname
+  }
+
+  /// All event ids the reader returns
+  fn read_all(reader : &mut CRReader) -> Vec<u32> {
+    let mut evids = Vec::<u32>::new();
+    while let Some(frame) = reader.read_next_item() {
+      assert!(!frame.has(CRFILESUMMARY_NAME), "the footer must not be returned as a frame");
+      evids.push(frame.get_header().unwrap().event_id);
+    }
+    evids
+  }
+
+  #[test]
+  fn crreader_footer_is_not_a_frame() {
+    let dir    = tempfile::tempdir().unwrap();
+    let fname  = write_with_footer(dir.path(), 0, "231114_221320", 10..20);
+    let mut rd = CRReader::new(fname).unwrap();
+    // the summary is there before anything is read
+    let s = rd.summaries[0].clone().unwrap();
+    assert_eq!((s.n_frames, s.min_evid, s.max_evid), (10, 10, 19));
+    assert_eq!(rd.get_current_summary(), Some(s));
+    assert_eq!(read_all(&mut rd), (10..20).collect::<Vec<u32>>());
+    assert_eq!(rd.count_frames(), 10);
+    // and again after counting (count_frames rewinds)
+    assert_eq!(read_all(&mut rd).len(), 10);
+  }
+
+  #[test]
+  fn crreader_file_without_footer() {
+    let dir    = tempfile::tempdir().unwrap();
+    let fname  = write_without_footer(dir.path(), 0, "231114_221320", 0..5);
+    let mut rd = CRReader::new(fname).unwrap();
+    assert_eq!(rd.summaries, vec![None]);
+    assert_eq!(read_all(&mut rd), vec![0, 1, 2, 3, 4]);
+    assert_eq!(rd.count_frames(), 5);
+  }
+
+  #[test]
+  fn crreader_directory_with_and_without_footers() {
+    let dir = tempfile::tempdir().unwrap();
+    write_without_footer(dir.path(), 0, "231114_221320", 0..3);
+    write_with_footer   (dir.path(), 1, "231114_221321", 3..7);
+    write_without_footer(dir.path(), 2, "231114_221322", 7..9);
+    let mut rd = CRReader::new(dir.path().to_str().unwrap().to_string()).unwrap();
+    assert_eq!(rd.filenames.len(), 3);
+    let has_summary : Vec<bool> = rd.summaries.iter().map(|s| s.is_some()).collect();
+    assert_eq!(has_summary, vec![false, true, false]);
+    assert_eq!(rd.summaries[1].clone().unwrap().n_frames, 4);
+    assert_eq!(read_all(&mut rd), (0..9).collect::<Vec<u32>>());
+    assert_eq!(rd.count_frames(), 9);
+  }
+
+  #[test]
+  fn crreader_skip_ahead_with_footer() {
+    let dir    = tempfile::tempdir().unwrap();
+    let fname  = write_with_footer(dir.path(), 0, "231114_221320", 0..10);
+    let mut rd = CRReader::new(fname).unwrap();
+    rd.skip_ahead = 3;
+    assert_eq!(read_all(&mut rd), (3..10).collect::<Vec<u32>>());
+  }
+
+  #[test]
+  fn crreader_broken_footers() {
+    let dir   = tempfile::tempdir().unwrap();
+    let fname = write_with_footer(dir.path(), 0, "231114_221320", 0..5);
+    let good  = fs::read(&fname).unwrap();
+    let n     = good.len();
+    let footer_len = parse_u64(&good[n - 14..n - 6].to_vec(), &mut 0);
+    let set_len = |bytes : &mut Vec<u8>, len : u64| {
+      bytes[n - 14..n - 6].copy_from_slice(&len.to_le_bytes());
+    };
+    let mut cases = Vec::<(&str, Vec<u8>)>::new();
+    // footer size larger than the file
+    let mut b = good.clone();
+    set_len(&mut b, n as u64 + 1);
+    cases.push(("larger than the file", b));
+    // footer size points to the wrong position
+    let mut b = good.clone();
+    set_len(&mut b, footer_len + 1);
+    cases.push(("no valid frame", b));
+    // magic bytes, but the tails are wrong
+    let mut b = good.clone();
+    b[n - 1] = 0;
+    cases.push(("trailer is invalid", b));
+    // a valid frame, but without the summary in it
+    let mut b = good.clone();
+    let name  = CRFILESUMMARY_NAME.as_bytes();
+    let at    = (n - footer_len as usize..n - name.len()).find(|k| &b[*k..*k + name.len()] == name).unwrap();
+    b[at] = b'g';
+    cases.push(("no file_summary", b));
+    for (reason, bytes) in cases {
+      fs::write(&fname, &bytes).unwrap();
+      let err = CRReader::new(fname.clone()).unwrap_err();
+      let msg = err.to_string();
+      assert!(msg.contains("Broken footer") && msg.contains(&fname) && msg.contains(reason), "{}", msg);
+    }
+  }
+}
