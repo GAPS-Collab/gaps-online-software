@@ -6,6 +6,8 @@ ininterrupted data taking with the same configuration
 
 from dataclasses import dataclass
 from fancy_dataclass import TOMLDataclass
+from .io import get_utc_timestamp_from_unix 
+
 
 @dataclass 
 class RunMeta(TOMLDataclass): 
@@ -25,4 +27,17 @@ class RunMeta(TOMLDataclass):
     n_events       : int   = 0
     avg_rate       : float = 0
 
+    def __repr__(self) -> str: 
+        repr = '<RunMeta:' 
+        repr += f"\n  Run ID               : {self.run_id}" 
+        repr += f"\n  Start [GPS]          : {self.start_gps_time} // {get_utc_timestamp_from_unix(self.start_gps_time)}" 
+        repr += f"\n  Stop  [GPS]          : {self.stop_gps_time} // {get_utc_timestamp_from_unix(self.stop_gps_time)}" 
+        repr += f"\n  Start [GCU]          : {self.start_gcu_time} // {get_utc_timestamp_from_unix(self.start_gcu_time)}"
+        repr += f"\n  Stop  [GCU]          : {self.stop_gcu_time} // {get_utc_timestamp_from_unix(self.stop_gcu_time)}" 
+        repr += f"\n    -> Runtime [h]     : {self.runtime_h:.2}"
+        repr += f"\n  Start/Stop Event ID  : {self.start_event_id} / {self.stop_event_id}"
+        repr += f"\n    -> NEvents {self.n_events}" 
+        repr += f"\n    -> Missing {self.missing_evids}"
+        repr += f"\n  Average rate         : {self.avg_rate:.2}>"
+        return repr        
 
