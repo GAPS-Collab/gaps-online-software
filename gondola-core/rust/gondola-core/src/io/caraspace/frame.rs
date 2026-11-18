@@ -17,6 +17,7 @@ pub enum CRFrameObjectType {
   TelemetryPacket  = 20u8,
   McTree           = 30u8,
   CRFrameHeader    = 40u8,
+  CRFileSummary    = 50u8,
 }
 
 expand_and_test_enum!(CRFrameObjectType, test_crframeobjecttype_repr);
@@ -179,6 +180,9 @@ pub struct CRFrame {
   // number for the writer in case it needs 
   // to write files every x second interval 
   pub timestamp : Option<f64>,
+  // will not get serialized either, the GPS time 
+  // of this frame for the file summary
+  pub gpstime   : Option<f64>,
 }
 
 impl CRFrame {
@@ -195,7 +199,8 @@ impl CRFrame {
       trk_cmn          : Arc::new(HashMap::<u32, TrackerStripCmnNoise>::new()), 
       do_trk_calib     : false,
       subtract_trk_cmn : false,
-      timestamp        : None
+      timestamp        : None,
+      gpstime          : None,
     }
   }
 
@@ -452,18 +457,26 @@ impl Serialization for CRFrame {
       error!("FrameObject does not start with HEAD signature");
       return Err(SerializationError::HeadInvalid {});
     }
+    if stream.len() < *pos + 8 {
+      return Err(SerializationError::StreamTooShort);
+    }
+    // the size is the size of index + bytestorage
     let fr_size   = parse_u64(stream, pos) as usize; 
-    *pos += fr_size as usize;
+    let start     = *pos;
+    if stream.len() < start + fr_size + 2 {
+      return Err(SerializationError::StreamTooShort);
+    }
+    *pos = start + fr_size;
     let tail = parse_u16(stream, pos);
     if Self::TAIL != tail {
       error!("FrameObject does not end with TAIL signature");
       return Err(SerializationError::TailInvalid {});
     }
-    *pos -= fr_size - 2; // wind back
-    let mut frame = CRFrame::new();
-    let size    = parse_u64(stream, pos) as usize;
-    frame.index = Self::parse_index(stream, pos);
-    frame.bytestorage = stream[*pos..*pos + size].to_vec();
+    // pos stays behind the TAIL, read the content from the start
+    let mut frame       = CRFrame::new();
+    let mut content_pos = start;
+    frame.index         = Self::parse_index(stream, &mut content_pos);
+    frame.bytestorage   = stream[content_pos..start + fr_size].to_vec();
     Ok(frame)
   }
   
@@ -774,3 +787,22 @@ impl CRFrame {
 
 #[cfg(feature="pybindings")]
 pythonize!(CRFrame);
+
+#[test]
+#[cfg(feature="random")]
+fn serialize_deserialize_crframe() {
+  for _ in 0..20 {
+    let mut frame = CRFrame::new();
+    frame.put(TofPacket::from_random(), "TofPacket");
+    frame.put(CRFrameHeader::from_random(), "header");
+    let mut stream = frame.to_bytestream();
+    // something after the frame must not be read
+    stream.extend_from_slice(&[1,2,3]);
+    let mut pos = 0;
+    let test    = CRFrame::from_bytestream(&stream, &mut pos).unwrap();
+    assert_eq!(pos, stream.len() - 3);
+    assert_eq!(test.index, frame.index);
+    assert_eq!(test.bytestorage, frame.bytestorage);
+    assert_eq!(test.get::<CRFrameHeader>("header").unwrap(), frame.get::<CRFrameHeader>("header").unwrap());
+  }
+}
