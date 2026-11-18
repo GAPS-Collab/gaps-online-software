@@ -57,6 +57,15 @@ pub enum FileType {
 
 //----------------------------------------------------------
 
+/// Sort files given as (date, time, subrun, filename). 
+///
+/// Files can have the same timestamp (it has only a resolution 
+/// of seconds), then the subrun decides. The file name makes 
+/// the order unique, even if everything else is the same
+fn sort_by_time_and_subrun(entries : &mut Vec<(u32, u32, u64, String)>) {
+  entries.sort_by(|a, b| (a.0, a.1, a.2, &a.3).cmp(&(b.0, b.1, b.2, &b.3)));
+}
+
 /// Get all filenames in the current path sorted by timestamp if available
 /// If the given path is a file and not a directory, return only that 
 /// file instead
@@ -87,22 +96,29 @@ pub fn list_path_contents_sorted(input: &str, pattern: Option<Regex>) -> Result<
             re = _re;
           }
         }
-        let mut entries: Vec<(u32, u32, String)> = fs::read_dir(path)?
+        // the subrun is not part of the (user given) pattern, 
+        // so it is taken from the file name separately
+        let re_subrun = Regex::new(r"Run\d+_(\d+)\.").unwrap();
+        let mut entries: Vec<(u32, u32, u64, String)> = fs::read_dir(path)?
           .filter_map(Result::ok) // Ignore unreadable entries
           .filter_map(|entry| {
-            let filename = format!("{}/{}", path.display(), entry.file_name().into_string().ok()?);
+            let basename = entry.file_name().into_string().ok()?;
+            let filename = format!("{}/{}", path.display(), basename);
             re.captures(&filename.clone()).map(|caps| {
               let date = caps.get(1)?.as_str().parse::<u32>().ok()?;
               let time = caps.get(2)?.as_str().parse::<u32>().ok()?;
-              Some((date, time, filename))
+              // files which don't follow the RunX_Y naming get subrun 0
+              let subrun = re_subrun.captures(&basename)
+                .and_then(|c| c.get(1)?.as_str().parse::<u64>().ok())
+                .unwrap_or(0);
+              Some((date, time, subrun, filename))
             })?
           })
           .collect();
 
-        // Sort by (date, time)
-        entries.sort_by(|a, b| (a.0, a.1).cmp(&(b.0, b.1)));
+        sort_by_time_and_subrun(&mut entries);
         // Return only filenames
-        return Ok(entries.into_iter().map(|(_, _, name)| name).collect());
+        return Ok(entries.into_iter().map(|(_, _, _, name)| name).collect());
       } 
       Err(io::Error::new(io::ErrorKind::Other, "Path exists but is neither a file nor a directory"))
     }
@@ -736,3 +752,39 @@ pub fn apply_diff_to_file_py(compressed_bytes : Vec<u8>, original_file_path: &st
 //  }
 //}
 
+
+#[test]
+fn sort_files_with_the_same_timestamp_by_subrun() {
+  // independent of the order in which the file system lists the files
+  let mut entries = vec![(231114, 221320, 10, String::from("Run42_10")),
+                         (231114, 221320,  2, String::from("Run42_2")),
+                         (231114, 221321,  0, String::from("Run42_0_later")),
+                         (231114, 221320,  1, String::from("Run42_1")),
+                         (231113, 235959,  7, String::from("Run42_7_earlier"))];
+  sort_by_time_and_subrun(&mut entries);
+  let names : Vec<&str> = entries.iter().map(|e| e.3.as_str()).collect();
+  assert_eq!(names, vec!["Run42_7_earlier", "Run42_1", "Run42_2", "Run42_10", "Run42_0_later"]);
+}
+
+#[test]
+fn list_path_contents_sorted_by_subrun() {
+  let dir = tempfile::tempdir().unwrap();
+  // the same timestamp for several subruns, and the 
+  // subruns are sorted as numbers (2 before 10)
+  let names = ["Run42_10.231114_221320.gaps",
+               "Run42_2.231114_221320.gaps",
+               "Run42_1.231114_221320.gaps",
+               "Run42_0.231114_221319.gaps",
+               "Run42_11.231114_221321.gaps",
+               "NotARunFile.txt"];
+  for n in names {
+    fs::write(dir.path().join(n), b"").unwrap();
+  }
+  let files : Vec<String> = list_path_contents_sorted(dir.path().to_str().unwrap(), None).unwrap()
+    .iter().map(|f| Path::new(f).file_name().unwrap().to_str().unwrap().to_string()).collect();
+  assert_eq!(files, vec!["Run42_0.231114_221319.gaps",
+                         "Run42_1.231114_221320.gaps",
+                         "Run42_2.231114_221320.gaps",
+                         "Run42_10.231114_221320.gaps",
+                         "Run42_11.231114_221321.gaps"]);
+}
