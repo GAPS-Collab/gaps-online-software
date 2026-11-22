@@ -688,6 +688,13 @@ impl CRReader {
     self.get_current_filename()
   }
 
+  /// All filenames this reader is primed with 
+  #[getter] 
+  #[pyo3(name="filenames")] 
+  fn get_filenames_py(&self) -> Vec<String> {
+    self.filenames.clone()
+  }
+
   /// Start the reader from the beginning
   /// This is equivalent to a re-initialization
   /// of that reader.
