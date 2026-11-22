@@ -38,7 +38,7 @@ impl TelemetryPacket {
   /// For a packet of any merged event type, retrieve the event id from 
   #[getter]
   #[pyo3(name="event_id")]
-  fn get_eventid_py(&self) -> PyResult<u16> {
+  fn get_eventid_py(&self) -> PyResult<u32> {
     let evid_opt = self.get_eventid();
     match evid_opt {
       Some(evid_res) => {
@@ -234,7 +234,7 @@ impl TelemetryPacket {
   
   /// For a packet of any merged event type, retrieve the event id from 
   /// the TelemetryEvent  
-  pub fn get_eventid(&self) -> Option<Result<u16, SerializationError>> {
+  pub fn get_eventid(&self) -> Option<Result<u32, SerializationError>> {
     if !self.is_event_packet() {
       return None;
     }
@@ -243,7 +243,7 @@ impl TelemetryPacket {
       return Some(Err(SerializationError::StreamTooShort));
     }
     let mut pos   = 10usize;
-    let evid = parse_u16(&self.payload, &mut pos);
+    let evid = parse_u32(&self.payload, &mut pos);
     return Some(Ok(evid));
   }
 
