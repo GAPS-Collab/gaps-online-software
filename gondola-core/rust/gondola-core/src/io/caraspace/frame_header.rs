@@ -110,7 +110,7 @@ impl CRFrameHeader {
   /// it is not added again.
   pub fn add_datasource(&mut self, source : GapsDataSource) {
     if self.data_sources.contains(&source) {
-      warn!("Data source {} is already present in this frame, not adding it again!", source);
+      debug!("Data source {} is already present in this frame, not adding it again!", source);
       return;
     }
     self.data_sources.push(source);
@@ -119,36 +119,27 @@ impl CRFrameHeader {
 
 impl CRFrame {
 
-  /// The CRFrameHeader of this frame, if it has one 
-  /// (stored under CRFRAMEHEADER_NAME)
-  pub fn get_header(&self) -> Option<CRFrameHeader> {
-    if !self.has(CRFRAMEHEADER_NAME) {
-      return None;
-    }
-    match self.get::<CRFrameHeader>(CRFRAMEHEADER_NAME) {
-      Ok(header) => Some(header),
-      Err(err)   => {
-        error!("Unable to decode the CRFrameHeader of this frame! {err}");
-        None
-      }
-    }
-  }
-
-  /// An empty frame only contains a CRFrameHeader. It 
-  /// stands for an event which is missing in the data
-  pub fn is_empty_event(&self) -> bool {
-    self.index.len() == 1 && self.has(CRFRAMEHEADER_NAME)
-  }
 }
 
 #[cfg(feature="pybindings")]
 #[pymethods]
 impl CRFrame {
 
-  /// Add a CRFrameHeader to this frame (stored under "header")
+  /// Add a CRFrameHeader to this frame (stored under "header"). 
+  /// An existing header is replaced.
   #[pyo3(name="put_header")]
   fn put_header_py(&mut self, header : CRFrameHeader) {
-    self.put(header, CRFRAMEHEADER_NAME);
+    self.put_header(header);
+  }
+
+  /// Add a data source to the CRFrameHeader of this frame. 
+  /// Use this when adding packets of a new data source.
+  #[pyo3(name="add_datasource")]
+  fn add_datasource_py(&mut self, source : GapsDataSource) -> PyResult<()> {
+    match self.add_datasource(source) {
+      Ok(_)    => Ok(()),
+      Err(err) => Err(PyKeyError::new_err(format!("Can not add data source {}! {}", source, err)))
+    }
   }
 
   /// The CRFrameHeader of this frame, None if it does not have one
@@ -189,12 +180,12 @@ impl Default for CRFrameHeader {
 impl fmt::Display for CRFrameHeader {
   fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
     let mut repr = format!("<CRFrameHeader (version:{}) [{}]:", self.version, self.frame_type);
-    repr += &(format!("\n  Frame id: {}", self.frame_id));
-    if self.is_event {
-      repr += &(format!("\n  Run/Event id: {}/{}", self.run_id, self.event_id)); 
-    }
+    repr += &(format!("\n  Frame id // Run/Event id: {} // {}/{}", self.frame_id, self.run_id, self.event_id));
+    //if self.is_event {
+    //  repr += &(format!("\n  Run/Event id: {}/{}", self.run_id, self.event_id)); 
+    //}
     if self.data_sources.len() > 0 { 
-      repr += "\n data source : [";
+      repr += "\n  data sources : [";
     }
     for k in &self.data_sources {
       repr += &(format!(" {} ", k));
@@ -454,4 +445,11 @@ mod tests {
       assert!(CRFrameHeader::from_bytestream(&short, &mut 0).is_err());
     }
   }
+
+  fn header_for(evid : u32) -> CRFrameHeader {
+    let mut h  = CRFrameHeader::new();
+    h.event_id = evid;
+    h
+  }
+
 }

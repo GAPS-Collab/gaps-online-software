@@ -318,21 +318,35 @@ impl CRFrame {
   /// # Returns:
   ///   A complete copy of self, without the given object.
   pub fn delete(&self, name : &str) -> Result<CRFrame, SerializationError> {
+    // a copy keeps everything which is not serialized as well
+    // (calibrations, timestamps, ...)
+    let mut new_frame = self.clone();
+    new_frame.remove(name)?;
+    Ok(new_frame)
+  }
+
+  /// Remove a CRFrameObject by this name from the frame (in place)
+  ///
+  /// The bytes of the object are removed as well, all 
+  /// other objects are kept unchanged.
+  pub fn remove(&mut self, name : &str) -> Result<(), SerializationError> {
     if !self.has(name) {
       error!("There is no object with name {} in this frame!", name);
       return Err(SerializationError::ObjectNotFound);
     }
-    let mut new_frame = CRFrame::new();
+    let mut keep = Vec::<(String, CRFrameObject)>::with_capacity(self.index.len());
     for objname in self.index.keys() {
       if objname == name {
         continue;
       }
-      let obj = self.get_fobject(&objname)?;
-      new_frame.put_fobject(obj, objname);
+      keep.push((objname.clone(), self.get_fobject(objname)?));
     }
-    new_frame.tof_paddles = Arc::clone(&self.tof_paddles);
-    new_frame.trk_strips  = Arc::clone(&self.trk_strips);
-    Ok(new_frame)
+    self.index.clear();
+    self.bytestorage.clear();
+    for (objname, obj) in keep {
+      self.put_fobject(obj, &objname);
+    }
+    Ok(())
   }
 
 
@@ -435,6 +449,56 @@ impl CRFrame {
       //}
     }
     repr 
+  }
+  
+  /// The CRFrameHeader of this frame, if it has one 
+  /// (stored under CRFRAMEHEADER_NAME)
+  pub fn get_header(&self) -> Option<CRFrameHeader> {
+    if !self.has(CRFRAMEHEADER_NAME) {
+      return None;
+    }
+    match self.get::<CRFrameHeader>(CRFRAMEHEADER_NAME) {
+      Ok(header) => Some(header),
+      Err(err)   => {
+        error!("Unable to decode the CRFrameHeader of this frame! {err}");
+        None
+      }
+    }
+  }
+
+  /// An empty frame only contains a CRFrameHeader. It 
+  /// stands for an event which is missing in the data
+  pub fn is_empty_event(&self) -> bool {
+    self.index.len() == 1 && self.has(CRFRAMEHEADER_NAME)
+  }
+
+  /// Store a CRFrameHeader in this frame. An existing 
+  /// header is replaced (and its bytes removed)
+  pub fn put_header(&mut self, header : CRFrameHeader) {
+    if self.has(CRFRAMEHEADER_NAME) {
+      // can not fail, the header is there
+      let _ = self.remove(CRFRAMEHEADER_NAME);
+    }
+    self.put(header, CRFRAMEHEADER_NAME);
+  }
+
+  /// Add a data source to the CRFrameHeader of this frame. 
+  ///
+  /// Use this when adding packets of a new data source to 
+  /// a frame, so that the header (and the file summary) 
+  /// stay consistent with the content. 
+  /// A source which is already present is not added again.
+  pub fn add_datasource(&mut self, source : GapsDataSource) -> Result<(), SerializationError> {
+    let mut header = match self.get_header() {
+      None => {
+        error!("This frame does not have a CRFrameHeader, can not add data source {}!", source);
+        return Err(SerializationError::ObjectNotFound);
+      }
+      Some(h) => h
+    };
+    header.add_datasource(source);
+    self.put_header(header);
+    Ok(())
   }
 }
 
@@ -804,5 +868,62 @@ fn serialize_deserialize_crframe() {
     assert_eq!(test.index, frame.index);
     assert_eq!(test.bytestorage, frame.bytestorage);
     assert_eq!(test.get::<CRFrameHeader>("header").unwrap(), frame.get::<CRFrameHeader>("header").unwrap());
+  }
+  
+  #[test]
+  fn crframe_put_header_replaces() {
+    let mut frame = CRFrame::new();
+    frame.put(TofPacket::new(), "TofPacket");
+    frame.put_header(header_for(1));
+    let size = frame.bytestorage.len();
+    frame.put_header(header_for(2));
+    // the old header is gone, not only hidden
+    assert_eq!(frame.bytestorage.len(), size);
+    assert_eq!(frame.index.len(), 2);
+    assert_eq!(frame.get_header().unwrap().event_id, 2);
+    // the other objects are unchanged
+    assert_eq!(frame.get::<TofPacket>("TofPacket").unwrap(), TofPacket::new());
+  }
+
+  #[test]
+  fn crframe_add_datasource() {
+    // an empty frame, which gets data later on
+    let mut frame = CRFrame::new();
+    frame.put_header(header_for(7));
+    assert!(frame.is_empty_event());
+    frame.put(TofPacket::new(), "TofPacket");
+    frame.add_datasource(GapsDataSource::TOFCPU).unwrap();
+    frame.add_datasource(GapsDataSource::TOFCPU).unwrap();
+    assert!(!frame.is_empty_event());
+    let header = frame.get_header().unwrap();
+    assert_eq!(header.event_id, 7);
+    assert_eq!(header.data_sources, vec![GapsDataSource::TOFCPU]);
+    // without header, there is nothing to add to
+    let mut no_header = CRFrame::new();
+    assert!(no_header.add_datasource(GapsDataSource::GCU).is_err());
+    assert!(!no_header.has(CRFRAMEHEADER_NAME));
+  }
+
+  #[test]
+  fn crframe_delete_keeps_everything_else() {
+    let mut frame       = CRFrame::new();
+    frame.put(TofPacket::new(), "TofPacket");
+    frame.put_header(header_for(3));
+    frame.timestamp        = Some(12.5);
+    frame.gpstime          = Some(30.5);
+    frame.do_trk_calib     = true;
+    frame.subtract_trk_cmn = true;
+    let new_frame = frame.delete("TofPacket").unwrap();
+    assert!(!new_frame.has("TofPacket"));
+    assert_eq!(new_frame.get_header().unwrap().event_id, 3);
+    assert_eq!((new_frame.timestamp, new_frame.gpstime), (Some(12.5), Some(30.5)));
+    assert!(new_frame.do_trk_calib && new_frame.subtract_trk_cmn);
+    assert!(Arc::ptr_eq(&new_frame.trk_masks, &frame.trk_masks));
+    assert!(Arc::ptr_eq(&new_frame.trk_ped,   &frame.trk_ped));
+    assert!(Arc::ptr_eq(&new_frame.trk_tf,    &frame.trk_tf));
+    assert!(Arc::ptr_eq(&new_frame.trk_cmn,   &frame.trk_cmn));
+    // the original frame is unchanged
+    assert!(frame.has("TofPacket"));
+    assert!(frame.delete("NotThere").is_err());
   }
 }
