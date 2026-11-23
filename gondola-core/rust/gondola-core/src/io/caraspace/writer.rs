@@ -71,6 +71,12 @@ pub struct CRWriter {
   summary                 : CRFileSummary,
   /// number of frames in the current file with a CRFrameHeader
   n_frames_with_header    : u32,
+  /// frames in the current file with data, but no data 
+  /// sources in their header
+  n_data_without_source   : u32,
+  /// frames in the current file with only a header, but 
+  /// data sources in it
+  n_empty_with_source     : u32,
 }
 
 impl CRWriter {
@@ -90,13 +96,12 @@ impl CRWriter {
   ///                      as the timestamp in the filename, and will write a new file 
   ///                      every given number of seconds
   pub fn new(mut file_path : String, run_id : u32,
-             subrun_id : Option<u64>, timestamp : Option<String>, file_len_gcu_sec : Option<u32>) -> Self {
+             subrun_id : Option<u64>, timestamp : Option<String>, file_len_gcu_sec : Option<u32>, delete_if_exist : bool) -> Self {
     if file_len_gcu_sec.is_some() {
       if timestamp.is_none() {
         panic!("If the writer should operate in the mode where it writes a new file every x seconds depending on the delta of gcu times in the packets, it needs the first timestamp given. This needs to be the first timestamp of the packets to be written");
       }
     }
-    let file_name : String;
     if !file_path.ends_with("/") {
       file_path += "/";
     }
@@ -113,8 +118,11 @@ impl CRWriter {
     let path     = Path::new(&filename); 
     //println!("Writing to file {filename}");
     //FIXME - do we really want to have this append here?
+    if path.exists() && delete_if_exist {
+      fs::remove_file(path).expect(&format!("Tried to delete {}, but that failed!", filename));
+    }
     let file = Self::open_file(path);
-    file_name = filename;
+    //file_name = filename;
     let mut first_gcu_timestamp = None;
     if first_timestamp.is_some() {
       first_gcu_timestamp = get_unix_timestamp(&first_timestamp.unwrap(), None);
@@ -132,13 +140,15 @@ impl CRWriter {
       // the subrun id for the next file 
       file_id             : subrun as usize + 1,
       n_packets           : 0,
-      file_name           : file_name,
+      file_name           : filename,
       file_timestamp      : None,
       first_gcu_timestamp : first_gcu_timestamp,
       file_len_gcu_sec    : file_len_gcu_sec,
       warned_no_timestamp : false,
       summary             : summary,
       n_frames_with_header : 0,
+      n_data_without_source : 0,
+      n_empty_with_source   : 0,
     }
   }
 
@@ -185,6 +195,20 @@ impl CRWriter {
         self.summary.data_sources.push(*source);
       }
     }
+    // the header has to agree with the content of the frame. 
+    // This is only reported, the frame is written as it is
+    if !frame.is_empty_event() && header.data_sources.is_empty() {
+      if self.n_data_without_source == 0 {
+        error!("Frame for event {} contains data, but its header has no data sources! Use CRFrame::add_datasource when adding packets", evid);
+      }
+      self.n_data_without_source += 1;
+    }
+    if frame.is_empty_event() && !header.data_sources.is_empty() {
+      if self.n_empty_with_source == 0 {
+        error!("Frame for event {} contains only its header, but the header has data sources {:?}!", evid, header.data_sources);
+      }
+      self.n_empty_with_source += 1;
+    }
     if frame.is_empty_event() {
       // consecutive empty frames form one gap
       match self.summary.missing_evid.last_mut() {
@@ -213,6 +237,12 @@ impl CRWriter {
       if self.n_frames_with_header == 0 {
         info!("None of the frames in {} has a CRFrameHeader, the footer will not have any event ids!", self.file_name);
       }
+      if self.n_data_without_source > 0 {
+        error!("{} frames in {} contain data, but no data sources in their header. The data sources in the footer are incomplete!", self.n_data_without_source, self.file_name);
+      }
+      if self.n_empty_with_source > 0 {
+        error!("{} frames in {} contain only a header, but with data sources!", self.n_empty_with_source, self.file_name);
+      }
       let footer = self.summary.to_footer();
       match file.write_all(footer.as_slice()) {
         Err(err) => error!("Writing the footer to {} failed! {}", self.file_name, err),
@@ -226,6 +256,8 @@ impl CRWriter {
     self.n_packets            = 0;
     self.file_nbytes_wr       = 0;
     self.n_frames_with_header = 0;
+    self.n_data_without_source = 0;
+    self.n_empty_with_source   = 0;
     self.summary              = CRFileSummary::new();
     self.summary.run_id       = self.run_id;
   }
@@ -327,9 +359,9 @@ impl fmt::Display for CRWriter {
 impl CRWriter {
   
   #[new]
-  #[pyo3(signature = (filename, run_id, subrun_id = None, timestamp = None, file_len_gcu_sec = None))]
-  fn new_py(filename : String, run_id : u32, subrun_id : Option<u64>, timestamp : Option<String>, file_len_gcu_sec : Option<u32>) -> Self {
-    Self::new(filename, run_id, subrun_id, timestamp, file_len_gcu_sec)
+  #[pyo3(signature = (filename, run_id, subrun_id = None, timestamp = None, file_len_gcu_sec = None, delete_if_exist = false))]
+  fn new_py(filename : String, run_id : u32, subrun_id : Option<u64>, timestamp : Option<String>, file_len_gcu_sec : Option<u32>, delete_if_exist : bool) -> Self {
+    Self::new(filename, run_id, subrun_id, timestamp, file_len_gcu_sec, delete_if_exist)
   }
 
   #[getter] 
@@ -401,7 +433,7 @@ mod tests {
     let dir    = tempfile::tempdir().unwrap();
     let t0     = 1_700_000_000.0;
     let ts     = get_utc_timestamp_from_unix(t0);
-    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, ts.clone(), Some(60));
+    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, ts.clone(), Some(60), false);
     assert_ne!(wr.mbytes_per_file, 0);
     for dt in [0.0, 30.0, 59.0, 61.0, 90.0, 122.0] {
       wr.add_frame(&frame_at(Some(t0 + dt)));
@@ -421,7 +453,7 @@ mod tests {
     // everything goes into the first file
     let dir    = tempfile::tempdir().unwrap();
     let ts     = get_utc_timestamp_from_unix(1_700_000_000.0);
-    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, ts, Some(60));
+    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, ts, Some(60), false);
     for _ in 0..5 {
       wr.add_frame(&frame_at(None));
     }
@@ -432,7 +464,7 @@ mod tests {
   fn crwriter_subrun_numbering() {
     // the files continue counting from the given subrun id
     let dir    = tempfile::tempdir().unwrap();
-    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, Some(5), Some(String::from("231114_221320")), None);
+    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, Some(5), Some(String::from("231114_221320")), None, false);
     wr.pkts_per_file = 2;
     let mut fnames = vec![wr.file_name.clone()];
     for _ in 0..6 {
@@ -522,7 +554,7 @@ mod tests {
   fn crwriter_footer_on_drop_and_rotation() {
     let dir    = tempfile::tempdir().unwrap();
     {
-      let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, Some(String::from("231114_221320")), None);
+      let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, Some(String::from("231114_221320")), None, false);
       wr.pkts_per_file = 3;
       for evid in 0..7u32 {
         wr.add_frame(&event_frame(evid, &[GapsDataSource::TOFCPU], 1.0));
@@ -545,7 +577,7 @@ mod tests {
     // the first file is created right away, it 
     // stays empty if no frames are written
     let dir    = tempfile::tempdir().unwrap();
-    let wr     = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, Some(String::from("231114_221320")), None);
+    let wr     = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, Some(String::from("231114_221320")), None, false);
     let fname  = wr.file_name.clone();
     drop(wr);
     assert_eq!(fs::metadata(&fname).unwrap().len(), 0);
@@ -556,7 +588,7 @@ mod tests {
     // frames without CRFrameHeader are counted, but 
     // do not give event ids
     let dir    = tempfile::tempdir().unwrap();
-    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, Some(String::from("231114_221320")), None);
+    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, Some(String::from("231114_221320")), None, false);
     let fname  = wr.file_name.clone();
     for _ in 0..4 {
       wr.add_frame(&frame_at(Some(5.0)));
@@ -566,5 +598,52 @@ mod tests {
     assert_eq!((s.n_frames, s.min_evid, s.max_evid), (4, 0, 0));
     assert_eq!((s.first_gcutime, s.last_gcutime), (5.0, 5.0));
     assert!(s.data_sources.is_empty() && s.missing_evid.is_empty());
+  }
+
+  #[test]
+  fn crwriter_filled_empty_frame() {
+    // a frame which was empty (missing event) and got its 
+    // data later on is not missing anymore
+    let dir    = tempfile::tempdir().unwrap();
+    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, Some(String::from("231114_221320")), None, false);
+    let fname  = wr.file_name.clone();
+    let mut filled = event_frame(11, &[], 0.0);
+    filled.put(TofPacket::new(), "TofPacket");
+    filled.add_datasource(GapsDataSource::AUXGCU).unwrap();
+    wr.add_frame(&event_frame(10, &[GapsDataSource::TOFCPU], 1.0));
+    wr.add_frame(&filled);
+    wr.add_frame(&event_frame(12, &[], 0.0));
+    assert_eq!((wr.n_data_without_source, wr.n_empty_with_source), (0, 0));
+    drop(wr);
+    let s = read_summary(&fname).unwrap();
+    assert_eq!(s.missing_evid, vec![(12, 1)]);
+    assert_eq!(s.data_sources, vec![GapsDataSource::TOFCPU, GapsDataSource::AUXGCU]);
+  }
+
+  #[test]
+  fn crwriter_reports_inconsistent_headers() {
+    let dir    = tempfile::tempdir().unwrap();
+    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, None, Some(String::from("231114_221320")), None, false);
+    let fname  = wr.file_name.clone();
+    // data, but the data source was not added to the header
+    let mut forgotten = event_frame(20, &[], 0.0);
+    forgotten.put(TofPacket::new(), "TofPacket");
+    wr.add_frame(&forgotten);
+    wr.add_frame(&forgotten);
+    // only a header, but with data sources
+    let mut header  = CRFrameHeader::new();
+    header.event_id = 21;
+    header.add_datasource(GapsDataSource::GCU);
+    let mut empty   = CRFrame::new();
+    empty.put_header(header);
+    wr.add_frame(&empty);
+    assert_eq!((wr.n_data_without_source, wr.n_empty_with_source), (2, 1));
+    // the frames are written as they are
+    wr.close();
+    assert_eq!((wr.n_data_without_source, wr.n_empty_with_source), (0, 0));
+    let s = read_summary(&fname).unwrap();
+    assert_eq!(s.n_frames, 3);
+    assert_eq!(s.missing_evid, vec![(21, 1)]);
+    assert_eq!(s.data_sources, vec![GapsDataSource::GCU]);
   }
 }
