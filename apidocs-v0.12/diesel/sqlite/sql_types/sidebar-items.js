@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"struct":["Timestamptz"]};
+window.SIDEBAR_ITEMS = {"struct":["JsonValidFlags","Timestamptz"]};

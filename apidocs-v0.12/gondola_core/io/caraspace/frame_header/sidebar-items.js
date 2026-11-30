@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CRFRAMEHEADER_NAME"],"enum":["CRFrameType","GapsDataSource"],"struct":["CRFrameHeader","CRFrameTypeIter","GapsDataSourceIter"]};

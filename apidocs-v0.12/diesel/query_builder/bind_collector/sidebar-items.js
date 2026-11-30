@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"struct":["RawBytesBindCollector"],"trait":["BindCollector","MoveableBindCollector"]};
+window.SIDEBAR_ITEMS = {"struct":["RawBytesBindCollector"],"trait":["BindCollector","BindData","MoveableBindCollector"]};

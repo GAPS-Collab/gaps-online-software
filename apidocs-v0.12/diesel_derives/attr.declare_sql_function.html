@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Declare a sql function for use in your code."><title>declare_sql_function in diesel_derives - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-0c87338a.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="diesel_derives" data-themes="" data-resource-suffix="" data-rustdoc-version="1.99.1 (58cf8f9c3 2026-10-13)" data-channel="1.99.1" data-search-js="search-cf4fc35e.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-417ebf0a.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attr"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">declare_sql_function</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../diesel_derives/index.html">diesel_<wbr>derives</a><span class="version">2.3.10</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">declare_<wbr>sql_<wbr>function</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#adding-doc-comments" title="Adding Doc Comments">Adding Doc Comments</a></li><li><a href="#special-attributes" title="Special Attributes">Special Attributes</a></li><li><a href="#sql-functions-without-arguments" title="SQL Functions without Arguments">SQL Functions without Arguments</a></li><li><a href="#use-with-sqlite" title="Use with SQLite">Use with SQLite</a><ul><li><a href="#panics" title="Panics">Panics</a></li><li><a href="#custom-aggregate-functions" title="Custom Aggregate Functions">Custom Aggregate Functions</a></li><li><a href="#variadic-functions" title="Variadic functions">Variadic functions</a></li><li><a href="#helper-types-generation" title="Helper types generation">Helper types generation</a></li></ul></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate diesel_<wbr>derives</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">diesel_derives</a></div><h1>Attribute Macro <span class="attr">declare_<wbr>sql_<wbr>function</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/diesel_derives/lib.rs.html#2319-2324">Source</a> </span></div><pre class="rust item-decl"><code>#[declare_sql_function]</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Declare a sql function for use in your code.</p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Declare a sql function for use in your code."><title>declare_sql_function in diesel_derives - Rust</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../" data-static-root-path="../static.files/" data-current-crate="diesel_derives" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../static.files/storage-41dd4d93.js"></script><script defer src="sidebar-items.js"></script><script defer src="../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../static.files/favicon-044be391.svg"></head><body class="rustdoc attr"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><rustdoc-topbar><h2><a href="#">declare_sql_function</a></h2></rustdoc-topbar><nav class="sidebar"><div class="sidebar-crate"><h2><a href="../diesel_derives/index.html">diesel_<wbr>derives</a><span class="version">2.4.0</span></h2></div><div class="sidebar-elems"><section id="rustdoc-toc"><h2 class="location"><a href="#">declare_<wbr>sql_<wbr>function</a></h2><h3><a href="#">Sections</a></h3><ul class="block top-toc"><li><a href="#using-named-notation" title="Using Named Notation">Using Named Notation</a></li><li><a href="#adding-doc-comments" title="Adding Doc Comments">Adding Doc Comments</a></li><li><a href="#special-attributes" title="Special Attributes">Special Attributes</a></li><li><a href="#sql-functions-without-arguments" title="SQL Functions without Arguments">SQL Functions without Arguments</a></li><li><a href="#use-with-sqlite" title="Use with SQLite">Use with SQLite</a><ul><li><a href="#panics" title="Panics">Panics</a></li><li><a href="#custom-aggregate-functions" title="Custom Aggregate Functions">Custom Aggregate Functions</a></li><li><a href="#variadic-functions" title="Variadic functions">Variadic functions</a></li><li><a href="#helper-types-generation" title="Helper types generation">Helper types generation</a></li></ul></li></ul></section><div id="rustdoc-modnav"><h2 class="in-crate"><a href="index.html">In crate diesel_<wbr>derives</a></h2></div></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><div class="width-limiter"><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><div class="rustdoc-breadcrumbs"><a href="index.html">diesel_derives</a></div><h1>Attribute Macro <span class="attr">declare_<wbr>sql_<wbr>function</span>&nbsp;<button id="copy-path" title="Copy item path to clipboard">Copy item path</button></h1><rustdoc-toolbar></rustdoc-toolbar><span class="sub-heading"><a class="src" href="../src/diesel_derives/lib.rs.html#2714-2719">Source</a> </span></div><pre class="rust item-decl"><code>#[declare_sql_function]</code></pre><details class="toggle top-doc" open><summary class="hideme"><span>Expand description</span></summary><div class="docblock"><p>Declare a sql function for use in your code.</p>
 <p>Diesel only provides support for a very small number of SQL functions.
 This macro enables you to add additional functions from the SQL standard,
 as well as any custom functions your application might have.</p>
@@ -26,7 +26,26 @@ representing the return type of your function. For example, this invocation:</p>
 <p>If the <code>generate_return_type_helpers</code> attribute is specified, an additional module named
 <code>return_type_helpers</code> will be generated, containing all return type helpers. For more
 information, refer to the <code>Helper types generation</code> section.</p>
-<h2 id="adding-doc-comments"><a class="doc-anchor" href="#adding-doc-comments">§</a>Adding Doc Comments</h2>
+<h2 id="using-named-notation"><a class="doc-anchor" href="#using-named-notation">§</a>Using Named Notation</h2>
+<p>If the <code>named_parameters</code> attribute is set to <code>true</code>, the generated SQL query will use
+“named notation” when passing parameters to the SQL function. This is useful to allow changing
+the order of parameters without breaking the generated query. The parameter name(s) passed
+in the SQL query will be the same as the parameter names in the diesel function, so the diesel
+function parameter names must match the parameter names in the SQL function definition. If this
+attribute is not provided, <code>declare_sql_function</code> defaults to using positional notation.</p>
+<p>Currently, this is only supported on PostgreSQL. Providing this attribute will reject using
+this function with other backends at compile time</p>
+
+<div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>diesel::sql_types::Text;
+
+<span class="attr">#[declare_sql_function(named_parameters = <span class="bool-val">true</span>)]
+</span><span class="kw">extern </span><span class="string">"SQL" </span>{
+    <span class="kw">fn </span>has_named_parameters(a: Text);
+}
+
+select(has_named_parameters(<span class="string">"text"</span>));
+<span class="comment">// This will generate the following SQL (binding "text" to the $1 placeholder)
+// SELECT has_named_parameters(a=&gt;$1)</span></code></pre></div><h2 id="adding-doc-comments"><a class="doc-anchor" href="#adding-doc-comments">§</a>Adding Doc Comments</h2>
 <div class="example-wrap"><pre class="rust rust-example-rendered"><code><span class="kw">use </span>diesel::sql_types::Text;
 
 <span class="attr">#[declare_sql_function]
@@ -63,6 +82,12 @@ nonnegative integer representing the number of variadic arguments the
 function accepts.</li>
 </ul>
 </li>
+<li><code>#[named_parameters = true/false]</code>
+<ul>
+<li>Allows overriding the block-level <code>named_parameters</code> setting. Useful to opt individual
+functions in or out of passing parameters to the SQL function by name.</li>
+</ul>
+</li>
 </ul>
 <p>Functions can also be generic. Take the definition of <code>sum</code>, for example:</p>
 
@@ -87,9 +112,35 @@ which can be implemented using <code>define_sql_function!</code> like this:</p>
 crates.order(random());</code></pre></div><h2 id="use-with-sqlite"><a class="doc-anchor" href="#use-with-sqlite">§</a>Use with SQLite</h2>
 <p>On most backends, the implementation of the function is defined in a
 migration using <code>CREATE FUNCTION</code>. On SQLite, the function is implemented in
-Rust instead. You must call <code>register_impl</code> or
-<code>register_nondeterministic_impl</code> (in the generated function’s <code>_internals</code>
-module) with every connection before you can use the function.</p>
+Rust instead. You must call <code>register_impl</code> (in the generated function’s
+<code>_utils</code> module) with every connection before you can use the function.</p>
+<p>Three registration functions are generated in the <code>_utils</code> module:</p>
+<ul>
+<li>
+<p><code>register_impl</code>: registers a deterministic function (takes an <code>Fn</code>).</p>
+</li>
+<li>
+<p><code>register_nondeterministic_impl</code>: registers a function that may return
+different results for the same inputs, e.g. <code>random</code> (takes an <code>FnMut</code>).</p>
+</li>
+<li>
+<p><code>register_impl_with_behavior</code>: registers a function with an explicit
+<a href="../diesel/sqlite/struct.SqliteFunctionBehavior.html"><code>SqliteFunctionBehavior</code></a> for full control over how SQLite treats the
+function:</p>
+<ul>
+<li><code>SqliteFunctionBehavior::DETERMINISTIC</code>: The function always returns the
+same result given the same inputs. Allows SQLite to optimize queries.</li>
+<li><code>SqliteFunctionBehavior::INNOCUOUS</code>: The function is safe to call from
+schema objects (views, triggers, etc.) when <code>set_trusted_schema(false)</code>.</li>
+<li><code>SqliteFunctionBehavior::DIRECTONLY</code>: The function cannot be called from
+schema objects. Use for functions with side effects.</li>
+<li><code>SqliteFunctionBehavior::empty()</code>: Non-deterministic function.</li>
+</ul>
+</li>
+</ul>
+<p>To register the implementation automatically for every new SQLite connection
+opened in the process, instead of manually per connection, see
+<a href="../diesel/sqlite/fn.register_auto_extension.html"><code>register_auto_extension</code></a>.</p>
 <p>These functions will only be generated if the <code>sqlite</code> feature is enabled,
 and the function is not generic.
 SQLite doesn’t support generic functions and variadic functions.</p>
@@ -248,10 +299,36 @@ to repeat, you would write:</p>
     </span><span class="kw">fn </span>foo_2&lt;A, B1, C1, B2, C2&gt;(a: A, b_1: B1, c_1: C1, b_2: B2, c_2: C2) -&gt; Text;
 
     ...
+}</code></pre></div>
+<p>Optionally, a second named boolean argument <code>skip_zero_argument_variant</code> can be provided to
+control whether the 0-argument variant is generated. By default, (omitted or <code>false</code>),
+the 0-argument variant is included. Set it to <code>true</code> to skip generating the 0-argument
+variant for functions that require at least one variadic argument. If you specify the boolean
+argument, the first argument has to be named <code>last_arguments</code> for clarity.</p>
+<p>Example:</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#[declare_sql_function]
+</span><span class="kw">extern </span><span class="string">"SQL" </span>{
+    <span class="attr">#[variadic(last_arguments = <span class="number">2</span>, skip_zero_argument_variant = <span class="bool-val">true</span>)]
+    </span><span class="kw">fn </span>foo&lt;A, B, C&gt;(a: A, b: B, c: C) -&gt; Text;
+}</code></pre></div>
+<p>Which will be equivalent to</p>
+
+<div class="example-wrap ignore"><a href="#" class="tooltip" title="This example is not tested">ⓘ</a><pre class="rust rust-example-rendered"><code><span class="attr">#[declare_sql_function]
+</span><span class="kw">extern </span><span class="string">"SQL" </span>{
+    <span class="attr">#[sql_name = <span class="string">"foo"</span>]
+    </span><span class="kw">fn </span>foo_1&lt;A, B1, C1&gt;(a: A, b_1: B1, c_1: C1) -&gt; Text;
+
+    <span class="attr">#[sql_name = <span class="string">"foo"</span>]
+    </span><span class="kw">fn </span>foo_2&lt;A, B1, C1, B2, C2&gt;(a: A, b_1: B1, c_1: C1, b_2: B2, c_2: C2) -&gt; Text;
+
+    ...
 }</code></pre></div><h4 id="controlling-the-generation-of-variadic-function-variants"><a class="doc-anchor" href="#controlling-the-generation-of-variadic-function-variants">§</a>Controlling the generation of variadic function variants</h4>
 <p>By default, only variants with 0, 1, and 2 repetitions of variadic arguments are generated. To
 generate more variants, set the <code>DIESEL_VARIADIC_FUNCTION_ARGS</code> environment variable to the
 desired number of variants.</p>
+<p>• The boolean only affects whether the 0 variant is generated; the total number of variants
+(e.g., up to N) still follows DIESEL_VARIADIC_FUNCTION_ARGS or the default.</p>
 <p>For a greater convenience this environment variable can also be set in a <code>.cargo/config.toml</code>
 file as described in the <a href="https://doc.rust-lang.org/cargo/reference/config.html#env">cargo documentation</a>.</p>
 <h3 id="helper-types-generation"><a class="doc-anchor" href="#helper-types-generation">§</a>Helper types generation</h3>

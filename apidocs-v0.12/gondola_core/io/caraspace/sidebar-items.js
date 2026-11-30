@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"mod":["frame","writer"],"struct":["CRReader"],"trait":["Frameable"]};
+window.SIDEBAR_ITEMS = {"mod":["file_summary","frame","frame_header","writer"],"struct":["CRReader"],"trait":["Frameable"]};

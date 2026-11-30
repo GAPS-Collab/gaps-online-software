@@ -1,1 +1,1 @@
-window.SIDEBAR_ITEMS = {"struct":["IsNullable","NotNull"],"type":["AreAllNullable","IsOneNullable","IsSqlTypeNullable","MaybeNullable"]};
+window.SIDEBAR_ITEMS = {"struct":["IsNullable","NotNull"],"type":["AreAllNullable","IsOneNullable","IsSqlTypeNullable","MaybeNullable","OneNullable"]};

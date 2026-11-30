@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CRFILESUMMARY_MAGIC","CRFILESUMMARY_NAME"],"struct":["CRFileSummary"]};
