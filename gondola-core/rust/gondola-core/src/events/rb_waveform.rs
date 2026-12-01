@@ -236,14 +236,37 @@ impl Serialization for RBWaveform {
 
   fn from_bytestream(stream : &Vec<u8>, pos : &mut usize)
     -> Result<Self, SerializationError> {
-    Self::verify_fixed(stream, pos)?;
+    let mut has_paddle_id    = true;
+    match Self::verify_fixed(stream, pos) {
+      Err(err) => {
+        if stream.len() == Self::SIZE - 1 {
+          has_paddle_id = false;
+          debug!("Found RBWaveformpacket without paddle id!"); 
+          // in this case we need to manually check for the header 
+          // (this is normally done by verifiy_fixed, but not when the 
+          // stream is too short.
+          if parse_u16(stream, pos) != Self::HEAD {
+            error!("The given position {} does not point to a valid header signature of {}", pos, Self::HEAD);
+            return Err(SerializationError::HeadInvalid {});
+          }
+        } else {
+          // all other cases, we can't do anything
+          return Err(err);
+        }
+      }
+      Ok(_) => {
+        // our expected case
+      }
+    }
     let mut wf           = RBWaveform::new();
     wf.event_id          = parse_u32(stream, pos);
     wf.rb_id             = parse_u8(stream, pos);
     wf.rb_channel_a      = parse_u8(stream, pos);
     wf.rb_channel_b      = parse_u8(stream, pos);
     wf.stop_cell         = parse_u16(stream, pos);
-    wf.paddle_id         = parse_u8 (stream, pos);
+    if has_paddle_id {
+      wf.paddle_id         = parse_u8 (stream, pos);
+    }
     if stream.len() < *pos+2*NWORDS {
       return Err(SerializationError::StreamTooShort);
     }
