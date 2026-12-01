@@ -21,7 +21,7 @@ import logging
 logging.getLogger('go').addHandler(logging.NullHandler())
 
 # check gondola version
-GON_VERSION_REQUIRED = '0.12.37' 
+GON_VERSION_REQUIRED = '0.12.37'
 if not go.version_at_least(GON_VERSION_REQUIRED):
     print(f'ERROR - got version {go.get_version()} but need version {GON_VERSION_REQUIRED}')
     raise ImportError("gondola needs to be at least version {GON_VERSION_REQUIRED}!")
@@ -30,8 +30,8 @@ if not go.version_at_least(GON_VERSION_REQUIRED):
 #v26.08 processing
 #CRANE_INSTALL = "/srv/gaps/crane/v26.03/build/install/gaps-v26.3/resources/calibration/"
 CRANE_VERSION = "v26.8" # it is stupid that sometimes we have the proceeding 0 here
-CRANE_BASEDIR = f"/home/stoessl/crane/v26.08/"
-CRANE_INSTALL = f"{CRANE_BASEDIR}build/install/gaps-{CRANE_VERSION}/resources/calibration/"
+CRANE_BASEDIR = f"/home/gaps/software/develop/"  # LOCAL (uncommitted): was /home/stoessl/crane/v26.08/
+CRANE_INSTALL = f"{CRANE_BASEDIR}v26.08_build/install/gaps-{CRANE_VERSION}/resources/calibration/"  # LOCAL: local v26.08 build dir
 TRK_TRF   = f"{CRANE_INSTALL}trk-2025/TF_Fit_Coefficients_Calibration_1217_fit.txt" 
 TRK_MASK  = f"{CRANE_INSTALL}trk-2025/tracker_channel_enables_100.txt"
 TRK_PED   = f"{CRANE_INSTALL}trk-2025/ped_1217.txt"
@@ -238,6 +238,7 @@ if __name__ == '__main__':
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'sat_pulse_corrector'))
         from sat_corrector import SatCorrector
         SAT_CORRECTOR = SatCorrector()
+    calibration_constants, all_paddle_temps = None, None  # LOCAL (uncommitted): undefined without --apply-energy-calib (upstream bug)
     if args.apply_energy_calib:
         # Grace's energy corrections
         ## the calibration constants are stored in a .csv file: 

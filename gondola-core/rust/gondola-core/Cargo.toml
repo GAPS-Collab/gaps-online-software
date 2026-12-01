@@ -1,6 +1,6 @@
 [package]
 name = "gondola-core"
-version = "0.12.36"
+version = "0.12.37"  # LOCAL (ucla-gaps-computer1, uncommitted): was 0.12.36; l1processing.py requires >= 0.12.37
 edition = "2024"
 
 [lib]
