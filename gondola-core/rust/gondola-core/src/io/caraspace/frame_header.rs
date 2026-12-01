@@ -11,7 +11,7 @@ use crate::prelude::*;
 /// from various disks or telemetry 
 /// FIXME - this should go somehwere else  
 #[cfg_attr(feature = "pybindings", pyclass(eq, eq_int))]
-#[derive(Debug, Copy, Clone, PartialEq,FromRepr, AsRefStr, EnumIter)]
+#[derive(Debug, Copy, Clone, PartialEq,FromRepr, AsRefStr, EnumIter, serde::Serialize, serde::Deserialize)]
 #[repr(u8)]
 pub enum GapsDataSource {
   /// default/unknown (usually fallback for issues)
@@ -117,59 +117,6 @@ impl CRFrameHeader {
   }
 }
 
-impl CRFrame {
-
-}
-
-#[cfg(feature="pybindings")]
-#[pymethods]
-impl CRFrame {
-
-  /// Add a CRFrameHeader to this frame (stored under "header"). 
-  /// An existing header is replaced.
-  #[pyo3(name="put_header")]
-  fn put_header_py(&mut self, header : CRFrameHeader) {
-    self.put_header(header);
-  }
-
-  /// Add a data source to the CRFrameHeader of this frame. 
-  /// Use this when adding packets of a new data source.
-  #[pyo3(name="add_datasource")]
-  fn add_datasource_py(&mut self, source : GapsDataSource) -> PyResult<()> {
-    match self.add_datasource(source) {
-      Ok(_)    => Ok(()),
-      Err(err) => Err(PyKeyError::new_err(format!("Can not add data source {}! {}", source, err)))
-    }
-  }
-
-  /// The CRFrameHeader of this frame, None if it does not have one
-  #[getter]
-  #[pyo3(name="header")]
-  fn get_header_py(&self) -> Option<CRFrameHeader> {
-    self.get_header()
-  }
-
-  /// True if this frame only contains a CRFrameHeader 
-  /// (an event which is missing in the data)
-  #[getter]
-  #[pyo3(name="is_empty_event")]
-  fn is_empty_event_py(&self) -> bool {
-    self.is_empty_event()
-  }
-
-  /// The GPS time of this frame. It is not stored in 
-  /// the frame itself, but used by the CRWriter for 
-  /// the file summary
-  #[getter]
-  fn get_gpstime(&self) -> Option<f64> {
-    self.gpstime
-  }
-
-  #[setter]
-  fn set_gpstime(&mut self, gpstime : Option<f64>) {
-    self.gpstime = gpstime;
-  }
-}
 
 impl Default for CRFrameHeader {
   fn default() -> Self {
@@ -445,11 +392,4 @@ mod tests {
       assert!(CRFrameHeader::from_bytestream(&short, &mut 0).is_err());
     }
   }
-
-  fn header_for(evid : u32) -> CRFrameHeader {
-    let mut h  = CRFrameHeader::new();
-    h.event_id = evid;
-    h
-  }
-
 }
