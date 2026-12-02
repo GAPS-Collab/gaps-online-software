@@ -62,12 +62,7 @@ SAT_MV        = 740.0 # onboard peak at/above this is DRS4-saturated
 SAT_X_MAX_CM  = 90.0  # the model is valid for |x| < 90 cm
 
 def sat_corrected_peaks(h):
-    """
-    Peaks (a, b) in mV of a (rust) TofHit, where each DRS4-saturated
-    end is replaced by the prediction of the saturated pulse corrector.
-    The model is trained for end A, so each end is used as end A in turn.
-    Ends outside of the model's validity are left untouched.
-    """
+    #applies correction to hits.
     x     = (h.pos - h.paddle_len/2)/10 # cm from the paddle center, positive away from A
     peaks = [h.peak_a, h.peak_b]
     for i, (a, b, x_ob) in enumerate((('a', 'b', x), ('b', 'a', -x))):
@@ -153,31 +148,22 @@ def rust_to_cxx_bridge(event, tof_paddles, cc = None, all_paddle_temps = None):
         h_cxx.peak_b     = h.peak_b 
         h_cxx.paddle_len = h.paddle_len/10
         h_cxx.event_t0   = h.event_t0
-        # this is the uncorrected energy 
-        h_cxx.edep_corrected = h.edep
+        # 1) this is the uncorrected energy
+        edep = h.edep
+        # 2) saturation correction
         if SAT_CORRECTOR is not None and max(h.peak_a, h.peak_b) >= SAT_MV:
             h_cxx.peak_a, h_cxx.peak_b = sat_corrected_peaks(h)
             # same formula as h.edep, but with the corrected peaks
-            h_cxx.edep_corrected = h_cxx.edep
-        if cc is not None: 
-            # energy correction - cc are the global 
-            # energy conrrecton constants 
-            #print (f'cxx edep {h_cxx.edep}, cxx edep att {h_cxx.edep_att}, cxx edep birk {h_cxx.edep_birk}, rust edep {h.edep}, rust edep att {h.edep_att}, rust dedep birk {h.edep_att_birk}')
-            #print ('-- -- -- -- --')
-            if h.paddle_id in cc.keys():
-                temp = all_paddle_temps[h.paddle_id].get_for_ts(cxx_tof_event.timestamp48)
-                if temp[0] == -273.0 or temp[1] == -273.0:
-                    pass # we have already filled the energy deposition and have to leave it
-                         # since we don't have temperature information
-                    #h_cxx.edep_corrected = h.edep_att_birk
-                    #print (cxx_tof_event.timestamp48)
-                    #print (f'Paddle temperature {temp} invalid!')
-                else:
-                    temp = (temp[0] + temp[1]) / 2
-                    r_edep =  go.calibration.apply_energy_calibration_tof(h.paddle_id, h.edep_att_birk, cc[h.paddle_id], temp)
-                    h_cxx.edep_corrected = r_edep
+            edep = h_cxx.edep
+        # 3) temperature/MIP calibration of the (sat-corrected) energy
+        if cc is not None and h.paddle_id in cc:
+            temp = all_paddle_temps[h.paddle_id].get_for_ts(cxx_tof_event.timestamp48)
+            if temp[0] == -273.0 or temp[1] == -273.0:
+                pass # no temperature information -> keep the energy from 1)/2)
             else:
-                h_cxx.edep_corrected = h.edep
+                temp = (temp[0] + temp[1]) / 2
+                edep = go.calibration.apply_energy_calibration_tof(edep, cc[h.paddle_id], temp)
+        h_cxx.edep_corrected = edep
         cxx_hits.append(h_cxx)
     cxx_tof_event.hits = cxx_hits 
     cxx_event.tof = cxx_tof_event
