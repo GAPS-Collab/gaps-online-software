@@ -42,7 +42,7 @@ pub trait Serialization {
   /// Will panic for variable sized structs.
   fn verify_fixed(stream : &Vec<u8>, 
                   pos    : &mut usize) -> Result<(), SerializationError> {
-    if !Self::SIZE == 0 {
+    if Self::SIZE == 0 {
       // we can panic here, since this is a conceptional logic error. If we
       // don't panic, monsters will arise downstream.
       panic!("Self::verify_fixed can be only used for structs with a fixed size! In case you are convinced, that your struct has indeed a fixed size, please implement trait Serialization::SIZE with the serialized size in bytes including 4 bytes for header and footer!");

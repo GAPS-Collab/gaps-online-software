@@ -5,7 +5,19 @@ mod reader;
 pub use reader::CRReader;
 pub mod writer;
 pub use writer::CRWriter;
-
+pub mod frame_header; 
+pub use frame_header::{
+  CRFRAMEHEADER_NAME,
+  CRFrameHeader,
+  CRFrameType,
+  GapsDataSource,
+};
+pub mod file_summary;
+pub use file_summary::{
+  CRFileSummary,
+  CRFILESUMMARY_NAME,
+  CRFILESUMMARY_MAGIC,
+};
 pub mod frame;
 pub use frame::{
   CRFrameObjectType,

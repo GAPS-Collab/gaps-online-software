@@ -1442,6 +1442,9 @@ mod tests {
     h.y         = 0.0;
     h.z         = z;
     h.event_t0  = t;
+    // the hits bypass set_paddle, but get_edep needs
+    // the paddle length (mm)
+    h.paddle_len = 1800.0;
     h
   }
 

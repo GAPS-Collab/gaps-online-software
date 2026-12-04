@@ -24,6 +24,7 @@ logging.getLogger('go').addHandler(logging.NullHandler())
 
 # check gondola version
 GON_VERSION_REQUIRED = '0.12.37'
+
 if not go.version_at_least(GON_VERSION_REQUIRED):
     print(f'ERROR - got version {go.get_version()} but need version {GON_VERSION_REQUIRED}')
     raise ImportError("gondola needs to be at least version {GON_VERSION_REQUIRED}!")
@@ -174,18 +175,30 @@ def rust_to_cxx_bridge(event, tof_paddles, cc = None, all_paddle_temps = None):
         h_cxx.peak_b     = h.peak_b 
         h_cxx.paddle_len = h.paddle_len/10
         h_cxx.event_t0   = h.event_t0
-        # 1) this is the uncorrected energy
-        edep = h.edep
-        # 2) saturation correction
+
+        # this is the uncorrected energy 
+        h_cxx.edep_corrected = h.edep
         if SAT_METHOD is not None and max(h.peak_a, h.peak_b) >= SAT_MV: # LOCAL (simple): was SAT_CORRECTOR is not None
             h_cxx.peak_a, h_cxx.peak_b = sat_corrected_peaks(h) if SAT_METHOD == 'bdt' else simple_corrected_peaks(h) # LOCAL (simple)
             # same formula as h.edep, but with the corrected peaks
             edep = h_cxx.edep
-        # 3) temperature/MIP calibration of the (sat-corrected) energy
-        if cc is not None and h.paddle_id in cc:
-            temp = all_paddle_temps[h.paddle_id].get_for_ts(cxx_tof_event.timestamp48)
-            if temp[0] == -273.0 or temp[1] == -273.0:
-                pass # no temperature information -> keep the energy from 1)/2)
+        if cc is not None: 
+            # energy correction - cc are the global 
+            # energy conrrecton constants 
+            #print (f'cxx edep {h_cxx.edep}, cxx edep att {h_cxx.edep_att}, cxx edep birk {h_cxx.edep_birk}, rust edep {h.edep}, rust edep att {h.edep_att}, rust dedep birk {h.edep_att_birk}')
+            #print ('-- -- -- -- --')
+            if h.paddle_id in cc.keys():
+                temp = all_paddle_temps[h.paddle_id].get_for_ts(cxx_tof_event.timestamp48)
+                if temp[0] == -273.0 or temp[1] == -273.0:
+                    pass # we have already filled the energy deposition and have to leave it
+                         # since we don't have temperature information
+                    #h_cxx.edep_corrected = h.edep_att_birk
+                    #print (cxx_tof_event.timestamp48)
+                    #print (f'Paddle temperature {temp} invalid!')
+                else:
+                    temp = (temp[0] + temp[1]) / 2
+                    r_edep =  go.calibration.apply_energy_calibration_tof(h.edep, cc[h.paddle_id], temp)
+                    h_cxx.edep_corrected = r_edep
             else:
                 temp = (temp[0] + temp[1]) / 2
                 edep = go.calibration.apply_energy_calibration_tof(edep, cc[h.paddle_id], temp)
@@ -258,11 +271,13 @@ if __name__ == '__main__':
         parser.error("--sat-correct and --sat-correct-simple are exclusive") # LOCAL (simple)
     if args.sat_correct_simple:  # LOCAL (simple)
         SAT_METHOD    = 'simple' # LOCAL (simple)
-    calibration_constants, all_paddle_temps = None, None  # LOCAL (uncommitted): undefined without --apply-energy-calib (upstream bug)
+    calibration_constants = None
+    all_paddle_temps      = None
     if args.apply_energy_calib:
         # Grace's energy corrections
         ## the calibration constants are stored in a .csv file: 
         calibration_constants = {}
+        
         with open("/home/gtytus/analysis/grace/python/edeps/final/paddle_calibrations.csv", newline="") as f:
             reader = csv.DictReader(f)
             for row in reader:

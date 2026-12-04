@@ -166,7 +166,7 @@ f32 g::TofHit::get_t0_relative() const {
 /// combine the slow timestamp with 
 /// the fast to get the full
 auto g::TofHit::get_timestamp48() const -> f64 {
-  f64 ts48 = timestamp16 << 16 | timestamp32;
+  f64 ts48 = (f64)(((u64)timestamp16 << 32) | (u64)timestamp32);
   return ts48;
 }
 

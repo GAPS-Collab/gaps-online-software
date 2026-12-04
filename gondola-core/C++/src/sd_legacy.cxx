@@ -1220,7 +1220,19 @@ auto CEventRec::fill_from_telemetry(g::TelemetryEvent* event,
 //------------------------------------------------------------------------
 
 auto CEventRec::GetGPSTime() const -> f64 {
-  u64 gps_time48 = 0x273000000000000 | (u64) gps_time_upper_ << 32 | (u64) gps_time_lower_;
+  // Only the lower 48 bits are sent, they wrap every 2^48*10ns = 32.58 days.
+  // Choose the period closest to the reference 2025-12-28 00:00 UTC (middle
+  // of the 2025/26 flight), valid 2025-12-11 17:03 - 2026-01-13 06:56 UTC.
+  // MUST be changed for data outside that window! 
+  // (same as GPS_TIMESTAMP48_REFERENCE in the rust code)
+  constexpr u64 PERIOD    = (u64)1 << 48;
+  constexpr u64 REFERENCE = (u64)1766880000 * 100000000;
+  u64 gps_time48 = (REFERENCE & ~(PERIOD - 1)) | (u64) gps_time_upper_ << 32 | (u64) gps_time_lower_;
+  if (gps_time48 > REFERENCE + PERIOD/2) {
+    gps_time48 -= PERIOD;
+  } else if (gps_time48 + PERIOD/2 < REFERENCE) {
+    gps_time48 += PERIOD;
+  }
   // this timestamp has 10ns precision 
   return (f64)gps_time48 * 1e-8;
 }

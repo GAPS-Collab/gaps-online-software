@@ -3,7 +3,11 @@
 """
 Bootstrap the telemetry data. This script will go through all 
 Telemetry data and create a directory structure with one 
-directory per run, including some metadata for this run. 
+directory per run, including some metadata for this run.
+
+In a second step, with --create-skeleton the exoskeleton can 
+be created - that is a stream of empty frames with frame 
+headers. 
 
 Another script can then parse binary data based on this run 
 meta informtion
@@ -67,14 +71,47 @@ if not go.version_at_least(GON_VERSION_REQUIRED):
     print(f'ERROR - got version {go.get_version()} but need version {GON_VERSION_REQUIRED}')
     raise ImportError("gondola needs to be at least version {GON_VERSION_REQUIRED}!")
 
-
-
 # special run times from the ELOG for specific runs:
 ELOG_RUNTIMES = {\
     251: (1765018167,1765054302),\
     243: (1764929769,1764966600),\
     240: (1764841147,1764868791)}
 
+def write_run_skeleton(outdir,meta):
+    """ 
+    Write skeleton files for each run, depending on what we got 
+    for the meta file. For each event id from start to stop 
+    (including those missing) we will write a frame with a header 
+
+    The file size is set to 14k events
+    This is a compromise - the TOF files have ~7k events, telemetry 
+    something like 11k-23k or so
+    """
+    print (f'-> Processing run {meta.run_id}')
+    # FIXME - gcu or gps time here? 
+    first_timestamp = go.io.get_utc_timestamp_from_unix(meta.start_gcu_time) 
+    # for the skeleton, we use the same timestamp per each file, when we 
+    # populate this, it will be changed 
+    first_event     = 1 # default
+    last_event      = meta.stop_event_id 
+    subrun_id       = 0 
+    writer          = go.io.CRWriter(str(outdir / Path(str(meta.run_id))), int(meta.run_id), timestamp=first_timestamp, subrun_id = subrun_id, delete_if_exist = True)
+
+    for k in tqdm.tqdm(range(first_event, last_event + 1)):
+        frame = go.io.CRFrame() 
+        head  = go.io.CRFrameHeader() 
+        head.event_id = k 
+        head.frame_id = k 
+        head.run_id   = meta.run_id 
+        frame.put_header(head) 
+        writer.add_frame(frame)
+        # start a new file every 14k events 
+        if (k != 0) and (k % 14000 == 0):
+            writer.close() 
+            subrun_id += 1
+            writer     = go.io.CRWriter(str(outdir / Path(str(meta.run_id))), int(meta.run_id), timestamp=first_timestamp, subrun_id = subrun_id)
+    # when everything is done, close the last writer 
+    writer.close()
 
 
 if __name__ == '__main__':
@@ -95,6 +132,10 @@ if __name__ == '__main__':
                         help='Just process a single run',
                         type=int,
                         default=-1)
+    parser.add_argument('--meta-tag',\
+                        help='Write a tag into the filename of the meta.toml files, so that it can be identified where they are coming from. This could be "gcu", "tof" or "auxgcu" for example',
+                        type=str,
+                        default='')
     parser.add_argument('--exclude-tracker-calib',\
                         help='Do not take any data into account which is happening during the tracker calibration',
                         action='store_true')
@@ -108,16 +149,33 @@ if __name__ == '__main__':
                         help='More verbose output')
     parser.add_argument('--quiet', action='store_true',\
                         help='Suppress unnecessary output (e.g. progressbar) for use on cluster!')
-    #parser.add_argument('--packet-tag',\
-    #                    help='When packing the TelemetryPackets in CRFrames, tag them with this prefix',
-    #                    type=str,
-    #                    default='SL')
-    
-    #parser.add_argument('--no-gps', action='store_true', \
-    #                    help='Ignore the GPS to find matching telemetry and tof timestamps. Only use the tof file timestamps')
-    #parser.add_argument('--reprocess', action='store_true', \
-    #                    help='Recalculate tof packets with latest version of the code')
+    parser.add_argument('--create-skeleton', action='store_true',\
+                        help='Run over existing .meta.toml files and create the (exo)skeleton for these files. That is write a caraspace file with only empty frames, except the CRFrameHeader!')
     args = parser.parse_args()
+    
+    if args.create_skeleton and not args.reuse_existing:
+        raise ValueError("Run meta.toml files have to be create first, before the skeleton can be created. This might change in the future, however, this extra step is required at the moment. Please also see the README.md") 
+
+    if args.create_skeleton: 
+        clean_runs = dict() 
+        run_dirs   = args.outdir.glob('*') 
+        for rd in run_dirs:
+            # FIXME - introduce regex here, or another step 
+            # which merges the .toml files first
+            meta_f = rd /f'{rd.name}.meta.toml' 
+            if not meta_f.exists():
+                meta_f = rd /f'{rd.name}.gcu.meta.toml' 
+                 
+            meta = go.run.RunMeta.load(rd / f'run{rd.name}.meta.toml') 
+            clean_runs[meta.run_id] = meta 
+        
+        print (f'-> {len(clean_runs)} runs available for processing!') 
+        if not clean_runs:
+            print (f'[ERROR] - no runs found!') 
+            sys.exit(1) 
+        for r in tqdm.tqdm(clean_runs):
+            write_run_skeleton(args.outdir, clean_runs[r]) 
+        sys.exit(0)
 
     if args.exclude_tracker_calib:
         tcw = go.db.TrackerCaliTimeWindow.all()
@@ -157,7 +215,11 @@ if __name__ == '__main__':
         # store the run informaton in a dict runid -> metadata 
         # we seem to have 545 runs, add some for good measure 
         # the first run is 10000
-        runs        = {10000 + k : go.run.RunMeta() for k in range(600)}
+        if args.only_run > 0:
+            runs = {args.only_run : go.run.RunMeta()}
+        else:
+            runs        = {10000 + k : go.run.RunMeta() for k in range(600)}
+        
         # for ground data, this is different, We have all kinds of 
         # run numbers which are typically smaller than 10000
         if args.ground:
@@ -170,12 +232,37 @@ if __name__ == '__main__':
         # tof disk drives 
         #tof_configs = dict()
         
+        #dbg_packs = []
+        
         # go with the one-file, one reader even though it is 
         # a bit slower, but then we can get our progressbar :) 
+        done   = False
+        run_id = 0
         for fname in tqdm.tqdm(data, desc='Looping over .bin files', disable=args.quiet):
+            if done: 
+                print (f'Finished! We were instructed to look only at run {args.run_io}')
+                break
             reader = go.io.TelemetryPacketReader(fname, dedup=args.ground) 
+            print (fname, run_id)
             for pack in reader:
                 if pack.is_event_packet:
+                    if pack.packet_type == go.packets.TelemetryPacketType.NoTofDataEvent:
+                        #meta      = runs[run_id] 
+                        #meta.missing_tofpack += 1 
+                        continue
+                    run_id     = pack.run_id 
+                    if run_id == 0 or run_id is None:
+                        continue # just the packet is broken, this can be passed on 
+                                 # silently 
+                    # break this is we are far enough from the run we specifically want to 
+                    # look at specifically  
+                    if args.only_run > 0:
+                        safety_margin = 2
+                        if run_id < args.only_run - safety_margin:
+                            continue 
+                        if run_id > args.only_run + safety_margin:
+                            done = True
+                            break
                     try:
                         ev     = go.events.TelemetryEvent.from_telemetrypacket(pack) 
                     except Exception as e:
@@ -184,19 +271,22 @@ if __name__ == '__main__':
                                  # at some other time. For now, these will simply be 
                                  # missing
                     tof        = ev.tof
-                    run_id     = tof.run_id 
                     gpstime    = tof.timestamp48*1e-8
                     event_id   = ev.event_id
+                    triggers   = tof.trigger_sources
                     gcutime    = pack.header.gcutime 
-                    if run_id == 0:
-                        continue # just the packet is broken, this can be passed on 
-                                 # silently 
-                    if run_id < 10000 and not run_id < 10000 and args.ground:
+                    # ground data has to be marked specifically with the --ground flag
+                    if not args.ground and run_id < 10000:
+                    #if run_id < 10000 and not run_id < 10000 and args.ground:
                         print("-> [WARN} There is a run id < 10000. This might be ground data?")
                         continue 
                     if args.ground and run_id >= 10000:
                         if args.verbose:
                             print ('-> [WARN] Supposed to process ground data, however, this is run {run_id}!')
+                        continue
+                    # don't write meta files for other runs if we are 
+                    # only processing a single run
+                    if args.only_run > 0 and args.only_run != run_id:
                         continue
                     meta      = runs[run_id] 
                     if gcutime < meta.start_gcu_time or meta.start_gcu_time == 0:
@@ -211,7 +301,29 @@ if __name__ == '__main__':
                         meta.start_event_id = event_id 
                     if event_id > meta.stop_event_id:
                         meta.stop_event_id  = event_id
+                    for k in triggers:
+                        if k == go.events.TriggerType.Track:
+                            meta.n_track_trgs += 1 
+                        if k == go.events.TriggerType.Gaps:
+                            meta.n_gaps_trgs  += 1
+                    #dbg_packs.append(pack) 
                     meta.n_events += 1 
+        # debug - delete me 
+        #dbg_dict = {} 
+        #print (len(dbg_packs))
+        #for k in dbg_packs:
+        #    if k.event_id in dbg_dict:
+        #        dbg_dict[k.event_id].append(k) 
+        #    else:
+        #        dbg_dict[k.event_id] = [k] 
+        ##print (dbg_dict)
+        #for k in dbg_dict:
+        #    if len(dbg_dict[k]) > 1:
+        #        #print (k, dbg_dict[k]) 
+        #        for j in dbg_dict[k]:
+        #            print (go.events.TelemetryEvent.from_telemetrypacket(j))
+        #        raise
+        #raise
         # clean out non-populated runs 
         clean_runs = dict() 
         for r in runs:
@@ -226,7 +338,13 @@ if __name__ == '__main__':
         for r in clean_runs:    
             run_dir = args.outdir / f'{r}' 
             run_dir.mkdir(parents=True, exist_ok=True) 
-            metadata_file = Path(f'{run_dir}/run{r}.meta.toml') 
+            # we can write a tag here into the filename. The meta file with a 
+            # tag will not, however, be automatically be used when we run 
+            # this script with --reuses-existing 
+            if args.meta_tag:
+                metadata_file = Path(f'{run_dir}/run{r}.{args.meta_tag}.meta.toml') 
+            else:
+                metadata_file = Path(f'{run_dir}/run{r}.meta.toml') 
             with open(metadata_file,'w') as meta_f:
                 meta = clean_runs[r]
                 if args.ground:
@@ -234,7 +352,7 @@ if __name__ == '__main__':
                     meta.runtime_h      = (meta.stop_gcu_time - meta.start_gcu_time)/3600 
                 else:
                     meta.runtime_h      = (meta.stop_gps_time - meta.start_gps_time)/3600 
-                meta.missing_evids  = (meta.stop_event_id  - meta.start_event_id) - meta.n_events
+                meta.missing_evids  = ( 1 + meta.stop_event_id  - meta.start_event_id) - meta.n_events
                 meta.avg_rate       = meta.n_events / (3600*meta.runtime_h)
                 meta.to_toml(meta_f)
         if args.bootstrap_only:
