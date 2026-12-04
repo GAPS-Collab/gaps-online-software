@@ -106,6 +106,17 @@ def sat_corrected_peaks(h):
             peaks[i] = float(SAT_CORRECTOR.predict(ob)[0])
     return peaks
 
+def grace_energy_calibration(edep, cc, temperature_paddle):
+    # LOCAL: Grace's apply_constants.py (GAPS-Collab/analysis grace/python/edeps/final): temperature correction, then
+    # x normalization_coeff. Replaces go.calibration.apply_energy_calibration_tof, which multiplies by 1.22/coefficient
+    # and so inverts the inter-paddle normalisation (kept unchanged in gondola: fixing it there needs a gondola rebuild).
+    # CAVEAT: Grace fitted normalization_coeff on the official v26.08 energy edep_att_birk (end-normalised attenuation,
+    # the pre-5652fdcb036 Birks bug), ~1.9x the h.edep used here: on h.edep the paddles equalise (~4 % MIP spread) but the
+    # vertical MIP lands at ~0.62 MeV instead of 1.22 until the coefficients are refit on h.edep.
+    mpv_predicted = temperature_paddle*cc["slope"] + cc["y_intercept"]
+    mpv_reference = cc["T_avg"]*cc["slope"] + cc["y_intercept"]
+    return edep*(mpv_reference/mpv_predicted)*cc["coefficient"]
+
 #def get_refined_edep(paddle_num, edep, cc, temperature_paddle):
 #    """
 #    Fix the temperature dependent gain by 
@@ -176,32 +187,21 @@ def rust_to_cxx_bridge(event, tof_paddles, cc = None, all_paddle_temps = None):
         h_cxx.paddle_len = h.paddle_len/10
         h_cxx.event_t0   = h.event_t0
 
-        # this is the uncorrected energy 
-        h_cxx.edep_corrected = h.edep
+        # 1) this is the uncorrected energy
+        edep = h.edep
+        # 2) saturation correction
         if SAT_METHOD is not None and max(h.peak_a, h.peak_b) >= SAT_MV: # LOCAL (simple): was SAT_CORRECTOR is not None
             h_cxx.peak_a, h_cxx.peak_b = sat_corrected_peaks(h) if SAT_METHOD == 'bdt' else simple_corrected_peaks(h) # LOCAL (simple)
             # same formula as h.edep, but with the corrected peaks
             edep = h_cxx.edep
-        if cc is not None: 
-            # energy correction - cc are the global 
-            # energy conrrecton constants 
-            #print (f'cxx edep {h_cxx.edep}, cxx edep att {h_cxx.edep_att}, cxx edep birk {h_cxx.edep_birk}, rust edep {h.edep}, rust edep att {h.edep_att}, rust dedep birk {h.edep_att_birk}')
-            #print ('-- -- -- -- --')
-            if h.paddle_id in cc.keys():
-                temp = all_paddle_temps[h.paddle_id].get_for_ts(cxx_tof_event.timestamp48)
-                if temp[0] == -273.0 or temp[1] == -273.0:
-                    pass # we have already filled the energy deposition and have to leave it
-                         # since we don't have temperature information
-                    #h_cxx.edep_corrected = h.edep_att_birk
-                    #print (cxx_tof_event.timestamp48)
-                    #print (f'Paddle temperature {temp} invalid!')
-                else:
-                    temp = (temp[0] + temp[1]) / 2
-                    r_edep =  go.calibration.apply_energy_calibration_tof(h.edep, cc[h.paddle_id], temp)
-                    h_cxx.edep_corrected = r_edep
+        # 3) temperature/MIP calibration of the (sat-corrected) energy
+        if cc is not None and h.paddle_id in cc:
+            temp = all_paddle_temps[h.paddle_id].get_for_ts(cxx_tof_event.timestamp48)
+            if temp[0] == -273.0 or temp[1] == -273.0:
+                pass # no temperature information -> keep the energy from 1)/2)
             else:
                 temp = (temp[0] + temp[1]) / 2
-                edep = go.calibration.apply_energy_calibration_tof(edep, cc[h.paddle_id], temp)
+                edep = grace_energy_calibration(edep, cc[h.paddle_id], temp) # LOCAL: was go.calibration.apply_energy_calibration_tof (1.22/coefficient bug)
         h_cxx.edep_corrected = edep
         cxx_hits.append(h_cxx)
     cxx_tof_event.hits = cxx_hits 
@@ -277,8 +277,7 @@ if __name__ == '__main__':
         # Grace's energy corrections
         ## the calibration constants are stored in a .csv file: 
         calibration_constants = {}
-        
-        with open("/home/gtytus/analysis/grace/python/edeps/final/paddle_calibrations.csv", newline="") as f:
+        with open("/home/gaps/software/birks_paddle_calibrations.csv", newline="") as f: # LOCAL: was /home/gtytus/analysis/grace/python/edeps/final/paddle_calibrations.csv (GAPS-Collab/analysis grace/python/edeps/final/birks_law/birks_paddle_calibrations.csv)
             reader = csv.DictReader(f)
             for row in reader:
                 paddle = int(row["paddle"])
