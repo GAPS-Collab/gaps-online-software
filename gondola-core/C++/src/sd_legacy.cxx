@@ -4,6 +4,7 @@
 #include <algorithm> 
 #include <cmath>
 #include <initializer_list>
+#include <unordered_map>  // LOCAL FIX (hindex)
 
 #include "TChain.h"
 #include "TFileMerger.h"
@@ -1032,20 +1033,24 @@ auto CEventRec::fill_from_telemetry(g::TelemetryEvent* event,
     trigger_vids.push_back(pmap.at(pid).volume_id);
   }
   Vec<g::TofHit> hits_for_recevent = {};
+  // LOCAL FIX (hindex): upstream incremented hit_index before use (raw hit j -> slot j+1, last hit written out of
+  // bounds) and took size()-1 before push_back (value one too low, first hit -> -1). Now: raw hit j -> slot j,
+  // value = position of the hit in hitseries_ (TOF rec hits are appended first, in this order, below).
+  usize const tof_rec_offset = hitseries_.size();
   usize hit_index = 0;
-  for (auto const &hit : event->tof_event.hits) { // 
-    hit_index += 1;
+  for (auto const &hit : event->tof_event.hits) { //
+    usize const raw_j = hit_index++;
     if (apply_elena_cut && !elena_cut(hit)) {
       continue;
     }
-    // we have to fix the hit index in the raw tree 
-    // this works, because the order of hits in 
-    // tof_event->hits is the same as when we used 
-    // it in CRawTof;::fill_from_telemetry
-    if (raw_tof != nullptr) {
-      raw_tof->hits.hindex[hit_index]= hits_for_recevent.size() -1;
-    }
     hits_for_recevent.push_back(hit);
+    // we have to fix the hit index in the raw tree
+    // this works, because the order of hits in
+    // tof_event->hits is the same as when we used
+    // it in CRawTof;::fill_from_telemetry
+    if (raw_tof != nullptr && raw_j < raw_tof->hits.hindex.size()) {
+      raw_tof->hits.hindex[raw_j] = (i32)(tof_rec_offset + hits_for_recevent.size() - 1);
+    }
   }
   for (auto const &hit : hits_for_recevent) {
     auto pdl = pmap.at((int)hit.paddle_id);
@@ -1079,9 +1084,17 @@ auto CEventRec::fill_from_telemetry(g::TelemetryEvent* event,
   }
   // do the same thing with the hit index again, 
   // this time for the tracker
-  hit_index = 0;
+  // LOCAL FIX (hindex): the raw TRK tree is filled from ev_for_raw (all hits incl. pulsed channels), this loop runs
+  // over ev_for_rec (pulsed removed), so position j here is NOT position j in the raw arrays (and upstream also wrote
+  // to slot j+1, out of bounds for the last hit). Match by channel identity (layer,row,module,channel) instead.
+  auto trk_key = [](u8 l, u8 r, u8 m, u8 c) -> u32 { return ((u32)l << 24) | ((u32)r << 16) | ((u32)m << 8) | (u32)c; };
+  std::unordered_map<u32, Vec<usize>> raw_trk_pos;
+  if (raw_trk != nullptr) {
+    for (usize j = raw_trk->layer.size(); j-- > 0;) {   // reversed, so pop_back() hands out the earliest raw hit
+      raw_trk_pos[trk_key(raw_trk->layer[j], raw_trk->row[j], raw_trk->module[j], raw_trk->channel[j])].push_back(j);
+    }
+  }
   for (auto const &hit : event->trk_hits) {
-    hit_index += 1;
     if (hit.energy < mev_cut) {
       continue;
     }
@@ -1102,7 +1115,11 @@ auto CEventRec::fill_from_telemetry(g::TelemetryEvent* event,
     reco_hit.energydep_     = hit.energy;
     hitseries_.push_back(reco_hit); 
     if (raw_trk != nullptr) {
-      raw_trk->hindex[hit_index] = hitseries_.size() - 1;
+      auto it = raw_trk_pos.find(trk_key((u8)hit.layer, (u8)hit.row, (u8)hit.module, (u8)hit.channel));
+      if (it != raw_trk_pos.end() && !it->second.empty()) {
+        raw_trk->hindex[it->second.back()] = (i32)(hitseries_.size() - 1);
+        it->second.pop_back();
+      }
     }
   } 
   PacketType = packet_type;
