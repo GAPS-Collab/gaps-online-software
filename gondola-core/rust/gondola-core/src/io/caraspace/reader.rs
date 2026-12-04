@@ -239,6 +239,15 @@ impl CRReader {
     }
   }
 
+  /// The summary of the whole run, combined from the 
+  /// footers of all files (None if no file has a footer). 
+  /// 
+  /// # Panics:
+  ///   If the files belong to different runs
+  pub fn get_run_summary(&self) -> Option<RunSummary> {
+    RunSummary::from_file_summaries(&self.filenames, &self.summaries)
+  }
+
   /// The summary of the file which is currently read
   pub fn get_current_summary(&self) -> Option<CRFileSummary> {
     match self.summaries.get(self.file_idx) {
@@ -662,6 +671,15 @@ impl CRReader {
     self.summaries.clone()
   }
 
+  /// The summary of the whole run, combined from the 
+  /// footers of all files (None if no file has a footer). 
+  /// Panics if the files belong to different runs.
+  #[getter]
+  #[pyo3(name="run_summary")]
+  fn get_run_summary_py(&self) -> Option<RunSummary> {
+    self.get_run_summary()
+  }
+
   /// The summary of the file which is currently read 
   /// (None if it does not have a footer)
   #[getter]
@@ -750,7 +768,7 @@ mod tests {
 
   /// A file written by CRWriter, with footer
   fn write_with_footer(dir : &Path, subrun : u64, ts : &str, evids : std::ops::Range<u32>) -> String {
-    let mut wr = CRWriter::new(dir.to_str().unwrap().to_string(), 42, Some(subrun), Some(String::from(ts)), None);
+    let mut wr = CRWriter::new(dir.to_str().unwrap().to_string(), 42, Some(subrun), Some(String::from(ts)), None, false);
     for evid in evids {
       wr.add_frame(&event_frame(evid));
     }

@@ -18,6 +18,8 @@ pub use file_summary::{
   CRFILESUMMARY_NAME,
   CRFILESUMMARY_MAGIC,
 };
+pub mod run_summary;
+pub use run_summary::RunSummary;
 pub mod frame;
 pub use frame::{
   CRFrameObjectType,
