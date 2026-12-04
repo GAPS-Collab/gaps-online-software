@@ -16,9 +16,11 @@ import csv
 from pathlib import Path
 from dataclasses import dataclass
 
+
 # try to suppress RUST logging
 import logging
 logging.getLogger('go').addHandler(logging.NullHandler())
+
 
 # check gondola version
 GON_VERSION_REQUIRED = '0.12.37'
@@ -58,8 +60,32 @@ except ImportError:
 
 # saturated pulse corrector (sat_pulse_corrector/, model v2), enabled by --sat-correct
 SAT_CORRECTOR = None
-SAT_MV        = 740.0 # onboard peak at/above this is DRS4-saturated
+SAT_MV        = 740.0 # 
 SAT_X_MAX_CM  = 90.0  # the model is valid for |x| < 90 cm
+SAT_METHOD    = None  # (--sat-correct) or (--sat-correct-simple)
+
+
+SIMPLE_2025 = {'near'   : (12.2485, 1.01828 , 467.976),
+               'middle' : (7.86162, 1.15745 , 484.273),
+               'far'    : (3.0275 , 0.610848, 569.51 )}
+# we have to rescale these quantities a bit so that they better map to 550... These were fit at 500 mV
+SIMPLE_W_OFFSET_NS = 1.07
+SIMPLE_RS_SCALE    = 1.18
+
+def simple_corrected_peaks(h):
+    x     = (h.pos - h.paddle_len/2)/10 # cm from the paddle center, positive away from A
+    peaks = [h.peak_a, h.peak_b]
+    for i, (a, b, x_ob) in enumerate((('a', 'b', x), ('b', 'a', -x))):
+        g  = lambda name, end : getattr(h, f'{name}_{end}')
+        width, rs = g('TOT_low', a) + SIMPLE_W_OFFSET_NS, SIMPLE_RS_SCALE*g('TOT_slp_low', a)
+        valid = g('peak', a) >= SAT_MV and abs(x_ob) < SAT_X_MAX_CM \
+                and g('charge', a) > 0 and g('charge', b) > 0 and g('peak', b) > 0 \
+                and g('TOT_low', a) > 0 and g('TOT_slp_low', a) > 0
+        if valid:
+            region = 'near' if x_ob < -30 else ('far' if x_ob > 30 else 'middle')
+            ws, rss, c = SIMPLE_2025[region]
+            peaks[i] = float(ws*width + rss*rs + c)
+    return peaks
 
 def sat_corrected_peaks(h):
     #applies correction to hits.
@@ -151,8 +177,8 @@ def rust_to_cxx_bridge(event, tof_paddles, cc = None, all_paddle_temps = None):
         # 1) this is the uncorrected energy
         edep = h.edep
         # 2) saturation correction
-        if SAT_CORRECTOR is not None and max(h.peak_a, h.peak_b) >= SAT_MV:
-            h_cxx.peak_a, h_cxx.peak_b = sat_corrected_peaks(h)
+        if SAT_METHOD is not None and max(h.peak_a, h.peak_b) >= SAT_MV: # LOCAL (simple): was SAT_CORRECTOR is not None
+            h_cxx.peak_a, h_cxx.peak_b = sat_corrected_peaks(h) if SAT_METHOD == 'bdt' else simple_corrected_peaks(h) # LOCAL (simple)
             # same formula as h.edep, but with the corrected peaks
             edep = h_cxx.edep
         # 3) temperature/MIP calibration of the (sat-corrected) energy
@@ -211,6 +237,9 @@ if __name__ == '__main__':
     parser.add_argument('--sat-correct', action='store_true',\
                         help="Replace the peaks of DRS4-saturated TOF hit ends with the prediction of the saturated pulse corrector (sat_pulse_corrector, v2) and recalculate the energy deposition",\
                         default=False)
+    parser.add_argument('--sat-correct-simple', action='store_true',\
+                        help="LOCAL (simple): like --sat-correct, but with the 2025 linear fit (peak = a*Width + b*RiseSlope + c, near/middle/far) instead of the BDT",\
+                        default=False)
     parser.add_argument('-o','--outdir',\
                         help='Outdir for .root output files',
                         type=Path,
@@ -224,6 +253,11 @@ if __name__ == '__main__':
         sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'sat_pulse_corrector'))
         from sat_corrector import SatCorrector
         SAT_CORRECTOR = SatCorrector()
+        SAT_METHOD    = 'bdt'    # LOCAL (simple)
+    if args.sat_correct and args.sat_correct_simple: # LOCAL (simple)
+        parser.error("--sat-correct and --sat-correct-simple are exclusive") # LOCAL (simple)
+    if args.sat_correct_simple:  # LOCAL (simple)
+        SAT_METHOD    = 'simple' # LOCAL (simple)
     calibration_constants, all_paddle_temps = None, None  # LOCAL (uncommitted): undefined without --apply-energy-calib (upstream bug)
     if args.apply_energy_calib:
         # Grace's energy corrections

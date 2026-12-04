@@ -1,9 +1,14 @@
+"""
+loads BDT and applies correction factor when called
+"""
+
 import json
 from pathlib import Path
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
 STATE_OF_THE_ART = HERE / "v2" / "model.txt"
+
 # input name -> (TofHit field, transform)
 ln, nan0, ident = np.log, (lambda v: np.nan_to_num(v, nan=0.0)), (lambda v: v)
 TRANSFORMS = {"ln ob_pk_A": ("ob_pk_A", ln), "ln ob_q_A": ("ob_q_A", ln), "ob_tot550_A": ("ob_tot550_A", ident),
@@ -16,8 +21,8 @@ FIELDS = tuple(TRANSFORMS[f][0] for f in FEATURES)
 V2_FEATURES = ["ob_tot725_A", "ob_rs550_A (NaN->0)", "ob_tot550_A", "ob_rs725_A (NaN->0)", "x_ob", "ln ob_q_A",
                "ln ob_q_B", "ob_pedrms_A"]
 
-# training maximum of the end-A TOTs [ns] per version (frozen training set, train_v2.prep); above it the linear leaves
-# extrapolate with nothing to check them against (v2_input_domain.py: 3.4 % of flight saturated ends)
+# training maximum of the end-A TOTs [ns] per version (frozen training , train_v2.prep); above it the linear leaves
+# extrapolate with nothing to check them against (v2_input_domain.py: 3.4 %of flight saturated ends)
 TOT_MAX = {"v2": {"ob_tot725_A": 56.28125, "ob_tot550_A": 61.125}}
 
 
@@ -34,10 +39,14 @@ class SatCorrector:
         self.names = json.loads(fj.read_text()) if fj.exists() else FEATURES
         assert self.booster.num_feature() == len(self.names), (self.path, self.names)
 
+
+
     def predict(self, h):
         return np.exp(self.booster.predict(features(h, self.names)))
 
+
+
     def tot_in_range(self, h):
-        """True where both end-A TOTs are within the training maximum of this version."""
+        #True where both end-A TOTs are within the training maximum of this version." 
         mx = TOT_MAX[self.path.parent.name]
         return np.all([np.asarray(h[TRANSFORMS[f][0]], float) <= m for f, m in mx.items()], axis=0)
