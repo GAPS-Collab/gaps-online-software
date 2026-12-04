@@ -13,29 +13,6 @@ Another script can then parse binary data based on this run
 meta informtion
 """
 
-## Some overview information about the different disk drives 
-# 2 disks on the gcu
-#(py3) gaps@gse7:~$ ls /gaps_binaries/gcu/disk_a/ | wc -l
-#881
-#(py3) gaps@gse7:~$ ls /gaps_binaries/gcu/disk_b/ | wc -l
-#10692
-# telemetry (starlink)
-#(py3) gaps@gse7:~$ ls /gaps_binaries/live/raw/starlink | wc -l
-#54997
-# 2 drives on the aux gcu
-#(py3) gaps@gse7:~$ ls /sqlRAID/flight_drives/aux_gcu_1_gaps_data/ | wc -l
-#42511
-#(py3) gaps@gse7:~$ ls /sqlRAID/flight_drives/aux_gcu_2_backup_data/ | wc -l
-#42515
-# --- UH
-# on uhcra we have 
-#❯ ls /data1/nextcloud/cra_data/data/binaries_berkeley/starlink | wc -l
-#60257 [not consistent with B]
-#❯ ls /data1/nextcloud/cra_data/data/binaries_berkeley/auxgcu/disk_a | wc -l
-#30188 [not consistent with B]
-# FIXME !! Here is another one, which should be the actual gcu disks! 
-# ls /data1/nextcloud/cra_data/data/binaries_berkeley/gcu_2_gcupool | wc -l
-#53425
 
 import os
 import shutil
@@ -66,7 +43,7 @@ cb.visual.set_style_default()
 cb.visual.set_style_streamlit_dark() 
 
 # check gondola version
-GON_VERSION_REQUIRED = '0.12.32' 
+GON_VERSION_REQUIRED = '0.12.37' # <= new features introduce in 0.12.37, frame headers + summaries 
 if not go.version_at_least(GON_VERSION_REQUIRED):
     print(f'ERROR - got version {go.get_version()} but need version {GON_VERSION_REQUIRED}')
     raise ImportError("gondola needs to be at least version {GON_VERSION_REQUIRED}!")
