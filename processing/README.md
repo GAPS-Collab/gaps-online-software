@@ -43,11 +43,13 @@ by the `--reuse-existing` flag.
 
 `uv run bootstrapl0.py -o /data/stoessl/datasets/gaps/2025/flight/L0   --create-skeleton --reuse-existing` 
 
-### third to n'th step - include more data sources. 
+### third to n'th step - "hydration" (include more data sources). 
 
 Now as we ave basically a copy of the gcu disk data wrapped in caraspace 
 files, we can add more data sources to this structure. 
 Noticeable data sources are:
+
+* gcu disk data: what we recorded in flight, except RBWaveform
 
 * telemetry: containing RBWaveform data
 
@@ -57,5 +59,10 @@ Noticeable data sources are:
 
 Each individual CRFrame will record the data sources it contains data from in its header
 
+The hydration step is done with `hydratel0.py`. Noticeable options are 
+`uv run hydratel0.py --l0-dir <l0 directory structure>  --data-source <type of data source to add, e.g. "gcu">  -o <output dir for a full copy, without it, it will overwrite the previous iteration non-destructively (just adding to the frames> --run-id <int>`
 
+If RBWaveform should be added, additonally `--rb-waveform` needs to be specified and `--data-source` needs to be `telemetry` (and the input data needs to be data actually sent over telemetry, not disk)
+
+Another option is `--clean-files` which given (together with `--l0-dir`) will purge everything from the files besides the header
 

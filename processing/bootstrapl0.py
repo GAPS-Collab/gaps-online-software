@@ -3,7 +3,11 @@
 """
 Bootstrap the telemetry data. This script will go through all 
 Telemetry data and create a directory structure with one 
-directory per run, including some metadata for this run. 
+directory per run, including some metadata for this run.
+
+In a second step, with --create-skeleton the exoskeleton can 
+be created - that is a stream of empty frames with frame 
+headers. 
 
 Another script can then parse binary data based on this run 
 meta informtion
@@ -66,8 +70,6 @@ GON_VERSION_REQUIRED = '0.12.32'
 if not go.version_at_least(GON_VERSION_REQUIRED):
     print(f'ERROR - got version {go.get_version()} but need version {GON_VERSION_REQUIRED}')
     raise ImportError("gondola needs to be at least version {GON_VERSION_REQUIRED}!")
-
-
 
 # special run times from the ELOG for specific runs:
 ELOG_RUNTIMES = {\
@@ -149,20 +151,11 @@ if __name__ == '__main__':
                         help='Suppress unnecessary output (e.g. progressbar) for use on cluster!')
     parser.add_argument('--create-skeleton', action='store_true',\
                         help='Run over existing .meta.toml files and create the (exo)skeleton for these files. That is write a caraspace file with only empty frames, except the CRFrameHeader!')
-
-    #parser.add_argument('--packet-tag',\
-    #                    help='When packing the TelemetryPackets in CRFrames, tag them with this prefix',
-    #                    type=str,
-    #                    default='SL')
-    
-    #parser.add_argument('--no-gps', action='store_true', \
-    #                    help='Ignore the GPS to find matching telemetry and tof timestamps. Only use the tof file timestamps')
-    #parser.add_argument('--reprocess', action='store_true', \
-    #                    help='Recalculate tof packets with latest version of the code')
     args = parser.parse_args()
     
     if args.create_skeleton and not args.reuse_existing:
         raise ValueError("Run meta.toml files have to be create first, before the skeleton can be created. This might change in the future, however, this extra step is required at the moment. Please also see the README.md") 
+
     if args.create_skeleton: 
         clean_runs = dict() 
         run_dirs   = args.outdir.glob('*') 
@@ -183,6 +176,7 @@ if __name__ == '__main__':
         for r in tqdm.tqdm(clean_runs):
             write_run_skeleton(args.outdir, clean_runs[r]) 
         sys.exit(0)
+
     if args.exclude_tracker_calib:
         tcw = go.db.TrackerCaliTimeWindow.all()
         if not tcw:
@@ -221,7 +215,11 @@ if __name__ == '__main__':
         # store the run informaton in a dict runid -> metadata 
         # we seem to have 545 runs, add some for good measure 
         # the first run is 10000
-        runs        = {10000 + k : go.run.RunMeta() for k in range(600)}
+        if args.only_run > 0:
+            runs = {args.only_run : go.run.RunMeta()}
+        else:
+            runs        = {10000 + k : go.run.RunMeta() for k in range(600)}
+        
         # for ground data, this is different, We have all kinds of 
         # run numbers which are typically smaller than 10000
         if args.ground:
@@ -234,16 +232,37 @@ if __name__ == '__main__':
         # tof disk drives 
         #tof_configs = dict()
         
+        #dbg_packs = []
+        
         # go with the one-file, one reader even though it is 
         # a bit slower, but then we can get our progressbar :) 
+        done   = False
+        run_id = 0
         for fname in tqdm.tqdm(data, desc='Looping over .bin files', disable=args.quiet):
+            if done: 
+                print (f'Finished! We were instructed to look only at run {args.run_io}')
+                break
             reader = go.io.TelemetryPacketReader(fname, dedup=args.ground) 
+            print (fname, run_id)
             for pack in reader:
                 if pack.is_event_packet:
                     if pack.packet_type == go.packets.TelemetryPacketType.NoTofDataEvent:
                         #meta      = runs[run_id] 
                         #meta.missing_tofpack += 1 
                         continue
+                    run_id     = pack.run_id 
+                    if run_id == 0 or run_id is None:
+                        continue # just the packet is broken, this can be passed on 
+                                 # silently 
+                    # break this is we are far enough from the run we specifically want to 
+                    # look at specifically  
+                    if args.only_run > 0:
+                        safety_margin = 2
+                        if run_id < args.only_run - safety_margin:
+                            continue 
+                        if run_id > args.only_run + safety_margin:
+                            done = True
+                            break
                     try:
                         ev     = go.events.TelemetryEvent.from_telemetrypacket(pack) 
                     except Exception as e:
@@ -252,13 +271,10 @@ if __name__ == '__main__':
                                  # at some other time. For now, these will simply be 
                                  # missing
                     tof        = ev.tof
-                    run_id     = tof.run_id 
                     gpstime    = tof.timestamp48*1e-8
                     event_id   = ev.event_id
+                    triggers   = tof.trigger_sources
                     gcutime    = pack.header.gcutime 
-                    if run_id == 0:
-                        continue # just the packet is broken, this can be passed on 
-                                 # silently 
                     # ground data has to be marked specifically with the --ground flag
                     if not args.ground and run_id < 10000:
                     #if run_id < 10000 and not run_id < 10000 and args.ground:
@@ -267,6 +283,10 @@ if __name__ == '__main__':
                     if args.ground and run_id >= 10000:
                         if args.verbose:
                             print ('-> [WARN] Supposed to process ground data, however, this is run {run_id}!')
+                        continue
+                    # don't write meta files for other runs if we are 
+                    # only processing a single run
+                    if args.only_run > 0 and args.only_run != run_id:
                         continue
                     meta      = runs[run_id] 
                     if gcutime < meta.start_gcu_time or meta.start_gcu_time == 0:
@@ -281,7 +301,29 @@ if __name__ == '__main__':
                         meta.start_event_id = event_id 
                     if event_id > meta.stop_event_id:
                         meta.stop_event_id  = event_id
+                    for k in triggers:
+                        if k == go.events.TriggerType.Track:
+                            meta.n_track_trgs += 1 
+                        if k == go.events.TriggerType.Gaps:
+                            meta.n_gaps_trgs  += 1
+                    #dbg_packs.append(pack) 
                     meta.n_events += 1 
+        # debug - delete me 
+        #dbg_dict = {} 
+        #print (len(dbg_packs))
+        #for k in dbg_packs:
+        #    if k.event_id in dbg_dict:
+        #        dbg_dict[k.event_id].append(k) 
+        #    else:
+        #        dbg_dict[k.event_id] = [k] 
+        ##print (dbg_dict)
+        #for k in dbg_dict:
+        #    if len(dbg_dict[k]) > 1:
+        #        #print (k, dbg_dict[k]) 
+        #        for j in dbg_dict[k]:
+        #            print (go.events.TelemetryEvent.from_telemetrypacket(j))
+        #        raise
+        #raise
         # clean out non-populated runs 
         clean_runs = dict() 
         for r in runs:

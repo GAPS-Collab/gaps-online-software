@@ -21,7 +21,7 @@ import logging
 logging.getLogger('go').addHandler(logging.NullHandler())
 
 # check gondola version
-GON_VERSION_REQUIRED = '0.12.37' 
+GON_VERSION_REQUIRED = '0.12.36' 
 if not go.version_at_least(GON_VERSION_REQUIRED):
     print(f'ERROR - got version {go.get_version()} but need version {GON_VERSION_REQUIRED}')
     raise ImportError("gondola needs to be at least version {GON_VERSION_REQUIRED}!")
@@ -55,27 +55,6 @@ except ImportError:
     print ("Unable to import python/C++ bindings for gondola (gondola_cxx)")
     import sys
     sys.exit(1)
-
-#def get_refined_edep(paddle_num, edep, cc, temperature_paddle):
-#    """
-#    Fix the temperature dependent gain by 
-#    applying Grace's constants
-#    """
-#    ## we need to apply the slope and y_intercept to each temperature value, to get a predicted MPV from the fit: 
-#    slope          = cc["slope"]
-#    y_int          = cc["y_intercept"]
-#    t_avg          = cc["T_avg"] 
-#    mpv_predicted  = temperature_paddle*slope + y_int
-#    mpv_reference  = t_avg*slope + y_int
-#    #print (mpv_reference) 
-#    #print (mpv_predicted)
-#    #print (edep)
-#    # temperature calibration formula:
-#    edep_corrected = edep*(mpv_reference/mpv_predicted)
-#    #print (edep,edep_corrected)
-#    #print ('-----------------')
-#    coefficient    = 1.22/cc["coefficient"]
-#    return edep_corrected*coefficient
 
 # bridge the gap between the rust library and the C++ library. 
 # the difference is not immediately obvious, it is just the 
@@ -142,7 +121,7 @@ def rust_to_cxx_bridge(event, tof_paddles, cc = None, all_paddle_temps = None):
                     #print (f'Paddle temperature {temp} invalid!')
                 else:
                     temp = (temp[0] + temp[1]) / 2
-                    r_edep =  go.calibration.apply_energy_calibration_tof(h.paddle_id, h.edep_att_birk, cc[h.paddle_id], temp)
+                    r_edep =  go.calibration.apply_energy_calibration_tof(h.edep, cc[h.paddle_id], temp)
                     h_cxx.edep_corrected = r_edep
             else:
                 h_cxx.edep_corrected = h.edep
@@ -199,10 +178,13 @@ if __name__ == '__main__':
     #parser.add_argument('-v','--verbose', action='store_true',\
     #                    help='More verbose output')
     args = parser.parse_args()
+    calibration_constants = None
+    all_paddle_temps      = None
     if args.apply_energy_calib:
         # Grace's energy corrections
         ## the calibration constants are stored in a .csv file: 
         calibration_constants = {}
+        
         with open("/home/gtytus/analysis/grace/python/edeps/final/paddle_calibrations.csv", newline="") as f:
             reader = csv.DictReader(f)
             for row in reader:
