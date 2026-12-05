@@ -1,11 +1,13 @@
 <map id="/home/runner/work/gaps&#45;online&#45;software/gaps&#45;online&#45;software/gondola&#45;core/C++/src/version.cxx" name="/home/runner/work/gaps&#45;online&#45;software/gaps&#45;online&#45;software/gondola&#45;core/C++/src/version.cxx">
-<area shape="rect" id="Node000001" title=" " alt="" coords="186,5,378,75"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="190,123,270,148"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="266,76,246,112,241,109,261,73"/>
-<area shape="rect" id="Node000003" href="$version_8h.html" title=" " alt="" coords="294,123,377,148"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="304,73,324,109,319,112,299,76"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="279,5,471,75"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="283,123,363,148"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="359,76,339,112,334,109,354,73"/>
+<area shape="rect" id="Node000003" href="$version_8h.html" title=" " alt="" coords="387,123,470,148"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="397,73,417,109,413,112,392,76"/>
 <area shape="rect" id="Node000004" href="$gondola__typedefs_8hpp.html" title=" " alt="" coords="252,196,419,221"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="338,148,338,182,333,182,333,148"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="415,150,363,190,360,185,412,146"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="443,196,601,221"/>
+<area shape="poly" id="edge12_Node000003_Node000013" title=" " alt="" coords="445,146,498,185,494,190,442,150"/>
 <area shape="rect" id="Node000005" title=" " alt="" coords="5,269,68,295"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="286,224,82,272,81,267,284,219"/>
 <area shape="rect" id="Node000006" title=" " alt="" coords="93,269,143,295"/>

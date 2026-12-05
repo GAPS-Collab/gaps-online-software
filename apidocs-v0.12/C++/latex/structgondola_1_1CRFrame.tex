@@ -20,11 +20,25 @@
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_a40119f93d79316371c8f1073387e4d89}{get\+\_\+trackerhitseries}} (\mbox{\hyperlink{structOption}{Option}}$<$ std\+::string $>$ name) \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ result\+::\+Result$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{structgondola_1_1TrkHit}{Trk\+Hit}} $>$, \mbox{\hyperlink{classgondola_1_1IOError}{IOError}} $>$
 \begin{DoxyCompactList}\small\item\em get all tracker hits across multiple events in the same frame \end{DoxyCompactList}\item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_a513aeac0c4592d713385ad30753d5d14}{to\+\_\+bytestream}} () \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$
-\begin{DoxyCompactList}\small\item\em to write data on disk \end{DoxyCompactList}\end{DoxyCompactItemize}
+\begin{DoxyCompactList}\small\item\em to write data on disk \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_a344b512fb1797acd47c57fdb36245e88}{has}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \&name) \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}}
+\begin{DoxyCompactList}\small\item\em Is there an object with this name in the frame? \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_af3ca5d7fe17f8fa78c674c59b1b01efa}{get\+\_\+fobject}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \&name) \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ result\+::\+Result$<$ \mbox{\hyperlink{structgondola_1_1CRFrameObject}{CRFrame\+Object}}, \mbox{\hyperlink{classgondola_1_1IOError}{IOError}} $>$
+\begin{DoxyCompactList}\small\item\em Get the \doxylink{structgondola_1_1CRFrameObject}{CRFrame\+Object} with this name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_adada9a20bff506e9a7913772f98237aa}{remove}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \&name) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}}
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_ad1f050499db4797298494a2cd97c182a}{get\+\_\+header}} () \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ \mbox{\hyperlink{structOption}{Option}}$<$ \mbox{\hyperlink{structgondola_1_1CRFrameHeader}{CRFrame\+Header}} $>$
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_a7f5beadae86b3ac2ebd3838c71d11891}{put\+\_\+header}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1CRFrameHeader}{CRFrame\+Header}} \&header) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{void}}
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_a8fe9b439a6e4dff1f43d93871d26440d}{is\+\_\+empty\+\_\+event}} () \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}}
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_a73968c0cc0d78429530a85fdddbfdac7}{add\+\_\+datasource}} (\mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6}{Gaps\+Data\+Source}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{source}}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}}
+\end{DoxyCompactItemize}
 \doxysubsubsection*{Static Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{static}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_ab8a76993d04a96240b7584bf3062feff}{from\+\_\+bytestream}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{stream}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{pos}}) -\/$>$ \mbox{\hyperlink{structgondola_1_1CRFrame}{CRFrame}}
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{static}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_a5285cd74ca2fd42734a47b041a573fe2}{from\+\_\+bytestream}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$ \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{stream}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{pos}}) -\/$>$ result\+::\+Result$<$ \mbox{\hyperlink{structgondola_1_1CRFrame}{CRFrame}}, \mbox{\hyperlink{classgondola_1_1IOError}{IOError}} $>$
 \item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{static}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFrame_abb183d8f160d3ab062c70999d5bf6290}{parse\+\_\+index}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{stream}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{pos}}) -\/$>$ std\+::map$<$ std\+::string, std\+::tuple$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}}, \mbox{\hyperlink{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68}{CRFrame\+Object\+Type}} $>$ $>$
 \end{DoxyCompactItemize}
@@ -45,13 +59,35 @@
 
 
 \doxysubsection{Member Function Documentation}
-\Hypertarget{structgondola_1_1CRFrame_ab8a76993d04a96240b7584bf3062feff}\label{structgondola_1_1CRFrame_ab8a76993d04a96240b7584bf3062feff} 
+\Hypertarget{structgondola_1_1CRFrame_a73968c0cc0d78429530a85fdddbfdac7}\label{structgondola_1_1CRFrame_a73968c0cc0d78429530a85fdddbfdac7} 
+\index{gondola::CRFrame@{gondola::CRFrame}!add\_datasource@{add\_datasource}}
+\index{add\_datasource@{add\_datasource}!gondola::CRFrame@{gondola::CRFrame}}
+\doxysubsubsection{\texorpdfstring{add\_datasource()}{add\_datasource()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFrame\+::add\+\_\+datasource (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6}{g\+::\+Gaps\+Data\+Source}}}]{source }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}}}
+
+Add a data source to the \doxylink{structgondola_1_1CRFrameHeader}{CRFrame\+Header} of this frame. Returns false if the frame does not have a header \Hypertarget{structgondola_1_1CRFrame_a5285cd74ca2fd42734a47b041a573fe2}\label{structgondola_1_1CRFrame_a5285cd74ca2fd42734a47b041a573fe2} 
 \index{gondola::CRFrame@{gondola::CRFrame}!from\_bytestream@{from\_bytestream}}
 \index{from\_bytestream@{from\_bytestream}!gondola::CRFrame@{gondola::CRFrame}}
 \doxysubsubsection{\texorpdfstring{from\_bytestream()}{from\_bytestream()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFrame\+::from\+\_\+bytestream (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$}]{stream,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \&}]{pos }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{structgondola_1_1CRFrame}{CRFrame}}\hspace{0.3cm}{\ttfamily [static]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFrame\+::from\+\_\+bytestream (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$ \&}]{stream,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \&}]{pos }\end{DoxyParamCaption}) -\/$>$ result\+::\+Result$<$\mbox{\hyperlink{structgondola_1_1CRFrame}{CRFrame}}, \mbox{\hyperlink{classgondola_1_1IOError}{IOError}}$>$\hspace{0.3cm}{\ttfamily [static]}}
 
-\Hypertarget{structgondola_1_1CRFrame_a509e9bba4d719e466b816afa1ef4d176}\label{structgondola_1_1CRFrame_a509e9bba4d719e466b816afa1ef4d176} 
+Decode a frame from a bytestream. pos is set behind the TAIL of the frame. \Hypertarget{structgondola_1_1CRFrame_af3ca5d7fe17f8fa78c674c59b1b01efa}\label{structgondola_1_1CRFrame_af3ca5d7fe17f8fa78c674c59b1b01efa} 
+\index{gondola::CRFrame@{gondola::CRFrame}!get\_fobject@{get\_fobject}}
+\index{get\_fobject@{get\_fobject}!gondola::CRFrame@{gondola::CRFrame}}
+\doxysubsubsection{\texorpdfstring{get\_fobject()}{get\_fobject()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFrame\+::get\+\_\+fobject (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \&}]{name }\end{DoxyParamCaption}) const -\/$>$ result\+::\+Result$<$\mbox{\hyperlink{structgondola_1_1CRFrameObject}{CRFrame\+Object}}, \mbox{\hyperlink{classgondola_1_1IOError}{IOError}}$>$}
+
+
+
+Get the \doxylink{structgondola_1_1CRFrameObject}{CRFrame\+Object} with this name. 
+
+\Hypertarget{structgondola_1_1CRFrame_ad1f050499db4797298494a2cd97c182a}\label{structgondola_1_1CRFrame_ad1f050499db4797298494a2cd97c182a} 
+\index{gondola::CRFrame@{gondola::CRFrame}!get\_header@{get\_header}}
+\index{get\_header@{get\_header}!gondola::CRFrame@{gondola::CRFrame}}
+\doxysubsubsection{\texorpdfstring{get\_header()}{get\_header()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFrame\+::get\+\_\+header (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const -\/$>$ \mbox{\hyperlink{structOption}{Option}}$<$\mbox{\hyperlink{structgondola_1_1CRFrameHeader}{CRFrame\+Header}}$>$}
+
+The \doxylink{structgondola_1_1CRFrameHeader}{CRFrame\+Header} of this frame, if it has one (stored under CRFRAMEHEADER\+\_\+\+NAME) \Hypertarget{structgondola_1_1CRFrame_a509e9bba4d719e466b816afa1ef4d176}\label{structgondola_1_1CRFrame_a509e9bba4d719e466b816afa1ef4d176} 
 \index{gondola::CRFrame@{gondola::CRFrame}!get\_telemetrypacket@{get\_telemetrypacket}}
 \index{get\_telemetrypacket@{get\_telemetrypacket}!gondola::CRFrame@{gondola::CRFrame}}
 \doxysubsubsection{\texorpdfstring{get\_telemetrypacket()}{get\_telemetrypacket()}}
@@ -77,7 +113,23 @@ extract a tofpacket if this frame object is of the correct type
 
 get all tracker hits across multiple events in the same frame 
 
-\Hypertarget{structgondola_1_1CRFrame_abb183d8f160d3ab062c70999d5bf6290}\label{structgondola_1_1CRFrame_abb183d8f160d3ab062c70999d5bf6290} 
+\Hypertarget{structgondola_1_1CRFrame_a344b512fb1797acd47c57fdb36245e88}\label{structgondola_1_1CRFrame_a344b512fb1797acd47c57fdb36245e88} 
+\index{gondola::CRFrame@{gondola::CRFrame}!has@{has}}
+\index{has@{has}!gondola::CRFrame@{gondola::CRFrame}}
+\doxysubsubsection{\texorpdfstring{has()}{has()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFrame\+::has (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \&}]{name }\end{DoxyParamCaption}) const -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}}}
+
+
+
+Is there an object with this name in the frame? 
+
+\Hypertarget{structgondola_1_1CRFrame_a8fe9b439a6e4dff1f43d93871d26440d}\label{structgondola_1_1CRFrame_a8fe9b439a6e4dff1f43d93871d26440d} 
+\index{gondola::CRFrame@{gondola::CRFrame}!is\_empty\_event@{is\_empty\_event}}
+\index{is\_empty\_event@{is\_empty\_event}!gondola::CRFrame@{gondola::CRFrame}}
+\doxysubsubsection{\texorpdfstring{is\_empty\_event()}{is\_empty\_event()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFrame\+::is\+\_\+empty\+\_\+event (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}}}
+
+An empty frame only contains a \doxylink{structgondola_1_1CRFrameHeader}{CRFrame\+Header}. It stands for an event which is missing in the data \Hypertarget{structgondola_1_1CRFrame_abb183d8f160d3ab062c70999d5bf6290}\label{structgondola_1_1CRFrame_abb183d8f160d3ab062c70999d5bf6290} 
 \index{gondola::CRFrame@{gondola::CRFrame}!parse\_index@{parse\_index}}
 \index{parse\_index@{parse\_index}!gondola::CRFrame@{gondola::CRFrame}}
 \doxysubsubsection{\texorpdfstring{parse\_index()}{parse\_index()}}
@@ -89,7 +141,19 @@ get all tracker hits across multiple events in the same frame
 \doxysubsubsection{\texorpdfstring{put\_fobject()}{put\_fobject()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFrame\+::put\+\_\+fobject (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structgondola_1_1CRFrameObject}{g\+::\+CRFrame\+Object}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \&}]{fobj,  }\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{void}}}
 
-\Hypertarget{structgondola_1_1CRFrame_aa973b862bd98cd365b9e0e234c0ae6ac}\label{structgondola_1_1CRFrame_aa973b862bd98cd365b9e0e234c0ae6ac} 
+\Hypertarget{structgondola_1_1CRFrame_a7f5beadae86b3ac2ebd3838c71d11891}\label{structgondola_1_1CRFrame_a7f5beadae86b3ac2ebd3838c71d11891} 
+\index{gondola::CRFrame@{gondola::CRFrame}!put\_header@{put\_header}}
+\index{put\_header@{put\_header}!gondola::CRFrame@{gondola::CRFrame}}
+\doxysubsubsection{\texorpdfstring{put\_header()}{put\_header()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFrame\+::put\+\_\+header (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1CRFrameHeader}{CRFrame\+Header}} \&}]{header }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{void}}}
+
+Store a \doxylink{structgondola_1_1CRFrameHeader}{CRFrame\+Header} in this frame. An existing header is replaced \Hypertarget{structgondola_1_1CRFrame_adada9a20bff506e9a7913772f98237aa}\label{structgondola_1_1CRFrame_adada9a20bff506e9a7913772f98237aa} 
+\index{gondola::CRFrame@{gondola::CRFrame}!remove@{remove}}
+\index{remove@{remove}!gondola::CRFrame@{gondola::CRFrame}}
+\doxysubsubsection{\texorpdfstring{remove()}{remove()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFrame\+::remove (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \&}]{name }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}}}
+
+Remove the object with this name from the frame. Returns false if there is no such object \Hypertarget{structgondola_1_1CRFrame_aa973b862bd98cd365b9e0e234c0ae6ac}\label{structgondola_1_1CRFrame_aa973b862bd98cd365b9e0e234c0ae6ac} 
 \index{gondola::CRFrame@{gondola::CRFrame}!serialize\_index@{serialize\_index}}
 \index{serialize\_index@{serialize\_index}!gondola::CRFrame@{gondola::CRFrame}}
 \doxysubsubsection{\texorpdfstring{serialize\_index()}{serialize\_index()}}

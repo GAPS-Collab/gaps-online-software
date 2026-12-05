@@ -3,7 +3,9 @@ var namespacegondola =
     [ "AnalysisError", "classgondola_1_1AnalysisError.html", "classgondola_1_1AnalysisError" ],
     [ "ConfigurationError", "classgondola_1_1ConfigurationError.html", "classgondola_1_1ConfigurationError" ],
     [ "Cooling", "structgondola_1_1Cooling.html", "structgondola_1_1Cooling" ],
+    [ "CRFileSummary", "structgondola_1_1CRFileSummary.html", "structgondola_1_1CRFileSummary" ],
     [ "CRFrame", "structgondola_1_1CRFrame.html", "structgondola_1_1CRFrame" ],
+    [ "CRFrameHeader", "structgondola_1_1CRFrameHeader.html", "structgondola_1_1CRFrameHeader" ],
     [ "CRFrameObject", "structgondola_1_1CRFrameObject.html", "structgondola_1_1CRFrameObject" ],
     [ "CRReader", "structgondola_1_1CRReader.html", "structgondola_1_1CRReader" ],
     [ "CRWriter", "structgondola_1_1CRWriter.html", "structgondola_1_1CRWriter" ],
@@ -62,7 +64,18 @@ var namespacegondola =
       [ "Unknown", "namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a88183b946cc5f0e8c96b2e66e1c74a7e", null ],
       [ "TofPacket", "namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a0a5f7d79c74b92d33255fc332e25b536", null ],
       [ "TelemetryPacket", "namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68aac967e66068a7e25b02b4b2e6bcc4504", null ],
-      [ "McTree", "namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a779ebf7f81f0c3e975b55f24521406b7", null ]
+      [ "McTree", "namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a779ebf7f81f0c3e975b55f24521406b7", null ],
+      [ "CRFrameHeader", "namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a7b7316fc0fe2228fce47474c6203809e", null ],
+      [ "CRFileSummary", "namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a4b8e5afd75bfefe8e8d2c7e81fceecbf", null ]
+    ] ],
+    [ "CRFrameType", "namespacegondola.html#a427c7092456e47253eca735233fea118", [
+      [ "Unknown", "namespacegondola.html#a427c7092456e47253eca735233fea118a88183b946cc5f0e8c96b2e66e1c74a7e", null ],
+      [ "RunInfo", "namespacegondola.html#a427c7092456e47253eca735233fea118ac4ff15730eaf967fceaacecdfdb2e91d", null ],
+      [ "Geometry", "namespacegondola.html#a427c7092456e47253eca735233fea118ad9c6333623e6357515fcbf17be806273", null ],
+      [ "Calibration", "namespacegondola.html#a427c7092456e47253eca735233fea118af6147c9c9b908be9b52803698be57ad2", null ],
+      [ "DetectorStatus", "namespacegondola.html#a427c7092456e47253eca735233fea118aded7d2d91363c0a3fd5e2f1ab9e9298f", null ],
+      [ "Monitoring", "namespacegondola.html#a427c7092456e47253eca735233fea118a423e555c5ec3885f2bb5d9d2d6627f63", null ],
+      [ "Physics", "namespacegondola.html#a427c7092456e47253eca735233fea118a50ae99e9c35446c2580e4b540b0fd104", null ]
     ] ],
     [ "EventQuality", "namespacegondola.html#ac61bd1b8e62eab79a1089be6ecc1ca3d", [
       [ "Unknown", "namespacegondola.html#ac61bd1b8e62eab79a1089be6ecc1ca3da88183b946cc5f0e8c96b2e66e1c74a7e", null ],
@@ -87,6 +100,13 @@ var namespacegondola =
       [ "GoodNoCRCCheck", "namespacegondola.html#ae4efa4080cf89476f85e917971613baaa3a4bcec2a877d364580a1a753dd0d1c8", null ],
       [ "GoodNoErrBitCheck", "namespacegondola.html#ae4efa4080cf89476f85e917971613baaa69a7cfda8af8a54154e556f4d766926c", null ],
       [ "Perfect", "namespacegondola.html#ae4efa4080cf89476f85e917971613baaa56cdd7e9e3cef1974f4075c03a80332d", null ]
+    ] ],
+    [ "GapsDataSource", "namespacegondola.html#a0d2278672316609db36944f371ec44c6", [
+      [ "Unknown", "namespacegondola.html#a0d2278672316609db36944f371ec44c6a88183b946cc5f0e8c96b2e66e1c74a7e", null ],
+      [ "GCU", "namespacegondola.html#a0d2278672316609db36944f371ec44c6a20b7f6ed9b26b8bf2e963ac5dce13b2a", null ],
+      [ "AUXGCU", "namespacegondola.html#a0d2278672316609db36944f371ec44c6aadc46851a5ab7e11d97ca3115d30a3f8", null ],
+      [ "TOFCPU", "namespacegondola.html#a0d2278672316609db36944f371ec44c6a59c3cf33b5c07544141deddd05ba191b", null ],
+      [ "TELEMETRY", "namespacegondola.html#a0d2278672316609db36944f371ec44c6abb3d2d909c73fe49800949a344775f8b", null ]
     ] ],
     [ "HitQuality", "namespacegondola.html#a6f6c2584bb01630af689a2c451eefae4", [
       [ "Unknown", "namespacegondola.html#a6f6c2584bb01630af689a2c451eefae4a88183b946cc5f0e8c96b2e66e1c74a7e", null ],
@@ -247,10 +267,14 @@ var namespacegondola =
     [ "spike_cleaning_simple", "namespacegondola.html#aad98e262d4567278c4414be5db426023", null ],
     [ "string_to_bytes", "namespacegondola.html#a0fad83424699fde92f491a061f489158", null ],
     [ "to_le_bytes", "namespacegondola.html#ab539568a3a2e6c707766e3ed4110f93e", null ],
+    [ "to_le_bytes", "namespacegondola.html#a5cb713fe896a39533444c90a2f415b51", null ],
     [ "to_le_bytes", "namespacegondola.html#a3eadf45fef1f935a2ea60fc72983914d", null ],
     [ "to_le_bytes", "namespacegondola.html#ad6d0e546d1e3ff1ce3af42dae3177d29", null ],
     [ "to_le_bytes", "namespacegondola.html#a1499bf957374cccee09cd7e71c6b23f4", null ],
     [ "to_le_bytes", "namespacegondola.html#aabfb9dd9ac4a3d53e1ecb7dce62456b3", null ],
+    [ "CRFILESUMMARY_MAGIC", "namespacegondola.html#ac2bdc432d9a119c9ff1646071352ef42", null ],
+    [ "CRFILESUMMARY_NAME", "namespacegondola.html#a6e419c01fb83983e272857ff68f9dbb9", null ],
+    [ "CRFRAMEHEADER_NAME", "namespacegondola.html#a87ffed4c07490c50a436e79757a48b1f", null ],
     [ "PEAK_REF", "namespacegondola.html#abce50f923eee00db39eaee63726b689f", null ],
     [ "PED_REF_JEFF", "namespacegondola.html#a4441f55595c16936a314c2d39124f7bd", null ],
     [ "PEDRMS_REF_JEFF", "namespacegondola.html#a992f8513fb019b01e30b16f501e50758", null ],

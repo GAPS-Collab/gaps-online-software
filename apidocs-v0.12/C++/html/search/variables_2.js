@@ -19,5 +19,8 @@ var searchData=
   ['cpu_5ftemp_16',['cpu_temp',['../structCPUMoniData.html#a575e13975cca646b4ac138f9650a7380',1,'CPUMoniData']]],
   ['crc_17',['crc',['../structgondola_1_1TrackerHeader.html#a0320df0c292dc01e88bfd08632beba76',1,'gondola::TrackerHeader::crc'],['../structgondola_1_1TrkHeader.html#a5de7667bcf3f603ea03532678a4da1d1',1,'gondola::TrkHeader::crc']]],
   ['creation_5ftime_18',['creation_time',['../structgondola_1_1TelemetryEvent.html#a702b3e3b82ee020f57cd2c692677abd4',1,'gondola::TelemetryEvent']]],
-  ['ctr_5fetx_19',['ctr_etx',['../structgondola_1_1TofHit.html#a469f5da9286a585fe86235fa80b7bdd0',1,'gondola::TofHit']]]
+  ['crfilesummary_5fmagic_19',['CRFILESUMMARY_MAGIC',['../namespacegondola.html#ac2bdc432d9a119c9ff1646071352ef42',1,'gondola']]],
+  ['crfilesummary_5fname_20',['CRFILESUMMARY_NAME',['../namespacegondola.html#a6e419c01fb83983e272857ff68f9dbb9',1,'gondola']]],
+  ['crframeheader_5fname_21',['CRFRAMEHEADER_NAME',['../namespacegondola.html#a87ffed4c07490c50a436e79757a48b1f',1,'gondola']]],
+  ['ctr_5fetx_22',['ctr_etx',['../structgondola_1_1TofHit.html#a469f5da9286a585fe86235fa80b7bdd0',1,'gondola::TofHit']]]
 ];

@@ -110,7 +110,11 @@ Classes</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1Cooling.html">Cooling</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1CRFileSummary.html">CRFileSummary</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1CRFrame.html">CRFrame</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1CRFrameHeader.html">CRFrameHeader</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1CRFrameObject.html">CRFrameObject</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -228,14 +232,42 @@ Typedefs</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:a466ace2a4c29903ffca2f1f86b41ba68" id="r_a466ace2a4c29903ffca2f1f86b41ba68"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68">CRFrameObjectType</a> : u8 { <a class="el" href="namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a> = 0
+<tr class="memitem:a466ace2a4c29903ffca2f1f86b41ba68" id="r_a466ace2a4c29903ffca2f1f86b41ba68"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68">CRFrameObjectType</a> : u8 { <br />
+&#160;&#160;<a class="el" href="namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a> = 0
 , <a class="el" href="namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a0a5f7d79c74b92d33255fc332e25b536">TofPacket</a> = 10
 , <a class="el" href="namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68aac967e66068a7e25b02b4b2e6bcc4504">TelemetryPacket</a> = 20
 , <a class="el" href="namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a779ebf7f81f0c3e975b55f24521406b7">McTree</a> = 30
+, <br />
+&#160;&#160;<a class="el" href="namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a7b7316fc0fe2228fce47474c6203809e">CRFrameHeader</a> = 40
+, <a class="el" href="namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68a4b8e5afd75bfefe8e8d2c7e81fceecbf">CRFileSummary</a> = 50
+<br />
  }</td></tr>
 <tr class="memdesc:a466ace2a4c29903ffca2f1f86b41ba68"><td class="mdescLeft">&#160;</td><td class="mdescRight">These are objects which can be stored in a caraspace frame <br  />
   <a href="namespacegondola.html#a466ace2a4c29903ffca2f1f86b41ba68">More...</a><br /></td></tr>
 <tr class="separator:a466ace2a4c29903ffca2f1f86b41ba68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0d2278672316609db36944f371ec44c6" id="r_a0d2278672316609db36944f371ec44c6"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a0d2278672316609db36944f371ec44c6">GapsDataSource</a> : u8 { <br />
+&#160;&#160;<a class="el" href="namespacegondola.html#a0d2278672316609db36944f371ec44c6a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a> = 0
+, <a class="el" href="namespacegondola.html#a0d2278672316609db36944f371ec44c6a20b7f6ed9b26b8bf2e963ac5dce13b2a">GCU</a> = 10
+, <a class="el" href="namespacegondola.html#a0d2278672316609db36944f371ec44c6aadc46851a5ab7e11d97ca3115d30a3f8">AUXGCU</a> = 20
+, <a class="el" href="namespacegondola.html#a0d2278672316609db36944f371ec44c6a59c3cf33b5c07544141deddd05ba191b">TOFCPU</a> = 30
+, <br />
+&#160;&#160;<a class="el" href="namespacegondola.html#a0d2278672316609db36944f371ec44c6abb3d2d909c73fe49800949a344775f8b">TELEMETRY</a> = 40
+<br />
+ }</td></tr>
+<tr class="separator:a0d2278672316609db36944f371ec44c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a427c7092456e47253eca735233fea118" id="r_a427c7092456e47253eca735233fea118"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a427c7092456e47253eca735233fea118">CRFrameType</a> : u8 { <br />
+&#160;&#160;<a class="el" href="namespacegondola.html#a427c7092456e47253eca735233fea118a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a> = 0
+, <a class="el" href="namespacegondola.html#a427c7092456e47253eca735233fea118ac4ff15730eaf967fceaacecdfdb2e91d">RunInfo</a> = 10
+, <a class="el" href="namespacegondola.html#a427c7092456e47253eca735233fea118ad9c6333623e6357515fcbf17be806273">Geometry</a> = 20
+, <a class="el" href="namespacegondola.html#a427c7092456e47253eca735233fea118af6147c9c9b908be9b52803698be57ad2">Calibration</a> = 30
+, <br />
+&#160;&#160;<a class="el" href="namespacegondola.html#a427c7092456e47253eca735233fea118aded7d2d91363c0a3fd5e2f1ab9e9298f">DetectorStatus</a> = 40
+, <a class="el" href="namespacegondola.html#a427c7092456e47253eca735233fea118a423e555c5ec3885f2bb5d9d2d6627f63">Monitoring</a> = 50
+, <a class="el" href="namespacegondola.html#a427c7092456e47253eca735233fea118a50ae99e9c35446c2580e4b540b0fd104">Physics</a> = 100
+<br />
+ }</td></tr>
+<tr class="memdesc:a427c7092456e47253eca735233fea118"><td class="mdescLeft">&#160;</td><td class="mdescRight">What kind of data is stored in a frame.  <a href="namespacegondola.html#a427c7092456e47253eca735233fea118">More...</a><br /></td></tr>
+<tr class="separator:a427c7092456e47253eca735233fea118"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a044b95c22747f96dac042c1b3bcacf77" id="r_a044b95c22747f96dac042c1b3bcacf77"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a044b95c22747f96dac042c1b3bcacf77">TofPaddleEnd</a> : i16 { <a class="el" href="namespacegondola.html#a044b95c22747f96dac042c1b3bcacf77a88183b946cc5f0e8c96b2e66e1c74a7e">Unknown</a> = 0
 , <a class="el" href="namespacegondola.html#a044b95c22747f96dac042c1b3bcacf77a7fc56270e7a70fa81a5935b72eacbe29">A</a> = -1
 , <a class="el" href="namespacegondola.html#a044b95c22747f96dac042c1b3bcacf77a9d5ed678fe57bcca610140957afab571">B</a> = 1
@@ -402,7 +434,7 @@ Functions</h2></td></tr>
 <tr class="separator:ac9b080318e2d844f47a5dfe593000aef"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a0fad83424699fde92f491a061f489158" id="r_a0fad83424699fde92f491a061f489158"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a0fad83424699fde92f491a061f489158">string_to_bytes</a> (std::string <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">value</a>) -&gt; <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">Vec</a>&lt; <a class="el" href="gondola__typedefs_8hpp.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> &gt;</td></tr>
 <tr class="separator:a0fad83424699fde92f491a061f489158"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a54ec6dae0f685d42c5d7b4c62346499e" id="r_a54ec6dae0f685d42c5d7b4c62346499e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a54ec6dae0f685d42c5d7b4c62346499e">get_runfilename</a> (<a class="el" href="gondola__typedefs_8hpp.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">run</a>, <a class="el" href="gondola__typedefs_8hpp.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">subrun</a>, <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">bool</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">is_sim</a>, <a class="el" href="structOption.html">Option</a>&lt; std::string &gt; timestamp) -&gt; std::string</td></tr>
+<tr class="memitem:a54ec6dae0f685d42c5d7b4c62346499e" id="r_a54ec6dae0f685d42c5d7b4c62346499e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a54ec6dae0f685d42c5d7b4c62346499e">get_runfilename</a> (<a class="el" href="gondola__typedefs_8hpp.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">run</a>, <a class="el" href="gondola__typedefs_8hpp.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> subrun, <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">bool</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">is_sim</a>, <a class="el" href="structOption.html">Option</a>&lt; std::string &gt; timestamp) -&gt; std::string</td></tr>
 <tr class="memdesc:a54ec6dae0f685d42c5d7b4c62346499e"><td class="mdescLeft">&#160;</td><td class="mdescRight">A standardized way to tag files with run id/subrun id/ timestamp.  <br /></td></tr>
 <tr class="separator:a54ec6dae0f685d42c5d7b4c62346499e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa6d3f533826fda788c78aa01dea07827" id="r_aa6d3f533826fda788c78aa01dea07827"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#aa6d3f533826fda788c78aa01dea07827">get_rb_id_paddles</a> () -&gt; <a class="el" href="namespacegondola.html#a2b826021db643b07ffc9b141e01d2c34">RbIdChannelPaddleIdMap</a></td></tr>
@@ -495,6 +527,8 @@ Functions</h2></td></tr>
 <tr class="separator:aabfb9dd9ac4a3d53e1ecb7dce62456b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab539568a3a2e6c707766e3ed4110f93e" id="r_ab539568a3a2e6c707766e3ed4110f93e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#ab539568a3a2e6c707766e3ed4110f93e">to_le_bytes</a> (<a class="el" href="gondola__typedefs_8hpp.html#a5f6906312a689f27d70e9d086649d3fd">f32</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">number</a>) -&gt; <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">Vec</a>&lt; <a class="el" href="gondola__typedefs_8hpp.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> &gt;</td></tr>
 <tr class="separator:ab539568a3a2e6c707766e3ed4110f93e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5cb713fe896a39533444c90a2f415b51" id="r_a5cb713fe896a39533444c90a2f415b51"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a5cb713fe896a39533444c90a2f415b51">to_le_bytes</a> (<a class="el" href="gondola__typedefs_8hpp.html#a94dab5770726ccbef8c7d026cfbdf8e5">f64</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">number</a>) -&gt; <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">Vec</a>&lt; <a class="el" href="gondola__typedefs_8hpp.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> &gt;</td></tr>
+<tr class="separator:a5cb713fe896a39533444c90a2f415b51"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3eadf45fef1f935a2ea60fc72983914d" id="r_a3eadf45fef1f935a2ea60fc72983914d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a3eadf45fef1f935a2ea60fc72983914d">to_le_bytes</a> (<a class="el" href="gondola__typedefs_8hpp.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">number</a>) -&gt; <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">Vec</a>&lt; <a class="el" href="gondola__typedefs_8hpp.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> &gt;</td></tr>
 <tr class="separator:a3eadf45fef1f935a2ea60fc72983914d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7b45ff07f8a68edbdf3c9046172e538d" id="r_a7b45ff07f8a68edbdf3c9046172e538d"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">typename</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">T</a> &gt; </td></tr>
@@ -561,6 +595,15 @@ Functions</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
+<tr class="memitem:a87ffed4c07490c50a436e79757a48b1f" id="r_a87ffed4c07490c50a436e79757a48b1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a87ffed4c07490c50a436e79757a48b1f">CRFRAMEHEADER_NAME</a> = &quot;header&quot;</td></tr>
+<tr class="memdesc:a87ffed4c07490c50a436e79757a48b1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The name under which the <a class="el" href="structgondola_1_1CRFrameHeader.html">CRFrameHeader</a> is stored in a frame.  <br /></td></tr>
+<tr class="separator:a87ffed4c07490c50a436e79757a48b1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e419c01fb83983e272857ff68f9dbb9" id="r_a6e419c01fb83983e272857ff68f9dbb9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> std::string&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a6e419c01fb83983e272857ff68f9dbb9">CRFILESUMMARY_NAME</a> = &quot;file_summary&quot;</td></tr>
+<tr class="memdesc:a6e419c01fb83983e272857ff68f9dbb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">The name under which the <a class="el" href="structgondola_1_1CRFileSummary.html">CRFileSummary</a> is stored in the footer frame.  <br /></td></tr>
+<tr class="separator:a6e419c01fb83983e272857ff68f9dbb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2bdc432d9a119c9ff1646071352ef42" id="r_ac2bdc432d9a119c9ff1646071352ef42"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">constexpr</a> std::array&lt; <a class="el" href="gondola__typedefs_8hpp.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>, 4 &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#ac2bdc432d9a119c9ff1646071352ef42">CRFILESUMMARY_MAGIC</a> = {'<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">C</a>', '<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">R</a>', '<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">F</a>', '<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">S</a>'}</td></tr>
+<tr class="memdesc:ac2bdc432d9a119c9ff1646071352ef42"><td class="mdescLeft">&#160;</td><td class="mdescRight">Marks the end of a file which has a footer.  <br /></td></tr>
+<tr class="separator:ac2bdc432d9a119c9ff1646071352ef42"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a780cd89aae40feb241224637c97225f8" id="r_a780cd89aae40feb241224637c97225f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">constexpr</a> <a class="el" href="gondola__typedefs_8hpp.html#a5f6906312a689f27d70e9d086649d3fd">f32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a780cd89aae40feb241224637c97225f8">RMS_GOOD_MAX</a> = 1.8<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">f</a></td></tr>
 <tr class="separator:a780cd89aae40feb241224637c97225f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a15d6a1f66496a9ed7ca3f46429c5cb87" id="r_a15d6a1f66496a9ed7ca3f46429c5cb87"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">constexpr</a> <a class="el" href="gondola__typedefs_8hpp.html#a5f6906312a689f27d70e9d086649d3fd">f32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a15d6a1f66496a9ed7ca3f46429c5cb87">RMS_LOW_MIN</a> = 3.0f</td></tr>
@@ -844,6 +887,49 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="a466ace2a4c29903ffca2f1f86b41ba68a0a5f7d79c74b92d33255fc332e25b536" name="a466ace2a4c29903ffca2f1f86b41ba68a0a5f7d79c74b92d33255fc332e25b536"></a>TofPacket&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a466ace2a4c29903ffca2f1f86b41ba68aac967e66068a7e25b02b4b2e6bcc4504" name="a466ace2a4c29903ffca2f1f86b41ba68aac967e66068a7e25b02b4b2e6bcc4504"></a>TelemetryPacket&#160;</td><td class="fielddoc"></td></tr>
 <tr><td class="fieldname"><a id="a466ace2a4c29903ffca2f1f86b41ba68a779ebf7f81f0c3e975b55f24521406b7" name="a466ace2a4c29903ffca2f1f86b41ba68a779ebf7f81f0c3e975b55f24521406b7"></a>McTree&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a466ace2a4c29903ffca2f1f86b41ba68a7b7316fc0fe2228fce47474c6203809e" name="a466ace2a4c29903ffca2f1f86b41ba68a7b7316fc0fe2228fce47474c6203809e"></a>CRFrameHeader&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a466ace2a4c29903ffca2f1f86b41ba68a4b8e5afd75bfefe8e8d2c7e81fceecbf" name="a466ace2a4c29903ffca2f1f86b41ba68a4b8e5afd75bfefe8e8d2c7e81fceecbf"></a>CRFileSummary&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a427c7092456e47253eca735233fea118" name="a427c7092456e47253eca735233fea118"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a427c7092456e47253eca735233fea118">&#9670;&#160;</a></span>CRFrameType</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">enum</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">class</a> <a class="el" href="namespacegondola.html#a427c7092456e47253eca735233fea118">gondola::CRFrameType</a> : <a class="el" href="gondola__typedefs_8hpp.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>What kind of data is stored in a frame. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a427c7092456e47253eca735233fea118a88183b946cc5f0e8c96b2e66e1c74a7e" name="a427c7092456e47253eca735233fea118a88183b946cc5f0e8c96b2e66e1c74a7e"></a>Unknown&#160;</td><td class="fielddoc"><p>default/unknown (usually fallback for issues) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a427c7092456e47253eca735233fea118ac4ff15730eaf967fceaacecdfdb2e91d" name="a427c7092456e47253eca735233fea118ac4ff15730eaf967fceaacecdfdb2e91d"></a>RunInfo&#160;</td><td class="fielddoc"><p>Information about the current run. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a427c7092456e47253eca735233fea118ad9c6333623e6357515fcbf17be806273" name="a427c7092456e47253eca735233fea118ad9c6333623e6357515fcbf17be806273"></a>Geometry&#160;</td><td class="fielddoc"><p>special representation of .gdml geometry </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a427c7092456e47253eca735233fea118af6147c9c9b908be9b52803698be57ad2" name="a427c7092456e47253eca735233fea118af6147c9c9b908be9b52803698be57ad2"></a>Calibration&#160;</td><td class="fielddoc"><p>calibration data - either tracker, tof or both </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a427c7092456e47253eca735233fea118aded7d2d91363c0a3fd5e2f1ab9e9298f" name="a427c7092456e47253eca735233fea118aded7d2d91363c0a3fd5e2f1ab9e9298f"></a>DetectorStatus&#160;</td><td class="fielddoc"><p>Status - special information about detector status. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a427c7092456e47253eca735233fea118a423e555c5ec3885f2bb5d9d2d6627f63" name="a427c7092456e47253eca735233fea118a423e555c5ec3885f2bb5d9d2d6627f63"></a>Monitoring&#160;</td><td class="fielddoc"><p>monitoring data, this frame does not contain any physics events/packets <br  />
+ </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a427c7092456e47253eca735233fea118a50ae99e9c35446c2580e4b540b0fd104" name="a427c7092456e47253eca735233fea118a50ae99e9c35446c2580e4b540b0fd104"></a>Physics&#160;</td><td class="fielddoc"><p>regular (good physics data) </p>
+</td></tr>
 </table>
 
 </div>
@@ -917,6 +1003,43 @@ Variables</h2></td></tr>
 <tr><td class="fieldname"><a id="ae4efa4080cf89476f85e917971613baaa69a7cfda8af8a54154e556f4d766926c" name="ae4efa4080cf89476f85e917971613baaa69a7cfda8af8a54154e556f4d766926c"></a>GoodNoErrBitCheck&#160;</td><td class="fielddoc"><p>The event is good, but we did not perform error checks </p>
 </td></tr>
 <tr><td class="fieldname"><a id="ae4efa4080cf89476f85e917971613baaa56cdd7e9e3cef1974f4075c03a80332d" name="ae4efa4080cf89476f85e917971613baaa56cdd7e9e3cef1974f4075c03a80332d"></a>Perfect&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a0d2278672316609db36944f371ec44c6" name="a0d2278672316609db36944f371ec44c6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0d2278672316609db36944f371ec44c6">&#9670;&#160;</a></span>GapsDataSource</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">enum</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">class</a> <a class="el" href="namespacegondola.html#a0d2278672316609db36944f371ec44c6">gondola::GapsDataSource</a> : <a class="el" href="gondola__typedefs_8hpp.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>GAPS specific - gaps data source. This can be data from various disks or telemetry <br  />
+ </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a0d2278672316609db36944f371ec44c6a88183b946cc5f0e8c96b2e66e1c74a7e" name="a0d2278672316609db36944f371ec44c6a88183b946cc5f0e8c96b2e66e1c74a7e"></a>Unknown&#160;</td><td class="fielddoc"><p>default/unknown (usually fallback for issues) </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0d2278672316609db36944f371ec44c6a20b7f6ed9b26b8bf2e963ac5dce13b2a" name="a0d2278672316609db36944f371ec44c6a20b7f6ed9b26b8bf2e963ac5dce13b2a"></a>GCU&#160;</td><td class="fielddoc"><p>In-flight general computer. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0d2278672316609db36944f371ec44c6aadc46851a5ab7e11d97ca3115d30a3f8" name="a0d2278672316609db36944f371ec44c6aadc46851a5ab7e11d97ca3115d30a3f8"></a>AUXGCU&#160;</td><td class="fielddoc"><p>In-flight tracker computer. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0d2278672316609db36944f371ec44c6a59c3cf33b5c07544141deddd05ba191b" name="a0d2278672316609db36944f371ec44c6a59c3cf33b5c07544141deddd05ba191b"></a>TOFCPU&#160;</td><td class="fielddoc"><p>In-flight tof computer. </p>
+</td></tr>
+<tr><td class="fieldname"><a id="a0d2278672316609db36944f371ec44c6abb3d2d909c73fe49800949a344775f8b" name="a0d2278672316609db36944f371ec44c6abb3d2d909c73fe49800949a344775f8b"></a>TELEMETRY&#160;</td><td class="fielddoc"><p>Data sent over starlink (in general all telemetry, but we only used starlink) <br  />
+ </p>
+</td></tr>
 </table>
 
 </div>
@@ -1863,7 +1986,7 @@ template&lt;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd219
       </table>
 </div><div class="memdoc">
 <p>Get all files in a certain directory in case it is a directory, for a single file just get the file &lt;3 ChatGPT</p>
-<h1><a class="anchor" id="autotoc_md3"></a>
+<h1><a class="anchor" id="autotoc_md6"></a>
 Arguments</h1>
 <ul>
 <li>input : path or filename</li>
@@ -2952,7 +3075,7 @@ template&lt;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd219
 </div>
 </div>
 <a id="ab539568a3a2e6c707766e3ed4110f93e" name="ab539568a3a2e6c707766e3ed4110f93e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab539568a3a2e6c707766e3ed4110f93e">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[1/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab539568a3a2e6c707766e3ed4110f93e">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[1/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2970,8 +3093,27 @@ template&lt;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd219
 
 </div>
 </div>
+<a id="a5cb713fe896a39533444c90a2f415b51" name="a5cb713fe896a39533444c90a2f415b51"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5cb713fe896a39533444c90a2f415b51">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[2/6]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a> gondola::to_le_bytes </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="gondola__typedefs_8hpp.html#a94dab5770726ccbef8c7d026cfbdf8e5">f64</a>&#160;</td>
+          <td class="paramname"><em>number</em></td><td>)</td>
+          <td> -&gt; <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">Vec</a>&lt;<a class="el" href="gondola__typedefs_8hpp.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Reverse-parse a f64 a la rust's built in f64::to_le_bytes </p>
+
+</div>
+</div>
 <a id="a3eadf45fef1f935a2ea60fc72983914d" name="a3eadf45fef1f935a2ea60fc72983914d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3eadf45fef1f935a2ea60fc72983914d">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[2/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3eadf45fef1f935a2ea60fc72983914d">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[3/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2990,7 +3132,7 @@ template&lt;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd219
 </div>
 </div>
 <a id="ad6d0e546d1e3ff1ce3af42dae3177d29" name="ad6d0e546d1e3ff1ce3af42dae3177d29"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad6d0e546d1e3ff1ce3af42dae3177d29">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[3/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad6d0e546d1e3ff1ce3af42dae3177d29">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[4/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -3009,7 +3151,7 @@ template&lt;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd219
 </div>
 </div>
 <a id="a1499bf957374cccee09cd7e71c6b23f4" name="a1499bf957374cccee09cd7e71c6b23f4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1499bf957374cccee09cd7e71c6b23f4">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[4/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1499bf957374cccee09cd7e71c6b23f4">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[5/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -3028,7 +3170,7 @@ template&lt;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd219
 </div>
 </div>
 <a id="aabfb9dd9ac4a3d53e1ecb7dce62456b3" name="aabfb9dd9ac4a3d53e1ecb7dce62456b3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aabfb9dd9ac4a3d53e1ecb7dce62456b3">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[5/5]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aabfb9dd9ac4a3d53e1ecb7dce62456b3">&#9670;&#160;</a></span>to_le_bytes() <span class="overload">[6/6]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -3047,6 +3189,78 @@ template&lt;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd219
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
+<a id="ac2bdc432d9a119c9ff1646071352ef42" name="ac2bdc432d9a119c9ff1646071352ef42"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2bdc432d9a119c9ff1646071352ef42">&#9670;&#160;</a></span>CRFILESUMMARY_MAGIC</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">constexpr</a> std::array&lt;<a class="el" href="gondola__typedefs_8hpp.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>, 4&gt; gondola::CRFILESUMMARY_MAGIC = {'<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">C</a>', '<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">R</a>', '<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">F</a>', '<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">S</a>'}</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">constexpr</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Marks the end of a file which has a footer. </p>
+
+</div>
+</div>
+<a id="a6e419c01fb83983e272857ff68f9dbb9" name="a6e419c01fb83983e272857ff68f9dbb9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e419c01fb83983e272857ff68f9dbb9">&#9670;&#160;</a></span>CRFILESUMMARY_NAME</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> std::string gondola::CRFILESUMMARY_NAME = &quot;file_summary&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The name under which the <a class="el" href="structgondola_1_1CRFileSummary.html">CRFileSummary</a> is stored in the footer frame. </p>
+
+</div>
+</div>
+<a id="a87ffed4c07490c50a436e79757a48b1f" name="a87ffed4c07490c50a436e79757a48b1f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a87ffed4c07490c50a436e79757a48b1f">&#9670;&#160;</a></span>CRFRAMEHEADER_NAME</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> std::string gondola::CRFRAMEHEADER_NAME = &quot;header&quot;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">inline</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>The name under which the <a class="el" href="structgondola_1_1CRFrameHeader.html">CRFrameHeader</a> is stored in a frame. </p>
+
+</div>
+</div>
 <a id="abce50f923eee00db39eaee63726b689f" name="abce50f923eee00db39eaee63726b689f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#abce50f923eee00db39eaee63726b689f">&#9670;&#160;</a></span>PEAK_REF</h2>
 

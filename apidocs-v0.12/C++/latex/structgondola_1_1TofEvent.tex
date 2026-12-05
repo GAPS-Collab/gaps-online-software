@@ -239,7 +239,7 @@ Get the ids of the readoutboards participating in the event \Hypertarget{structg
 
 Get the combination of triggered DSI/\+J/\+CH on the MTB which formed the trigger. This does not include further hits which fall into the integration window. For those, se rb\+\_\+link\+\_\+mask
 
-The returned values follow the TOF convention to start with 1, so that we can use them to look up LTB ids in the db.\hypertarget{structgondola_1_1TofEvent_autotoc_md1}{}\doxysubsection{\texorpdfstring{Returns}{Returns}}\label{structgondola_1_1TofEvent_autotoc_md1}
+The returned values follow the TOF convention to start with 1, so that we can use them to look up LTB ids in the db.\hypertarget{structgondola_1_1TofEvent_autotoc_md4}{}\doxysubsection{\texorpdfstring{Returns}{Returns}}\label{structgondola_1_1TofEvent_autotoc_md4}
 Vec$<$(hit)$>$ where hit is (DSI, J, CH) ~\newline
  \Hypertarget{structgondola_1_1TofEvent_a873f122b7976989cc4711ed59e07d334}\label{structgondola_1_1TofEvent_a873f122b7976989cc4711ed59e07d334} 
 \index{gondola::TofEvent@{gondola::TofEvent}!get\_trigger\_pids@{get\_trigger\_pids}}
@@ -279,7 +279,7 @@ This should be done once an event is complete. The RBEvents keep the associated 
 
 Apply all event-\/wide corrections to the hit times\+: cable delays, the global ch9 phase and the paddle timing offsets. After that, the hits are sorted by event\+\_\+t0, and the first hit is set to 0. Needs set\+\_\+paddlemap first.
 
-This is only done once per event (see hit\+\_\+times\+\_\+normalized), further calls do nothing. Same as normalize\+\_\+hit\+\_\+times in the rust library.\hypertarget{structgondola_1_1TofEvent_autotoc_md0}{}\doxysubsection{\texorpdfstring{Arguments}{Arguments}}\label{structgondola_1_1TofEvent_autotoc_md0}
+This is only done once per event (see hit\+\_\+times\+\_\+normalized), further calls do nothing. Same as normalize\+\_\+hit\+\_\+times in the rust library.\hypertarget{structgondola_1_1TofEvent_autotoc_md3}{}\doxysubsection{\texorpdfstring{Arguments}{Arguments}}\label{structgondola_1_1TofEvent_autotoc_md3}
 
 \begin{DoxyItemize}
 \item offsets \+: paddle id -\/\texorpdfstring{$>$}{>} timing offset (ns), paddles without an entry get 0 
@@ -313,7 +313,7 @@ Set mtb\+\_\+link\+\_\+mask from the MTB link ids of the readout boards, the inv
 \doxysubsubsection{\texorpdfstring{set\_trigger\_hits()}{set\_trigger\_hits()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+Tof\+Event\+::set\+\_\+trigger\+\_\+hits (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ std\+::tuple$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}, \mbox{\hyperlink{namespacegondola_a3e679dd5cf65b9be26ead6c7555f2580}{LTBThreshold}} $>$ $>$ \&}]{hits }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{void}}}
 
-Set the trigger hits the way the MTB writes them (dsi\+\_\+j\+\_\+mask, channel\+\_\+mask and n\+\_\+trigger\+\_\+paddles), the inverse of get\+\_\+trigger\+\_\+hits. If several hits are on the same pair of LTB channels (the two ends of a paddle), the highest threshold is kept.\hypertarget{structgondola_1_1TofEvent_autotoc_md2}{}\doxysubsection{\texorpdfstring{Arguments}{Arguments}}\label{structgondola_1_1TofEvent_autotoc_md2}
+Set the trigger hits the way the MTB writes them (dsi\+\_\+j\+\_\+mask, channel\+\_\+mask and n\+\_\+trigger\+\_\+paddles), the inverse of get\+\_\+trigger\+\_\+hits. If several hits are on the same pair of LTB channels (the two ends of a paddle), the highest threshold is kept.\hypertarget{structgondola_1_1TofEvent_autotoc_md5}{}\doxysubsection{\texorpdfstring{Arguments}{Arguments}}\label{structgondola_1_1TofEvent_autotoc_md5}
 
 \begin{DoxyItemize}
 \item hits \+: (DSI 1-\/5, J 1-\/5, LTB channel 1-\/16, threshold), hits with \doxylink{namespacegondola_a3e679dd5cf65b9be26ead6c7555f2580af8246e1e45d89414e8bf56ffe1680a54}{LTBThreshold\+::\+No\+Hit} or Unknown are ignored 

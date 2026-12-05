@@ -1,20 +1,22 @@
 <map id="/home/runner/work/gaps&#45;online&#45;software/gaps&#45;online&#45;software/gondola&#45;core/C++/include/telemetry_dataclasses.hpp" name="/home/runner/work/gaps&#45;online&#45;software/gaps&#45;online&#45;software/gondola&#45;core/C++/include/telemetry_dataclasses.hpp">
-<area shape="rect" id="Node000001" title=" " alt="" coords="222,5,431,89"/>
-<area shape="rect" id="Node000002" href="$caraspace_8hpp.html" title=" " alt="" coords="282,269,521,339"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="362,100,379,136,395,206,402,269,397,269,390,207,373,138,357,102"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="274,5,483,89"/>
+<area shape="rect" id="Node000002" href="$caraspace_8hpp.html" title=" " alt="" coords="259,269,498,339"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="345,102,331,138,323,179,331,221,341,245,354,268,350,270,336,248,325,222,318,179,325,137,340,100"/>
 <area shape="rect" id="Node000003" href="$gondola__core_8cxx.html" title=" " alt="" coords="5,387,200,471"/>
-<area shape="poly" id="edge10_Node000001_Node000003" title=" " alt="" coords="210,79,165,104,145,120,129,139,112,168,100,200,93,233,89,267,90,332,97,386,91,387,85,333,84,267,88,233,95,198,107,166,124,136,142,116,162,99,208,74"/>
-<area shape="rect" id="Node000006" href="$telemetry__reader_8hpp.html" title=" " alt="" coords="139,137,365,221"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="299,103,278,138,273,136,294,100"/>
-<area shape="rect" id="Node000007" href="$telemetry__dataclasses_8cxx.html" title=" " alt="" coords="439,145,731,214"/>
-<area shape="poly" id="edge11_Node000001_Node000007" title=" " alt="" coords="422,93,520,142,517,147,419,98"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="308,346,201,390,199,385,306,341"/>
-<area shape="rect" id="Node000004" href="$caraspace_8cxx.html" title=" " alt="" coords="504,394,715,463"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="471,343,554,392,551,396,468,348"/>
-<area shape="rect" id="Node000005" href="$telemetry__reader_8cxx.html" title=" " alt="" coords="224,394,480,463"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="385,352,368,395,363,393,380,350"/>
-<area shape="poly" id="edge6_Node000006_Node000002" title=" " alt="" coords="314,228,362,267,359,271,311,232"/>
-<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="222,235,130,388,125,385,218,232"/>
-<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="379,208,470,236,508,251,534,267,560,296,579,329,604,392,599,394,575,331,555,299,530,271,505,256,469,241,377,213"/>
-<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="252,235,257,286,272,338,290,367,313,392,309,396,286,370,267,340,252,287,247,235"/>
+<area shape="poly" id="edge11_Node000001_Node000003" title=" " alt="" coords="323,100,246,177,207,223,172,271,140,330,118,387,113,385,135,328,167,268,203,219,242,173,319,97"/>
+<area shape="rect" id="Node000007" href="$telemetry__reader_8hpp.html" title=" " alt="" coords="341,137,566,221"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="411,100,432,136,427,138,407,103"/>
+<area shape="rect" id="Node000008" href="$telemetry__dataclasses_8cxx.html" title=" " alt="" coords="590,145,882,214"/>
+<area shape="poly" id="edge12_Node000001_Node000008" title=" " alt="" coords="497,89,644,142,642,147,495,94"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="292,347,196,389,194,384,290,342"/>
+<area shape="rect" id="Node000004" href="$caraspace_8cxx.html" title=" " alt="" coords="779,394,989,463"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="512,326,636,352,767,384,792,391,790,396,766,389,635,357,511,331"/>
+<area shape="rect" id="Node000005" href="$caraspace__meta_8cxx.html" title=" " alt="" coords="224,394,475,463"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="370,353,360,394,355,393,365,351"/>
+<area shape="rect" id="Node000006" href="$telemetry__reader_8cxx.html" title=" " alt="" coords="499,394,755,463"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="460,342,560,391,557,396,457,347"/>
+<area shape="poly" id="edge7_Node000007_Node000002" title=" " alt="" coords="423,235,401,271,397,268,419,232"/>
+<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="329,227,287,247,248,272,215,299,184,329,134,388,130,385,180,325,211,295,245,267,285,243,327,222"/>
+<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="537,226,827,391,824,396,535,230"/>
+<area shape="poly" id="edge10_Node000007_Node000006" title=" " alt="" coords="492,231,605,392,601,395,488,234"/>
 </map>

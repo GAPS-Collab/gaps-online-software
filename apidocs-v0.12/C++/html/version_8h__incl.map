@@ -1,7 +1,9 @@
 <map id="/home/runner/work/gaps&#45;online&#45;software/gaps&#45;online&#45;software/gondola&#45;core/C++/include/version.h" name="/home/runner/work/gaps&#45;online&#45;software/gaps&#45;online&#45;software/gondola&#45;core/C++/include/version.h">
-<area shape="rect" id="Node000001" title=" " alt="" coords="233,5,438,75"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="326,5,531,75"/>
 <area shape="rect" id="Node000002" href="$gondola__typedefs_8hpp.html" title=" " alt="" coords="252,123,419,148"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="338,75,338,109,333,109,333,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="397,77,359,115,355,111,393,73"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="443,123,601,148"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="464,73,503,111,499,115,460,77"/>
 <area shape="rect" id="Node000003" title=" " alt="" coords="5,196,68,221"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="286,151,82,198,81,193,284,145"/>
 <area shape="rect" id="Node000004" title=" " alt="" coords="93,196,143,221"/>

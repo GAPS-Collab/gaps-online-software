@@ -2,6 +2,7 @@ var dir_81644d6308dab417156220ca507a652d =
 [
     [ "calibration.cxx", "calibration_8cxx.html", "calibration_8cxx" ],
     [ "caraspace.cxx", "caraspace_8cxx.html", null ],
+    [ "caraspace_meta.cxx", "caraspace__meta_8cxx.html", null ],
     [ "cooling.cxx", "cooling_8cxx.html", null ],
     [ "database.cxx", "database_8cxx.html", "database_8cxx" ],
     [ "events.cxx", "events_8cxx.html", "events_8cxx" ],

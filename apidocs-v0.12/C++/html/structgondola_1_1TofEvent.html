@@ -542,7 +542,7 @@ Static Public Attributes</h2></td></tr>
 </div><div class="memdoc">
 <p>Get the combination of triggered DSI/J/CH on the MTB which formed the trigger. This does not include further hits which fall into the integration window. For those, se rb_link_mask</p>
 <p>The returned values follow the TOF convention to start with 1, so that we can use them to look up LTB ids in the db.</p>
-<h1><a class="anchor" id="autotoc_md1"></a>
+<h1><a class="anchor" id="autotoc_md4"></a>
 Returns</h1>
 <p>Vec&lt;(hit)&gt; where hit is (DSI, J, CH) <br  />
  </p>
@@ -640,7 +640,7 @@ Returns</h1>
 </div><div class="memdoc">
 <p>Apply all event-wide corrections to the hit times: cable delays, the global ch9 phase and the paddle timing offsets. After that, the hits are sorted by event_t0, and the first hit is set to 0. Needs set_paddlemap first.</p>
 <p>This is only done once per event (see hit_times_normalized), further calls do nothing. Same as normalize_hit_times in the rust library.</p>
-<h1><a class="anchor" id="autotoc_md0"></a>
+<h1><a class="anchor" id="autotoc_md3"></a>
 Arguments</h1>
 <ul>
 <li>offsets : paddle id -&gt; timing offset (ns), paddles without an entry get 0 </li>
@@ -738,7 +738,7 @@ Arguments</h1>
       </table>
 </div><div class="memdoc">
 <p>Set the trigger hits the way the MTB writes them (dsi_j_mask, channel_mask and n_trigger_paddles), the inverse of get_trigger_hits. If several hits are on the same pair of LTB channels (the two ends of a paddle), the highest threshold is kept.</p>
-<h1><a class="anchor" id="autotoc_md2"></a>
+<h1><a class="anchor" id="autotoc_md5"></a>
 Arguments</h1>
 <ul>
 <li>hits : (DSI 1-5, J 1-5, LTB channel 1-16, threshold), hits with <a class="el" href="namespacegondola.html#a3e679dd5cf65b9be26ead6c7555f2580af8246e1e45d89414e8bf56ffe1680a54">LTBThreshold::NoHit</a> or Unknown are ignored </li>

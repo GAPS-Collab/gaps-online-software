@@ -94,6 +94,7 @@ $(document).ready(function(){initNavTree('structgondola_1_1CRReader.html',''); i
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-static-methods">Static Public Member Functions</a> &#124;
 <a href="structgondola_1_1CRReader-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">gondola::CRReader Struct Reference</div></div>
 </div><!--header-->
@@ -128,6 +129,16 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a76ab53685ceef0802ec8143702de68a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af74728128430fad8a1a3d1f8c5fe455c" id="r_af74728128430fad8a1a3d1f8c5fe455c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1CRReader.html#af74728128430fad8a1a3d1f8c5fe455c">cache_telemetry_first</a> () -&gt; <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">void</a></td></tr>
 <tr class="separator:af74728128430fad8a1a3d1f8c5fe455c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3df1d17304ef22701ce81910c33739d9" id="r_a3df1d17304ef22701ce81910c33739d9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1CRReader.html#a3df1d17304ef22701ce81910c33739d9">get_summaries</a> () <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> -&gt; <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">Vec</a>&lt; <a class="el" href="structOption.html">Option</a>&lt; <a class="el" href="structgondola_1_1CRFileSummary.html">CRFileSummary</a> &gt; &gt; &amp;</td></tr>
+<tr class="separator:a3df1d17304ef22701ce81910c33739d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af5deaa9268d4adae7ab27322e8ff777f" id="r_af5deaa9268d4adae7ab27322e8ff777f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1CRReader.html#af5deaa9268d4adae7ab27322e8ff777f">get_current_summary</a> () <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> -&gt; <a class="el" href="structOption.html">Option</a>&lt; <a class="el" href="structgondola_1_1CRFileSummary.html">CRFileSummary</a> &gt;</td></tr>
+<tr class="memdesc:af5deaa9268d4adae7ab27322e8ff777f"><td class="mdescLeft">&#160;</td><td class="mdescRight">The summary of the file which is currently read.  <br /></td></tr>
+<tr class="separator:af5deaa9268d4adae7ab27322e8ff777f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-static-methods" name="pub-static-methods"></a>
+Static Public Member Functions</h2></td></tr>
+<tr class="memitem:abc790f016b11944d6008893ada34bcd1" id="r_abc790f016b11944d6008893ada34bcd1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">static</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1CRReader.html#abc790f016b11944d6008893ada34bcd1">read_summary</a> (<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> std::string &amp;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">filename</a>) -&gt; result::Result&lt; <a class="el" href="structOption.html">Option</a>&lt; std::pair&lt; <a class="el" href="structgondola_1_1CRFileSummary.html">CRFileSummary</a>, <a class="el" href="gondola__typedefs_8hpp.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> &gt; &gt;, <a class="el" href="classgondola_1_1IOError.html">IOError</a> &gt;</td></tr>
+<tr class="separator:abc790f016b11944d6008893ada34bcd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
 <a id="a7f8accecfe3c59fe8e2507f8a2ce4ba5" name="a7f8accecfe3c59fe8e2507f8a2ce4ba5"></a>
@@ -212,6 +223,25 @@ Public Member Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="af5deaa9268d4adae7ab27322e8ff777f" name="af5deaa9268d4adae7ab27322e8ff777f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af5deaa9268d4adae7ab27322e8ff777f">&#9670;&#160;</a></span>get_current_summary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a> gondola::CRReader::get_current_summary </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const -&gt; <a class="el" href="structOption.html">Option</a>&lt;<a class="el" href="structgondola_1_1CRFileSummary.html">CRFileSummary</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The summary of the file which is currently read. </p>
+
+</div>
+</div>
 <a id="a0af32dda124c24149c4a11887b1c7df0" name="a0af32dda124c24149c4a11887b1c7df0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0af32dda124c24149c4a11887b1c7df0">&#9670;&#160;</a></span>get_filenames()</h2>
 
@@ -264,6 +294,24 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>get the <a class="el" href="structgondola_1_1RBCalibration.html">RBCalibration</a> map the paramter is the number of RBs we expect in this run </p>
+
+</div>
+</div>
+<a id="a3df1d17304ef22701ce81910c33739d9" name="a3df1d17304ef22701ce81910c33739d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3df1d17304ef22701ce81910c33739d9">&#9670;&#160;</a></span>get_summaries()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a> gondola::CRReader::get_summaries </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const -&gt; <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">Vec</a>&lt;<a class="el" href="structOption.html">Option</a>&lt;<a class="el" href="structgondola_1_1CRFileSummary.html">CRFileSummary</a>&gt;&gt;&amp;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The summaries from the footers of the files, in the same order as get_filenames (None for files without a footer, e.g. older files) </p>
 
 </div>
 </div>
@@ -337,6 +385,40 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 <p>The number of files this reader has read from the file </p>
+
+</div>
+</div>
+<a id="abc790f016b11944d6008893ada34bcd1" name="abc790f016b11944d6008893ada34bcd1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abc790f016b11944d6008893ada34bcd1">&#9670;&#160;</a></span>read_summary()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a> gondola::CRReader::read_summary </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> std::string &amp;&#160;</td>
+          <td class="paramname"><em>filename</em></td><td>)</td>
+          <td> -&gt; result::Result&lt;<a class="el" href="structOption.html">Option</a>&lt;std::pair&lt;<a class="el" href="structgondola_1_1CRFileSummary.html">CRFileSummary</a>, <a class="el" href="gondola__typedefs_8hpp.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&gt;&gt;, <a class="el" href="classgondola_1_1IOError.html">IOError</a>&gt;</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>Read the summary from the footer of a file</p>
+<h1><a class="anchor" id="autotoc_md2"></a>
+Returns:</h1>
+<ul>
+<li><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf" title="Define vectors the same as in Rust.">Ok(None)</a> : the file does not have a footer</li>
+<li>Ok(Some((summary, footer_pos))) : the summary and the position where the footer starts</li>
+<li>Err : the file has a footer, but it is broken </li>
+</ul>
 
 </div>
 </div>

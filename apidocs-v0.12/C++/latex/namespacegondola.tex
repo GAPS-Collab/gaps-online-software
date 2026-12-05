@@ -9,7 +9,11 @@ class \mbox{\hyperlink{classgondola_1_1ConfigurationError}{Configuration\+Error}
 \item 
 struct \mbox{\hyperlink{structgondola_1_1Cooling}{Cooling}}
 \item 
+struct \mbox{\hyperlink{structgondola_1_1CRFileSummary}{CRFile\+Summary}}
+\item 
 struct \mbox{\hyperlink{structgondola_1_1CRFrame}{CRFrame}}
+\item 
+struct \mbox{\hyperlink{structgondola_1_1CRFrameHeader}{CRFrame\+Header}}
 \item 
 struct \mbox{\hyperlink{structgondola_1_1CRFrameObject}{CRFrame\+Object}}
 \item 
@@ -117,13 +121,37 @@ struct \mbox{\hyperlink{structgondola_1_1TrkMetaData}{Trk\+Meta\+Data}}
 \doxysubsubsection*{Enumerations}
 \begin{DoxyCompactItemize}
 \item 
-enum class \mbox{\hyperlink{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68}{CRFrame\+Object\+Type}} \+: u8 \{ \mbox{\hyperlink{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68a88183b946cc5f0e8c96b2e66e1c74a7e}{Unknown}} = 0
+enum class \mbox{\hyperlink{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68}{CRFrame\+Object\+Type}} \+: u8 \{ \newline
+\mbox{\hyperlink{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68a88183b946cc5f0e8c96b2e66e1c74a7e}{Unknown}} = 0
 , \mbox{\hyperlink{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68a0a5f7d79c74b92d33255fc332e25b536}{Tof\+Packet}} = 10
 , \mbox{\hyperlink{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68aac967e66068a7e25b02b4b2e6bcc4504}{Telemetry\+Packet}} = 20
 , \mbox{\hyperlink{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68a779ebf7f81f0c3e975b55f24521406b7}{Mc\+Tree}} = 30
+, \newline
+\mbox{\hyperlink{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68a7b7316fc0fe2228fce47474c6203809e}{CRFrame\+Header}} = 40
+, \mbox{\hyperlink{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68a4b8e5afd75bfefe8e8d2c7e81fceecbf}{CRFile\+Summary}} = 50
  \}
 \begin{DoxyCompactList}\small\item\em These are objects which can be stored in a caraspace frame ~\newline
  \end{DoxyCompactList}\item 
+enum class \mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6}{Gaps\+Data\+Source}} \+: u8 \{ \newline
+\mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6a88183b946cc5f0e8c96b2e66e1c74a7e}{Unknown}} = 0
+, \mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6a20b7f6ed9b26b8bf2e963ac5dce13b2a}{GCU}} = 10
+, \mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6aadc46851a5ab7e11d97ca3115d30a3f8}{AUXGCU}} = 20
+, \mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6a59c3cf33b5c07544141deddd05ba191b}{TOFCPU}} = 30
+, \newline
+\mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6abb3d2d909c73fe49800949a344775f8b}{TELEMETRY}} = 40
+ \}
+\item 
+enum class \mbox{\hyperlink{namespacegondola_a427c7092456e47253eca735233fea118}{CRFrame\+Type}} \+: u8 \{ \newline
+\mbox{\hyperlink{namespacegondola_a427c7092456e47253eca735233fea118a88183b946cc5f0e8c96b2e66e1c74a7e}{Unknown}} = 0
+, \mbox{\hyperlink{namespacegondola_a427c7092456e47253eca735233fea118ac4ff15730eaf967fceaacecdfdb2e91d}{Run\+Info}} = 10
+, \mbox{\hyperlink{namespacegondola_a427c7092456e47253eca735233fea118ad9c6333623e6357515fcbf17be806273}{Geometry}} = 20
+, \mbox{\hyperlink{namespacegondola_a427c7092456e47253eca735233fea118af6147c9c9b908be9b52803698be57ad2}{Calibration}} = 30
+, \newline
+\mbox{\hyperlink{namespacegondola_a427c7092456e47253eca735233fea118aded7d2d91363c0a3fd5e2f1ab9e9298f}{Detector\+Status}} = 40
+, \mbox{\hyperlink{namespacegondola_a427c7092456e47253eca735233fea118a423e555c5ec3885f2bb5d9d2d6627f63}{Monitoring}} = 50
+, \mbox{\hyperlink{namespacegondola_a427c7092456e47253eca735233fea118a50ae99e9c35446c2580e4b540b0fd104}{Physics}} = 100
+ \}
+\begin{DoxyCompactList}\small\item\em What kind of data is stored in a frame. \end{DoxyCompactList}\item 
 enum class \mbox{\hyperlink{namespacegondola_a044b95c22747f96dac042c1b3bcacf77}{Tof\+Paddle\+End}} \+: i16 \{ \mbox{\hyperlink{namespacegondola_a044b95c22747f96dac042c1b3bcacf77a88183b946cc5f0e8c96b2e66e1c74a7e}{Unknown}} = 0
 , \mbox{\hyperlink{namespacegondola_a044b95c22747f96dac042c1b3bcacf77a7fc56270e7a70fa81a5935b72eacbe29}{A}} = -\/1
 , \mbox{\hyperlink{namespacegondola_a044b95c22747f96dac042c1b3bcacf77a9d5ed678fe57bcca610140957afab571}{B}} = 1
@@ -281,7 +309,7 @@ enum class \mbox{\hyperlink{namespacegondola_af998b820a54bca400c19e03948e82c28}{
 \begin{DoxyCompactList}\small\item\em convenience function to load all the calibration files from a certain directory \end{DoxyCompactList}\item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{namespacegondola_a0fad83424699fde92f491a061f489158}{string\+\_\+to\+\_\+bytes}} (std\+::string \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{value}}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$
 \item 
-\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{namespacegondola_a54ec6dae0f685d42c5d7b4c62346499e}{get\+\_\+runfilename}} (\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{run}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{subrun}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{is\+\_\+sim}}, \mbox{\hyperlink{structOption}{Option}}$<$ std\+::string $>$ timestamp) -\/$>$ std\+::string
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{namespacegondola_a54ec6dae0f685d42c5d7b4c62346499e}{get\+\_\+runfilename}} (\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{run}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} subrun, \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{is\+\_\+sim}}, \mbox{\hyperlink{structOption}{Option}}$<$ std\+::string $>$ timestamp) -\/$>$ std\+::string
 \begin{DoxyCompactList}\small\item\em A standardized way to tag files with run id/subrun id/ timestamp. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{namespacegondola_aa6d3f533826fda788c78aa01dea07827}{get\+\_\+rb\+\_\+id\+\_\+paddles}} () -\/$>$ \mbox{\hyperlink{namespacegondola_a2b826021db643b07ffc9b141e01d2c34}{Rb\+Id\+Channel\+Paddle\+Id\+Map}}
 \begin{DoxyCompactList}\small\item\em Get a paddle if the rb id and channel is known (HG) \end{DoxyCompactList}\item 
@@ -365,6 +393,8 @@ std\+::ostream \& \mbox{\hyperlink{namespacegondola_a70a1b591bf58b6e149e2ec81514
 \item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{namespacegondola_ab539568a3a2e6c707766e3ed4110f93e}{to\+\_\+le\+\_\+bytes}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a5f6906312a689f27d70e9d086649d3fd}{f32}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{number}}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$
 \item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{namespacegondola_a5cb713fe896a39533444c90a2f415b51}{to\+\_\+le\+\_\+bytes}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a94dab5770726ccbef8c7d026cfbdf8e5}{f64}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{number}}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$
+\item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{namespacegondola_a3eadf45fef1f935a2ea60fc72983914d}{to\+\_\+le\+\_\+bytes}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a48d6cd8e4135fb2ff7e7f2dac84089ec}{i32}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{number}}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$
 \item 
 {\footnotesize template$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{typename}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{T}} $>$ }\\\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{T}} $>$ \mbox{\hyperlink{namespacegondola_a7b45ff07f8a68edbdf3c9046172e538d}{slice}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{T}} $>$ \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{vec}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{start}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{end}})
@@ -420,6 +450,12 @@ std\+::ostream \& \mbox{\hyperlink{namespacegondola_a086456c842b55bcf0d01370b8f1
 \doxysubsubsection*{Variables}
 \begin{DoxyCompactItemize}
 \item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \mbox{\hyperlink{namespacegondola_a87ffed4c07490c50a436e79757a48b1f}{CRFRAMEHEADER\+\_\+\+NAME}} = "{}header"{}
+\begin{DoxyCompactList}\small\item\em The name under which the \doxylink{structgondola_1_1CRFrameHeader}{CRFrame\+Header} is stored in a frame. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \mbox{\hyperlink{namespacegondola_a6e419c01fb83983e272857ff68f9dbb9}{CRFILESUMMARY\+\_\+\+NAME}} = "{}file\+\_\+summary"{}
+\begin{DoxyCompactList}\small\item\em The name under which the \doxylink{structgondola_1_1CRFileSummary}{CRFile\+Summary} is stored in the footer frame. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} std\+::array$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}, 4 $>$ \mbox{\hyperlink{namespacegondola_ac2bdc432d9a119c9ff1646071352ef42}{CRFILESUMMARY\+\_\+\+MAGIC}} = \{\textquotesingle{}\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{C}}\textquotesingle{}, \textquotesingle{}\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{R}}\textquotesingle{}, \textquotesingle{}\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{F}}\textquotesingle{}, \textquotesingle{}\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{S}}\textquotesingle{}\}
+\begin{DoxyCompactList}\small\item\em Marks the end of a file which has a footer. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} \mbox{\hyperlink{gondola__typedefs_8hpp_a5f6906312a689f27d70e9d086649d3fd}{f32}} \mbox{\hyperlink{namespacegondola_a780cd89aae40feb241224637c97225f8}{RMS\+\_\+\+GOOD\+\_\+\+MAX}} = 1.\+8\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{f}}
 \item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} \mbox{\hyperlink{gondola__typedefs_8hpp_a5f6906312a689f27d70e9d086649d3fd}{f32}} \mbox{\hyperlink{namespacegondola_a15d6a1f66496a9ed7ca3f46429c5cb87}{RMS\+\_\+\+LOW\+\_\+\+MIN}} = 3.\+0f
@@ -601,6 +637,55 @@ Telemetry\+Packet&\\
 Mc\+Tree&\\
 \hline
 
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CRFrameHeader@{CRFrameHeader}!gondola@{gondola}}\index{gondola@{gondola}!CRFrameHeader@{CRFrameHeader}}}\Hypertarget{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68a7b7316fc0fe2228fce47474c6203809e}\label{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68a7b7316fc0fe2228fce47474c6203809e} 
+CRFrame\+Header&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CRFileSummary@{CRFileSummary}!gondola@{gondola}}\index{gondola@{gondola}!CRFileSummary@{CRFileSummary}}}\Hypertarget{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68a4b8e5afd75bfefe8e8d2c7e81fceecbf}\label{namespacegondola_a466ace2a4c29903ffca2f1f86b41ba68a4b8e5afd75bfefe8e8d2c7e81fceecbf} 
+CRFile\+Summary&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{namespacegondola_a427c7092456e47253eca735233fea118}\label{namespacegondola_a427c7092456e47253eca735233fea118} 
+\index{gondola@{gondola}!CRFrameType@{CRFrameType}}
+\index{CRFrameType@{CRFrameType}!gondola@{gondola}}
+\doxysubsubsection{\texorpdfstring{CRFrameType}{CRFrameType}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{enum}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{class}} \mbox{\hyperlink{namespacegondola_a427c7092456e47253eca735233fea118}{gondola\+::\+CRFrame\+Type}} \+: \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+
+
+What kind of data is stored in a frame. 
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Unknown@{Unknown}!gondola@{gondola}}\index{gondola@{gondola}!Unknown@{Unknown}}}\Hypertarget{namespacegondola_a427c7092456e47253eca735233fea118a88183b946cc5f0e8c96b2e66e1c74a7e}\label{namespacegondola_a427c7092456e47253eca735233fea118a88183b946cc5f0e8c96b2e66e1c74a7e} 
+Unknown&default/unknown (usually fallback for issues) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RunInfo@{RunInfo}!gondola@{gondola}}\index{gondola@{gondola}!RunInfo@{RunInfo}}}\Hypertarget{namespacegondola_a427c7092456e47253eca735233fea118ac4ff15730eaf967fceaacecdfdb2e91d}\label{namespacegondola_a427c7092456e47253eca735233fea118ac4ff15730eaf967fceaacecdfdb2e91d} 
+Run\+Info&Information about the current run. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Geometry@{Geometry}!gondola@{gondola}}\index{gondola@{gondola}!Geometry@{Geometry}}}\Hypertarget{namespacegondola_a427c7092456e47253eca735233fea118ad9c6333623e6357515fcbf17be806273}\label{namespacegondola_a427c7092456e47253eca735233fea118ad9c6333623e6357515fcbf17be806273} 
+Geometry&special representation of .gdml geometry \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Calibration@{Calibration}!gondola@{gondola}}\index{gondola@{gondola}!Calibration@{Calibration}}}\Hypertarget{namespacegondola_a427c7092456e47253eca735233fea118af6147c9c9b908be9b52803698be57ad2}\label{namespacegondola_a427c7092456e47253eca735233fea118af6147c9c9b908be9b52803698be57ad2} 
+Calibration&calibration data -\/ either tracker, tof or both \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DetectorStatus@{DetectorStatus}!gondola@{gondola}}\index{gondola@{gondola}!DetectorStatus@{DetectorStatus}}}\Hypertarget{namespacegondola_a427c7092456e47253eca735233fea118aded7d2d91363c0a3fd5e2f1ab9e9298f}\label{namespacegondola_a427c7092456e47253eca735233fea118aded7d2d91363c0a3fd5e2f1ab9e9298f} 
+Detector\+Status&Status -\/ special information about detector status. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Monitoring@{Monitoring}!gondola@{gondola}}\index{gondola@{gondola}!Monitoring@{Monitoring}}}\Hypertarget{namespacegondola_a427c7092456e47253eca735233fea118a423e555c5ec3885f2bb5d9d2d6627f63}\label{namespacegondola_a427c7092456e47253eca735233fea118a423e555c5ec3885f2bb5d9d2d6627f63} 
+Monitoring&monitoring data, this frame does not contain any physics events/packets ~\newline
+ \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Physics@{Physics}!gondola@{gondola}}\index{gondola@{gondola}!Physics@{Physics}}}\Hypertarget{namespacegondola_a427c7092456e47253eca735233fea118a50ae99e9c35446c2580e4b540b0fd104}\label{namespacegondola_a427c7092456e47253eca735233fea118a50ae99e9c35446c2580e4b540b0fd104} 
+Physics&regular (good physics data) \\
+\hline
+
 \end{DoxyEnumFields}
 \Hypertarget{namespacegondola_ac61bd1b8e62eab79a1089be6ecc1ca3d}\label{namespacegondola_ac61bd1b8e62eab79a1089be6ecc1ca3d} 
 \index{gondola@{gondola}!EventQuality@{EventQuality}}
@@ -695,6 +780,36 @@ Good\+No\+Err\+Bit\+Check&The event is good, but we did not perform error checks
 
 \raisebox{\heightof{T}}[0pt][0pt]{\index{Perfect@{Perfect}!gondola@{gondola}}\index{gondola@{gondola}!Perfect@{Perfect}}}\Hypertarget{namespacegondola_ae4efa4080cf89476f85e917971613baaa56cdd7e9e3cef1974f4075c03a80332d}\label{namespacegondola_ae4efa4080cf89476f85e917971613baaa56cdd7e9e3cef1974f4075c03a80332d} 
 Perfect&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{namespacegondola_a0d2278672316609db36944f371ec44c6}\label{namespacegondola_a0d2278672316609db36944f371ec44c6} 
+\index{gondola@{gondola}!GapsDataSource@{GapsDataSource}}
+\index{GapsDataSource@{GapsDataSource}!gondola@{gondola}}
+\doxysubsubsection{\texorpdfstring{GapsDataSource}{GapsDataSource}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{enum}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{class}} \mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6}{gondola\+::\+Gaps\+Data\+Source}} \+: \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+GAPS specific -\/ gaps data source. This can be data from various disks or telemetry ~\newline
+ \begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Unknown@{Unknown}!gondola@{gondola}}\index{gondola@{gondola}!Unknown@{Unknown}}}\Hypertarget{namespacegondola_a0d2278672316609db36944f371ec44c6a88183b946cc5f0e8c96b2e66e1c74a7e}\label{namespacegondola_a0d2278672316609db36944f371ec44c6a88183b946cc5f0e8c96b2e66e1c74a7e} 
+Unknown&default/unknown (usually fallback for issues) \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GCU@{GCU}!gondola@{gondola}}\index{gondola@{gondola}!GCU@{GCU}}}\Hypertarget{namespacegondola_a0d2278672316609db36944f371ec44c6a20b7f6ed9b26b8bf2e963ac5dce13b2a}\label{namespacegondola_a0d2278672316609db36944f371ec44c6a20b7f6ed9b26b8bf2e963ac5dce13b2a} 
+GCU&In-\/flight general computer. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AUXGCU@{AUXGCU}!gondola@{gondola}}\index{gondola@{gondola}!AUXGCU@{AUXGCU}}}\Hypertarget{namespacegondola_a0d2278672316609db36944f371ec44c6aadc46851a5ab7e11d97ca3115d30a3f8}\label{namespacegondola_a0d2278672316609db36944f371ec44c6aadc46851a5ab7e11d97ca3115d30a3f8} 
+AUXGCU&In-\/flight tracker computer. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TOFCPU@{TOFCPU}!gondola@{gondola}}\index{gondola@{gondola}!TOFCPU@{TOFCPU}}}\Hypertarget{namespacegondola_a0d2278672316609db36944f371ec44c6a59c3cf33b5c07544141deddd05ba191b}\label{namespacegondola_a0d2278672316609db36944f371ec44c6a59c3cf33b5c07544141deddd05ba191b} 
+TOFCPU&In-\/flight tof computer. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TELEMETRY@{TELEMETRY}!gondola@{gondola}}\index{gondola@{gondola}!TELEMETRY@{TELEMETRY}}}\Hypertarget{namespacegondola_a0d2278672316609db36944f371ec44c6abb3d2d909c73fe49800949a344775f8b}\label{namespacegondola_a0d2278672316609db36944f371ec44c6abb3d2d909c73fe49800949a344775f8b} 
+TELEMETRY&Data sent over starlink (in general all telemetry, but we only used starlink) ~\newline
+ \\
 \hline
 
 \end{DoxyEnumFields}
@@ -1306,7 +1421,7 @@ The mapping of hardwer id, in this case, strip id to volume id \Hypertarget{name
 \doxysubsubsection{\texorpdfstring{list\_path\_contents\_sorted()}{list\_path\_contents\_sorted()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::list\+\_\+path\+\_\+contents\+\_\+sorted (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \&}]{input,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}}}]{use\+\_\+telemetry\+\_\+re = {\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{false}}} }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$std\+::string$>$}
 
-Get all files in a certain directory in case it is a directory, for a single file just get the file \texorpdfstring{$<$}{<}3 Chat\+GPT\hypertarget{namespacegondola_autotoc_md3}{}\doxysubsection{\texorpdfstring{Arguments}{Arguments}}\label{namespacegondola_autotoc_md3}
+Get all files in a certain directory in case it is a directory, for a single file just get the file \texorpdfstring{$<$}{<}3 Chat\+GPT\hypertarget{namespacegondola_autotoc_md6}{}\doxysubsection{\texorpdfstring{Arguments}{Arguments}}\label{namespacegondola_autotoc_md6}
 
 \begin{DoxyItemize}
 \item input \+: path or filename
@@ -1585,36 +1700,72 @@ A simple version of the spike cleaning, which does not rely on all channels bein
 byte representation of a string to be used with to\+\_\+bytestream methods \Hypertarget{namespacegondola_ab539568a3a2e6c707766e3ed4110f93e}\label{namespacegondola_ab539568a3a2e6c707766e3ed4110f93e} 
 \index{gondola@{gondola}!to\_le\_bytes@{to\_le\_bytes}}
 \index{to\_le\_bytes@{to\_le\_bytes}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [1/5]}}
+\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [1/6]}}
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::to\+\_\+le\+\_\+bytes (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a5f6906312a689f27d70e9d086649d3fd}{f32}}}]{number }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}$>$}
 
-Reverse-\/parse a f32 a la rust\textquotesingle{}s built in f32\+::to\+\_\+le\+\_\+bytes \Hypertarget{namespacegondola_a3eadf45fef1f935a2ea60fc72983914d}\label{namespacegondola_a3eadf45fef1f935a2ea60fc72983914d} 
+Reverse-\/parse a f32 a la rust\textquotesingle{}s built in f32\+::to\+\_\+le\+\_\+bytes \Hypertarget{namespacegondola_a5cb713fe896a39533444c90a2f415b51}\label{namespacegondola_a5cb713fe896a39533444c90a2f415b51} 
 \index{gondola@{gondola}!to\_le\_bytes@{to\_le\_bytes}}
 \index{to\_le\_bytes@{to\_le\_bytes}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [2/5]}}
+\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [2/6]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::to\+\_\+le\+\_\+bytes (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a94dab5770726ccbef8c7d026cfbdf8e5}{f64}}}]{number }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}$>$}
+
+Reverse-\/parse a f64 a la rust\textquotesingle{}s built in f64\+::to\+\_\+le\+\_\+bytes \Hypertarget{namespacegondola_a3eadf45fef1f935a2ea60fc72983914d}\label{namespacegondola_a3eadf45fef1f935a2ea60fc72983914d} 
+\index{gondola@{gondola}!to\_le\_bytes@{to\_le\_bytes}}
+\index{to\_le\_bytes@{to\_le\_bytes}!gondola@{gondola}}
+\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [3/6]}}
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::to\+\_\+le\+\_\+bytes (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a48d6cd8e4135fb2ff7e7f2dac84089ec}{i32}}}]{number }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}$>$}
 
 Reverse-\/parse a i32 a la rust\textquotesingle{}s built in f32\+::to\+\_\+le\+\_\+bytes \Hypertarget{namespacegondola_ad6d0e546d1e3ff1ce3af42dae3177d29}\label{namespacegondola_ad6d0e546d1e3ff1ce3af42dae3177d29} 
 \index{gondola@{gondola}!to\_le\_bytes@{to\_le\_bytes}}
 \index{to\_le\_bytes@{to\_le\_bytes}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [3/5]}}
+\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [4/6]}}
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::to\+\_\+le\+\_\+bytes (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_ace9d960e74685e2cd84b36132dbbf8aa}{u16}}}]{number }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}$>$}
 
 Reverse-\/parse a u16 a la rust\textquotesingle{}s built in u16\+::to\+\_\+le\+\_\+bytes \Hypertarget{namespacegondola_a1499bf957374cccee09cd7e71c6b23f4}\label{namespacegondola_a1499bf957374cccee09cd7e71c6b23f4} 
 \index{gondola@{gondola}!to\_le\_bytes@{to\_le\_bytes}}
 \index{to\_le\_bytes@{to\_le\_bytes}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [4/5]}}
+\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [5/6]}}
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::to\+\_\+le\+\_\+bytes (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}}]{number }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}$>$}
 
 Reverse-\/parse a u32 a la rust\textquotesingle{}s built in u32\+::to\+\_\+le\+\_\+bytes \Hypertarget{namespacegondola_aabfb9dd9ac4a3d53e1ecb7dce62456b3}\label{namespacegondola_aabfb9dd9ac4a3d53e1ecb7dce62456b3} 
 \index{gondola@{gondola}!to\_le\_bytes@{to\_le\_bytes}}
 \index{to\_le\_bytes@{to\_le\_bytes}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [5/5]}}
+\doxysubsubsection{\texorpdfstring{to\_le\_bytes()}{to\_le\_bytes()}\hspace{0.1cm}{\footnotesize\ttfamily [6/6]}}
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::to\+\_\+le\+\_\+bytes (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}}}]{number }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}$>$}
 
 Reverse-\/parse a u64 a la rust\textquotesingle{}s built in u64\+::to\+\_\+le\+\_\+bytes 
 
 \doxysubsection{Variable Documentation}
+\Hypertarget{namespacegondola_ac2bdc432d9a119c9ff1646071352ef42}\label{namespacegondola_ac2bdc432d9a119c9ff1646071352ef42} 
+\index{gondola@{gondola}!CRFILESUMMARY\_MAGIC@{CRFILESUMMARY\_MAGIC}}
+\index{CRFILESUMMARY\_MAGIC@{CRFILESUMMARY\_MAGIC}!gondola@{gondola}}
+\doxysubsubsection{\texorpdfstring{CRFILESUMMARY\_MAGIC}{CRFILESUMMARY\_MAGIC}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} std\+::array$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}, 4$>$ gondola\+::\+CRFILESUMMARY\+\_\+\+MAGIC = \{\textquotesingle{}\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{C}}\textquotesingle{}, \textquotesingle{}\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{R}}\textquotesingle{}, \textquotesingle{}\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{F}}\textquotesingle{}, \textquotesingle{}\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{S}}\textquotesingle{}\}\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [constexpr]}}
+
+
+
+Marks the end of a file which has a footer. 
+
+\Hypertarget{namespacegondola_a6e419c01fb83983e272857ff68f9dbb9}\label{namespacegondola_a6e419c01fb83983e272857ff68f9dbb9} 
+\index{gondola@{gondola}!CRFILESUMMARY\_NAME@{CRFILESUMMARY\_NAME}}
+\index{CRFILESUMMARY\_NAME@{CRFILESUMMARY\_NAME}!gondola@{gondola}}
+\doxysubsubsection{\texorpdfstring{CRFILESUMMARY\_NAME}{CRFILESUMMARY\_NAME}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string gondola\+::\+CRFILESUMMARY\+\_\+\+NAME = "{}file\+\_\+summary"{}\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The name under which the \doxylink{structgondola_1_1CRFileSummary}{CRFile\+Summary} is stored in the footer frame. 
+
+\Hypertarget{namespacegondola_a87ffed4c07490c50a436e79757a48b1f}\label{namespacegondola_a87ffed4c07490c50a436e79757a48b1f} 
+\index{gondola@{gondola}!CRFRAMEHEADER\_NAME@{CRFRAMEHEADER\_NAME}}
+\index{CRFRAMEHEADER\_NAME@{CRFRAMEHEADER\_NAME}!gondola@{gondola}}
+\doxysubsubsection{\texorpdfstring{CRFRAMEHEADER\_NAME}{CRFRAMEHEADER\_NAME}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string gondola\+::\+CRFRAMEHEADER\+\_\+\+NAME = "{}header"{}\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+The name under which the \doxylink{structgondola_1_1CRFrameHeader}{CRFrame\+Header} is stored in a frame. 
+
 \Hypertarget{namespacegondola_abce50f923eee00db39eaee63726b689f}\label{namespacegondola_abce50f923eee00db39eaee63726b689f} 
 \index{gondola@{gondola}!PEAK\_REF@{PEAK\_REF}}
 \index{PEAK\_REF@{PEAK\_REF}!gondola@{gondola}}

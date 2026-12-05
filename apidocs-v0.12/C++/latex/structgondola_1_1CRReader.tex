@@ -30,6 +30,15 @@
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRReader_a76ab53685ceef0802ec8143702de68a1}{get\+\_\+telemetry\+\_\+packet\+\_\+index}} () \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_af5449d3b4076aa8188b912b9b069fc5a}{Hash\+Map}}$<$ \mbox{\hyperlink{namespacegondola_a598dae982e3c16cd23a9e57c72d39ced}{Telemetry\+Packet\+Type}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}} $>$ \&
 \item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRReader_af74728128430fad8a1a3d1f8c5fe455c}{cache\+\_\+telemetry\+\_\+first}} () -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{void}}
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRReader_a3df1d17304ef22701ce81910c33739d9}{get\+\_\+summaries}} () \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{structOption}{Option}}$<$ \mbox{\hyperlink{structgondola_1_1CRFileSummary}{CRFile\+Summary}} $>$ $>$ \&
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRReader_af5deaa9268d4adae7ab27322e8ff777f}{get\+\_\+current\+\_\+summary}} () \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ \mbox{\hyperlink{structOption}{Option}}$<$ \mbox{\hyperlink{structgondola_1_1CRFileSummary}{CRFile\+Summary}} $>$
+\begin{DoxyCompactList}\small\item\em The summary of the file which is currently read. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{static}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRReader_abc790f016b11944d6008893ada34bcd1}{read\+\_\+summary}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{filename}}) -\/$>$ result\+::\+Result$<$ \mbox{\hyperlink{structOption}{Option}}$<$ std\+::pair$<$ \mbox{\hyperlink{structgondola_1_1CRFileSummary}{CRFile\+Summary}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}} $>$ $>$, \mbox{\hyperlink{classgondola_1_1IOError}{IOError}} $>$
 \end{DoxyCompactItemize}
 
 
@@ -64,7 +73,17 @@
 In case we are reading from bin files, we can run the underlying \doxylink{structgondola_1_1TelemetryPacketReader}{Telemetry\+Packet\+Reader} in cached mode, which will allow us to have all packets sorted by time and packet header counter in memory. A call to \doxylink{structgondola_1_1CRReader_af74728128430fad8a1a3d1f8c5fe455c}{cache\+\_\+telemetry\+\_\+first} right after the instanciation of a \doxylink{structgondola_1_1CRReader}{CRReader} will trigger the underlying \doxylink{structgondola_1_1TelemetryPacketReader}{Telemetry\+Packet\+Reader} to go through the caching process. After that, the created frames will be sorted in time and by counter value
 
 This has ONLY an effect if we are reading .bin files! ~\newline
- \Hypertarget{structgondola_1_1CRReader_a0af32dda124c24149c4a11887b1c7df0}\label{structgondola_1_1CRReader_a0af32dda124c24149c4a11887b1c7df0} 
+ \Hypertarget{structgondola_1_1CRReader_af5deaa9268d4adae7ab27322e8ff777f}\label{structgondola_1_1CRReader_af5deaa9268d4adae7ab27322e8ff777f} 
+\index{gondola::CRReader@{gondola::CRReader}!get\_current\_summary@{get\_current\_summary}}
+\index{get\_current\_summary@{get\_current\_summary}!gondola::CRReader@{gondola::CRReader}}
+\doxysubsubsection{\texorpdfstring{get\_current\_summary()}{get\_current\_summary()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRReader\+::get\+\_\+current\+\_\+summary (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const -\/$>$ \mbox{\hyperlink{structOption}{Option}}$<$\mbox{\hyperlink{structgondola_1_1CRFileSummary}{CRFile\+Summary}}$>$}
+
+
+
+The summary of the file which is currently read. 
+
+\Hypertarget{structgondola_1_1CRReader_a0af32dda124c24149c4a11887b1c7df0}\label{structgondola_1_1CRReader_a0af32dda124c24149c4a11887b1c7df0} 
 \index{gondola::CRReader@{gondola::CRReader}!get\_filenames@{get\_filenames}}
 \index{get\_filenames@{get\_filenames}!gondola::CRReader@{gondola::CRReader}}
 \doxysubsubsection{\texorpdfstring{get\_filenames()}{get\_filenames()}}
@@ -84,7 +103,13 @@ Advaces all internal position markers. If the last frame is reached, an exceptio
 \doxysubsubsection{\texorpdfstring{get\_rbcalibrations()}{get\_rbcalibrations()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRReader\+::get\+\_\+rbcalibrations (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}}]{n\+\_\+rb }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_ae720591de7c0e9e18619d265295f1ebe}{RBCalibration\+Map}}}
 
-get the \doxylink{structgondola_1_1RBCalibration}{RBCalibration} map the paramter is the number of RBs we expect in this run \Hypertarget{structgondola_1_1CRReader_a76ab53685ceef0802ec8143702de68a1}\label{structgondola_1_1CRReader_a76ab53685ceef0802ec8143702de68a1} 
+get the \doxylink{structgondola_1_1RBCalibration}{RBCalibration} map the paramter is the number of RBs we expect in this run \Hypertarget{structgondola_1_1CRReader_a3df1d17304ef22701ce81910c33739d9}\label{structgondola_1_1CRReader_a3df1d17304ef22701ce81910c33739d9} 
+\index{gondola::CRReader@{gondola::CRReader}!get\_summaries@{get\_summaries}}
+\index{get\_summaries@{get\_summaries}!gondola::CRReader@{gondola::CRReader}}
+\doxysubsubsection{\texorpdfstring{get\_summaries()}{get\_summaries()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRReader\+::get\+\_\+summaries (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{structOption}{Option}}$<$\mbox{\hyperlink{structgondola_1_1CRFileSummary}{CRFile\+Summary}}$>$$>$\&}
+
+The summaries from the footers of the files, in the same order as get\+\_\+filenames (None for files without a footer, e.\+g. older files) \Hypertarget{structgondola_1_1CRReader_a76ab53685ceef0802ec8143702de68a1}\label{structgondola_1_1CRReader_a76ab53685ceef0802ec8143702de68a1} 
 \index{gondola::CRReader@{gondola::CRReader}!get\_telemetry\_packet\_index@{get\_telemetry\_packet\_index}}
 \index{get\_telemetry\_packet\_index@{get\_telemetry\_packet\_index}!gondola::CRReader@{gondola::CRReader}}
 \doxysubsubsection{\texorpdfstring{get\_telemetry\_packet\_index()}{get\_telemetry\_packet\_index()}}
@@ -112,7 +137,19 @@ Has this been created from telemetry dirctly?
 \doxysubsubsection{\texorpdfstring{n\_packets\_read()}{n\_packets\_read()}}
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRReader\+::n\+\_\+packets\+\_\+read (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{bool}}}
 
-The number of files this reader has read from the file \Hypertarget{structgondola_1_1CRReader_ad4ffc9e5ae011c674d4deb8464cacf72}\label{structgondola_1_1CRReader_ad4ffc9e5ae011c674d4deb8464cacf72} 
+The number of files this reader has read from the file \Hypertarget{structgondola_1_1CRReader_abc790f016b11944d6008893ada34bcd1}\label{structgondola_1_1CRReader_abc790f016b11944d6008893ada34bcd1} 
+\index{gondola::CRReader@{gondola::CRReader}!read\_summary@{read\_summary}}
+\index{read\_summary@{read\_summary}!gondola::CRReader@{gondola::CRReader}}
+\doxysubsubsection{\texorpdfstring{read\_summary()}{read\_summary()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRReader\+::read\+\_\+summary (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} std\+::string \&}]{filename }\end{DoxyParamCaption}) -\/$>$ result\+::\+Result$<$\mbox{\hyperlink{structOption}{Option}}$<$std\+::pair$<$\mbox{\hyperlink{structgondola_1_1CRFileSummary}{CRFile\+Summary}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}}$>$$>$, \mbox{\hyperlink{classgondola_1_1IOError}{IOError}}$>$\hspace{0.3cm}{\ttfamily [static]}}
+
+Read the summary from the footer of a file\hypertarget{structgondola_1_1CRReader_autotoc_md2}{}\doxysubsection{\texorpdfstring{Returns\+:}{Returns:}}\label{structgondola_1_1CRReader_autotoc_md2}
+
+\begin{DoxyItemize}
+\item \doxylink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Ok(\+None)} \+: the file does not have a footer
+\item Ok(Some((summary, footer\+\_\+pos))) \+: the summary and the position where the footer starts
+\item Err \+: the file has a footer, but it is broken 
+\end{DoxyItemize}\Hypertarget{structgondola_1_1CRReader_ad4ffc9e5ae011c674d4deb8464cacf72}\label{structgondola_1_1CRReader_ad4ffc9e5ae011c674d4deb8464cacf72} 
 \index{gondola::CRReader@{gondola::CRReader}!set\_path@{set\_path}}
 \index{set\_path@{set\_path}!gondola::CRReader@{gondola::CRReader}}
 \doxysubsubsection{\texorpdfstring{set\_path()}{set\_path()}}

@@ -1,0 +1,276 @@
+\doxysection{gondola\+::CRFile\+Summary Struct Reference}
+\hypertarget{structgondola_1_1CRFileSummary}{}\label{structgondola_1_1CRFileSummary}\index{gondola::CRFileSummary@{gondola::CRFileSummary}}
+
+
+{\ttfamily \#include $<$caraspace.\+hpp$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_ae1a4dd355af6375afdfca16a8cbb2988}{n\+\_\+missing}} () \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}}
+\begin{DoxyCompactList}\small\item\em The total number of missing event ids. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a8e22564c49cc1e4d13a4dbe81cbc9a41}{to\+\_\+footer}} () \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a5036b7ddebd7b5d0a6eeb00d0089ccc9}{to\+\_\+bytestream}} () \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a0ddd5d6b8d57ab5b1f41695b4c2773c7}{to\+\_\+string}} () \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} -\/$>$ std\+::string
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{static}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a37115b285b9d797f3d77e99ff2c7f16c}{footer\+\_\+len\+\_\+from\+\_\+trailer}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$ \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{trailer}}) -\/$>$ \mbox{\hyperlink{structOption}{Option}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}} $>$
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{static}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_abf746d6b9f106eb51f7ca7a49d4bfed2}{from\+\_\+bytestream}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$ \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{stream}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{pos}}) -\/$>$ result\+::\+Result$<$ \mbox{\hyperlink{structgondola_1_1CRFileSummary}{CRFile\+Summary}}, \mbox{\hyperlink{classgondola_1_1IOError}{IOError}} $>$
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a8e8d7605938fb34f3482b4618a2f800e}{version}} = 0
+\begin{DoxyCompactList}\small\item\em The version of the summary. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a1d1cd8f7a0981f22e32b27c7e00671f8}{run\+\_\+id}} = 0
+\begin{DoxyCompactList}\small\item\em Run id of the frames in this file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_ad3d1ce615a1887aa0e1ac16a411eea76}{subrun}} = 0
+\begin{DoxyCompactList}\small\item\em Subrun id (number of the file within the run) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a5777878f725af498f49d26415c6445be}{n\+\_\+frames}} = 0
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a0f717941b9c9fdef2bffe3e37c50e601}{min\+\_\+evid}} = 0
+\begin{DoxyCompactList}\small\item\em Smallest event id in this file (only meaningful if n\+\_\+frames \texorpdfstring{$>$}{>} 0) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_ab872b00ea707d78cbb27ab546b3826e8}{max\+\_\+evid}} = 0
+\begin{DoxyCompactList}\small\item\em Largest event id in this file (only meaningful if n\+\_\+frames \texorpdfstring{$>$}{>} 0) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a94dab5770726ccbef8c7d026cfbdf8e5}{f64}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a440f86fe38b0e9dd4e7cd8456e53c404}{first\+\_\+gcutime}} = 0
+\begin{DoxyCompactList}\small\item\em GCU time of the first frame with a timestamp (0 if there is none) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a94dab5770726ccbef8c7d026cfbdf8e5}{f64}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_acdea7257b9b177c67a2e6cf7c506208d}{last\+\_\+gcutime}} = 0
+\begin{DoxyCompactList}\small\item\em GCU time of the last frame with a timestamp (0 if there is none) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a94dab5770726ccbef8c7d026cfbdf8e5}{f64}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_ae62a35333cdc0b565b237819a3914ba6}{first\+\_\+gpstime}} = 0
+\begin{DoxyCompactList}\small\item\em GPS time of the first frame with a GPS timestamp (0 if there is none) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a94dab5770726ccbef8c7d026cfbdf8e5}{f64}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_ac6cfd437719ee4c4251d43b0fb4cb619}{last\+\_\+gpstime}} = 0
+\begin{DoxyCompactList}\small\item\em GPS time of the last frame with a GPS timestamp (0 if there is none) \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6}{Gaps\+Data\+Source}} $>$ \mbox{\hyperlink{structgondola_1_1CRFileSummary_ace782bf95bcc6f1ddfeaf8bc86c09976}{data\+\_\+sources}} = \{\}
+\begin{DoxyCompactList}\small\item\em All data sources which appear in the frames of this file. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ std\+::pair$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} $>$ $>$ \mbox{\hyperlink{structgondola_1_1CRFileSummary_afe3365474b704c9e1df8f124354b0b62}{missing\+\_\+evid}} = \{\}
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a97c3b9f6c0a42fe098ad1553bd68e6be}{footer\+\_\+len}} = 0
+\begin{DoxyCompactList}\small\item\em Size of the whole footer frame in bytes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{static}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} \mbox{\hyperlink{gondola__typedefs_8hpp_ace9d960e74685e2cd84b36132dbbf8aa}{u16}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a851e0d76b7cd1981ba9e0e6589f11e93}{HEAD}} = 0x\+AAAA
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{static}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} \mbox{\hyperlink{gondola__typedefs_8hpp_ace9d960e74685e2cd84b36132dbbf8aa}{u16}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a0a181ede25d37e04a3baac7721839bb5}{TAIL}} = 0x5555
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{static}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} \mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a8d78f78eeedd9bb4f4cd30c0ea413c22}{TRAILER\+\_\+\+SIZE}} = 4 + 8 + 2 + 2 + 2
+\item 
+\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{static}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} \mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \mbox{\hyperlink{structgondola_1_1CRFileSummary_a28b13925171edd804349164ab6abce43}{FIXED\+\_\+\+SIZE}} = 2 + 1 + 4 + 8 + 4 + 4 + 4 + 8 + 8 + 8 + 8 + 1 + 4 + 4 + 8 + 2
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Meta information about a whole caraspace file, stored in the last frame of a file (the "{}footer"{}). Same as \doxylink{structgondola_1_1CRFileSummary}{CRFile\+Summary} in the rust library.
+
+Every file with a footer ends with the same 18 bytes\+:
+
+{\ttfamily magic (4) \texorpdfstring{$\vert$}{|} footer\+\_\+len (8) \texorpdfstring{$\vert$}{|} TAIL (2) \texorpdfstring{$\vert$}{|} \doxylink{structgondola_1_1CRFrameObject}{CRFrame\+Object} TAIL (2) \texorpdfstring{$\vert$}{|} \doxylink{structgondola_1_1CRFrame}{CRFrame} TAIL (2)}
+
+so the footer can be found by reading the last 18 bytes of a file and jumping back footer\+\_\+len bytes. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{structgondola_1_1CRFileSummary_a37115b285b9d797f3d77e99ff2c7f16c}\label{structgondola_1_1CRFileSummary_a37115b285b9d797f3d77e99ff2c7f16c} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!footer\_len\_from\_trailer@{footer\_len\_from\_trailer}}
+\index{footer\_len\_from\_trailer@{footer\_len\_from\_trailer}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{footer\_len\_from\_trailer()}{footer\_len\_from\_trailer()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFile\+Summary\+::footer\+\_\+len\+\_\+from\+\_\+trailer (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$ \&}]{trailer }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{structOption}{Option}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}}$>$\hspace{0.3cm}{\ttfamily [static]}}
+
+Check the last bytes of a file for a footer.\hypertarget{structgondola_1_1CRFileSummary_autotoc_md0}{}\doxysubsection{\texorpdfstring{Arguments\+:}{Arguments:}}\label{structgondola_1_1CRFileSummary_autotoc_md0}
+
+\begin{DoxyItemize}
+\item trailer \+: The last TRAILER\+\_\+\+SIZE (or more) bytes of a file
+\end{DoxyItemize}\hypertarget{structgondola_1_1CRFileSummary_autotoc_md1}{}\doxysubsection{\texorpdfstring{Returns\+:}{Returns:}}\label{structgondola_1_1CRFileSummary_autotoc_md1}
+The size of the footer frame, or None if the file does not have a footer \Hypertarget{structgondola_1_1CRFileSummary_abf746d6b9f106eb51f7ca7a49d4bfed2}\label{structgondola_1_1CRFileSummary_abf746d6b9f106eb51f7ca7a49d4bfed2} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!from\_bytestream@{from\_bytestream}}
+\index{from\_bytestream@{from\_bytestream}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{from\_bytestream()}{from\_bytestream()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFile\+Summary\+::from\+\_\+bytestream (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$ \&}]{stream,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} \&}]{pos }\end{DoxyParamCaption}) -\/$>$ result\+::\+Result$<$\mbox{\hyperlink{structgondola_1_1CRFileSummary}{CRFile\+Summary}}, \mbox{\hyperlink{classgondola_1_1IOError}{IOError}}$>$\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{structgondola_1_1CRFileSummary_ae1a4dd355af6375afdfca16a8cbb2988}\label{structgondola_1_1CRFileSummary_ae1a4dd355af6375afdfca16a8cbb2988} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!n\_missing@{n\_missing}}
+\index{n\_missing@{n\_missing}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{n\_missing()}{n\_missing()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFile\+Summary\+::n\+\_\+missing (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}}}
+
+
+
+The total number of missing event ids. 
+
+\Hypertarget{structgondola_1_1CRFileSummary_a5036b7ddebd7b5d0a6eeb00d0089ccc9}\label{structgondola_1_1CRFileSummary_a5036b7ddebd7b5d0a6eeb00d0089ccc9} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!to\_bytestream@{to\_bytestream}}
+\index{to\_bytestream@{to\_bytestream}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{to\_bytestream()}{to\_bytestream()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFile\+Summary\+::to\+\_\+bytestream (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}$>$}
+
+\Hypertarget{structgondola_1_1CRFileSummary_a8e22564c49cc1e4d13a4dbe81cbc9a41}\label{structgondola_1_1CRFileSummary_a8e22564c49cc1e4d13a4dbe81cbc9a41} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!to\_footer@{to\_footer}}
+\index{to\_footer@{to\_footer}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{to\_footer()}{to\_footer()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFile\+Summary\+::to\+\_\+footer (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}$>$}
+
+The complete footer frame, ready to be appended to a file. footer\+\_\+len is set to its size. \Hypertarget{structgondola_1_1CRFileSummary_a0ddd5d6b8d57ab5b1f41695b4c2773c7}\label{structgondola_1_1CRFileSummary_a0ddd5d6b8d57ab5b1f41695b4c2773c7} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!to\_string@{to\_string}}
+\index{to\_string@{to\_string}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{to\_string()}{to\_string()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+CRFile\+Summary\+::to\+\_\+string (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const -\/$>$ std\+::string}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structgondola_1_1CRFileSummary_ace782bf95bcc6f1ddfeaf8bc86c09976}\label{structgondola_1_1CRFileSummary_ace782bf95bcc6f1ddfeaf8bc86c09976} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!data\_sources@{data\_sources}}
+\index{data\_sources@{data\_sources}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{data\_sources}{data\_sources}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{namespacegondola_a0d2278672316609db36944f371ec44c6}{Gaps\+Data\+Source}}$>$ gondola\+::\+CRFile\+Summary\+::data\+\_\+sources = \{\}}
+
+
+
+All data sources which appear in the frames of this file. 
+
+\Hypertarget{structgondola_1_1CRFileSummary_a440f86fe38b0e9dd4e7cd8456e53c404}\label{structgondola_1_1CRFileSummary_a440f86fe38b0e9dd4e7cd8456e53c404} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!first\_gcutime@{first\_gcutime}}
+\index{first\_gcutime@{first\_gcutime}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{first\_gcutime}{first\_gcutime}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a94dab5770726ccbef8c7d026cfbdf8e5}{f64}} gondola\+::\+CRFile\+Summary\+::first\+\_\+gcutime = 0}
+
+
+
+GCU time of the first frame with a timestamp (0 if there is none) 
+
+\Hypertarget{structgondola_1_1CRFileSummary_ae62a35333cdc0b565b237819a3914ba6}\label{structgondola_1_1CRFileSummary_ae62a35333cdc0b565b237819a3914ba6} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!first\_gpstime@{first\_gpstime}}
+\index{first\_gpstime@{first\_gpstime}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{first\_gpstime}{first\_gpstime}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a94dab5770726ccbef8c7d026cfbdf8e5}{f64}} gondola\+::\+CRFile\+Summary\+::first\+\_\+gpstime = 0}
+
+
+
+GPS time of the first frame with a GPS timestamp (0 if there is none) 
+
+\Hypertarget{structgondola_1_1CRFileSummary_a28b13925171edd804349164ab6abce43}\label{structgondola_1_1CRFileSummary_a28b13925171edd804349164ab6abce43} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!FIXED\_SIZE@{FIXED\_SIZE}}
+\index{FIXED\_SIZE@{FIXED\_SIZE}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{FIXED\_SIZE}{FIXED\_SIZE}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} \mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} gondola\+::\+CRFile\+Summary\+::\+FIXED\+\_\+\+SIZE = 2 + 1 + 4 + 8 + 4 + 4 + 4 + 8 + 8 + 8 + 8 + 1 + 4 + 4 + 8 + 2\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+Serialized size without data sources and gaps, including HEAD and TAIL \Hypertarget{structgondola_1_1CRFileSummary_a97c3b9f6c0a42fe098ad1553bd68e6be}\label{structgondola_1_1CRFileSummary_a97c3b9f6c0a42fe098ad1553bd68e6be} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!footer\_len@{footer\_len}}
+\index{footer\_len@{footer\_len}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{footer\_len}{footer\_len}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}} gondola\+::\+CRFile\+Summary\+::footer\+\_\+len = 0}
+
+
+
+Size of the whole footer frame in bytes. 
+
+\Hypertarget{structgondola_1_1CRFileSummary_a851e0d76b7cd1981ba9e0e6589f11e93}\label{structgondola_1_1CRFileSummary_a851e0d76b7cd1981ba9e0e6589f11e93} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!HEAD@{HEAD}}
+\index{HEAD@{HEAD}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{HEAD}{HEAD}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} \mbox{\hyperlink{gondola__typedefs_8hpp_ace9d960e74685e2cd84b36132dbbf8aa}{u16}} gondola\+::\+CRFile\+Summary\+::\+HEAD = 0x\+AAAA\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+\Hypertarget{structgondola_1_1CRFileSummary_acdea7257b9b177c67a2e6cf7c506208d}\label{structgondola_1_1CRFileSummary_acdea7257b9b177c67a2e6cf7c506208d} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!last\_gcutime@{last\_gcutime}}
+\index{last\_gcutime@{last\_gcutime}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{last\_gcutime}{last\_gcutime}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a94dab5770726ccbef8c7d026cfbdf8e5}{f64}} gondola\+::\+CRFile\+Summary\+::last\+\_\+gcutime = 0}
+
+
+
+GCU time of the last frame with a timestamp (0 if there is none) 
+
+\Hypertarget{structgondola_1_1CRFileSummary_ac6cfd437719ee4c4251d43b0fb4cb619}\label{structgondola_1_1CRFileSummary_ac6cfd437719ee4c4251d43b0fb4cb619} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!last\_gpstime@{last\_gpstime}}
+\index{last\_gpstime@{last\_gpstime}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{last\_gpstime}{last\_gpstime}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a94dab5770726ccbef8c7d026cfbdf8e5}{f64}} gondola\+::\+CRFile\+Summary\+::last\+\_\+gpstime = 0}
+
+
+
+GPS time of the last frame with a GPS timestamp (0 if there is none) 
+
+\Hypertarget{structgondola_1_1CRFileSummary_ab872b00ea707d78cbb27ab546b3826e8}\label{structgondola_1_1CRFileSummary_ab872b00ea707d78cbb27ab546b3826e8} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!max\_evid@{max\_evid}}
+\index{max\_evid@{max\_evid}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{max\_evid}{max\_evid}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} gondola\+::\+CRFile\+Summary\+::max\+\_\+evid = 0}
+
+
+
+Largest event id in this file (only meaningful if n\+\_\+frames \texorpdfstring{$>$}{>} 0) 
+
+\Hypertarget{structgondola_1_1CRFileSummary_a0f717941b9c9fdef2bffe3e37c50e601}\label{structgondola_1_1CRFileSummary_a0f717941b9c9fdef2bffe3e37c50e601} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!min\_evid@{min\_evid}}
+\index{min\_evid@{min\_evid}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{min\_evid}{min\_evid}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} gondola\+::\+CRFile\+Summary\+::min\+\_\+evid = 0}
+
+
+
+Smallest event id in this file (only meaningful if n\+\_\+frames \texorpdfstring{$>$}{>} 0) 
+
+\Hypertarget{structgondola_1_1CRFileSummary_afe3365474b704c9e1df8f124354b0b62}\label{structgondola_1_1CRFileSummary_afe3365474b704c9e1df8f124354b0b62} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!missing\_evid@{missing\_evid}}
+\index{missing\_evid@{missing\_evid}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{missing\_evid}{missing\_evid}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$std\+::pair$<$\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}$>$ $>$ gondola\+::\+CRFile\+Summary\+::missing\+\_\+evid = \{\}}
+
+Clusters of missing event ids, filled by empty frames\+: (first missing event id, number of missing ids) \Hypertarget{structgondola_1_1CRFileSummary_a5777878f725af498f49d26415c6445be}\label{structgondola_1_1CRFileSummary_a5777878f725af498f49d26415c6445be} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!n\_frames@{n\_frames}}
+\index{n\_frames@{n\_frames}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{n\_frames}{n\_frames}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} gondola\+::\+CRFile\+Summary\+::n\+\_\+frames = 0}
+
+Number of frames in this file, including empty frames, but without the footer frame itself \Hypertarget{structgondola_1_1CRFileSummary_a1d1cd8f7a0981f22e32b27c7e00671f8}\label{structgondola_1_1CRFileSummary_a1d1cd8f7a0981f22e32b27c7e00671f8} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!run\_id@{run\_id}}
+\index{run\_id@{run\_id}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{run\_id}{run\_id}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} gondola\+::\+CRFile\+Summary\+::run\+\_\+id = 0}
+
+
+
+Run id of the frames in this file. 
+
+\Hypertarget{structgondola_1_1CRFileSummary_ad3d1ce615a1887aa0e1ac16a411eea76}\label{structgondola_1_1CRFileSummary_ad3d1ce615a1887aa0e1ac16a411eea76} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!subrun@{subrun}}
+\index{subrun@{subrun}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{subrun}{subrun}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a3f7e2bcbb0b4c338f3c4f6c937cd4234}{u64}} gondola\+::\+CRFile\+Summary\+::subrun = 0}
+
+
+
+Subrun id (number of the file within the run) 
+
+\Hypertarget{structgondola_1_1CRFileSummary_a0a181ede25d37e04a3baac7721839bb5}\label{structgondola_1_1CRFileSummary_a0a181ede25d37e04a3baac7721839bb5} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!TAIL@{TAIL}}
+\index{TAIL@{TAIL}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{TAIL}{TAIL}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} \mbox{\hyperlink{gondola__typedefs_8hpp_ace9d960e74685e2cd84b36132dbbf8aa}{u16}} gondola\+::\+CRFile\+Summary\+::\+TAIL = 0x5555\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+\Hypertarget{structgondola_1_1CRFileSummary_a8d78f78eeedd9bb4f4cd30c0ea413c22}\label{structgondola_1_1CRFileSummary_a8d78f78eeedd9bb4f4cd30c0ea413c22} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!TRAILER\_SIZE@{TRAILER\_SIZE}}
+\index{TRAILER\_SIZE@{TRAILER\_SIZE}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{TRAILER\_SIZE}{TRAILER\_SIZE}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{constexpr}} \mbox{\hyperlink{gondola__typedefs_8hpp_a5148c9c1252e19e12def2814f71690e3}{usize}} gondola\+::\+CRFile\+Summary\+::\+TRAILER\+\_\+\+SIZE = 4 + 8 + 2 + 2 + 2\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+The last bytes of a file with a footer\+: magic, footer\+\_\+len and three tails \Hypertarget{structgondola_1_1CRFileSummary_a8e8d7605938fb34f3482b4618a2f800e}\label{structgondola_1_1CRFileSummary_a8e8d7605938fb34f3482b4618a2f800e} 
+\index{gondola::CRFileSummary@{gondola::CRFileSummary}!version@{version}}
+\index{version@{version}!gondola::CRFileSummary@{gondola::CRFileSummary}}
+\doxysubsubsection{\texorpdfstring{version}{version}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} gondola\+::\+CRFile\+Summary\+::version = 0}
+
+
+
+The version of the summary. 
+
+
+
+The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/runner/work/gaps-\/online-\/software/gaps-\/online-\/software/gondola-\/core/\+C++/include/\mbox{\hyperlink{caraspace_8hpp}{caraspace.\+hpp}}\item 
+/home/runner/work/gaps-\/online-\/software/gaps-\/online-\/software/gondola-\/core/\+C++/src/\mbox{\hyperlink{caraspace__meta_8cxx}{caraspace\+\_\+meta.\+cxx}}\end{DoxyCompactItemize}
