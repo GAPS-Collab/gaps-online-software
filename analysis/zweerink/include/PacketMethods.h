@@ -32,7 +32,7 @@ public:
   void    NothingYet(void);
   void    InitPaddleInfo(void);
   void    GetPaddleInfo(void);
-  void    ProcessTofEventSummary(g::TofEventSummary *Tes, unsigned long int);
+  void    ProcessTofEventSummary(g::TofEvent *Tes, unsigned long int);
   void    ProcessTofEvent(g::TofEvent *Tev, std::map<u8,g::RBCalibration>& cali);
   
 private:
