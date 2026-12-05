@@ -1,4 +1,3 @@
-#ifdef BUILD_CXX_DB
 #include <format>
 #include <iostream>
 
@@ -112,4 +111,3 @@ namespace gondola {
   }
 }
 
-#endif 

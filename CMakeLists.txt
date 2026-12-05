@@ -47,7 +47,6 @@ endif()
 message(STATUS "Installing into ${CMAKE_INSTALL_PREFIX}")
 option(BUILD_CXX_BINDINGS "build C++ implementation of gondola-core" ON)
 option(BUILD_CXX_STATIC_LIB "build C++ implementation of gondola-core (static library - this is ONLY used for the gondola_cxx pybindings! and usually should be OFF)" OFF)
-option(BUILD_CXX_DB "Build C++ bindings with SQLITE3 to access GAPS DB. Requires SQlite3 installed" ON) 
 option(BUILD_CXX_EXAMPLES "build C++ examples to illustrate usage of the GondolaCore C++ library" OFF)
 option(BUILD_CXX_PERSONAL_ANALYSIS_CODE "builds personal analysis code in the analysis/ directory. This includes e.g. Jeff's TOF code. This might require the (CERN) ROOT library, so BUILD_CXX_WITH_ROOT needs to be switched on" OFF)
 # ROOT can be optionally used for the C++ bindings. This will allow to build the 
@@ -75,19 +74,11 @@ if(BUILD_CXX_WITH_ROOT)
   endif(ROOT_FOUND)
 endif(BUILD_CXX_WITH_ROOT)
 
-# check sqlite3 availability which is needed 
-# for C++ database support
-if(BUILD_CXX_DB)
-  find_package(SQLite3 REQUIRED)
-    if(SQLite3_FOUND)
-      message(STATUS "-- Found SQLite3 libary")
-      message(STATUS "-- -- Will use sqlite library ${SQLite3_LIBRARIES}")
-      add_definitions( -DBUILD_CXXDB)
-    else()
-      message(WARNING "Can not find sqlite3 installation! Disabling DB feature for C++ library")
-      set(BUILD_CXX_DB CACHE "Build C++ bindings with SQLITE3 to access GAPS DB. Requires SQlite3 installed" OFF FORCE) 
-  endif()
-endif()
+# sqlite3 is needed for the GAPS DB, which the C++ library
+# always uses
+find_package(SQLite3 REQUIRED)
+message(STATUS "-- Found SQLite3 libary")
+message(STATUS "-- -- Will use sqlite library ${SQLite3_LIBRARIES}")
 if (BUILD_SIM)
   find_package(Geant4 11 COMPONENTS gdml)
   if(${Geant4_gdml_FOUND})

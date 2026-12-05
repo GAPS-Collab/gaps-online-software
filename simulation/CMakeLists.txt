@@ -5,10 +5,6 @@
 # - simulation part 
 #==========================================
 
-if(NOT BUILD_CXX_DB)
-  message(WARNING "Simulation part requires CXX DB!")
-  set(BUILD_SIM OFF) 
-endif(NOT BUILD_CXX_DB)
 
 if(NOT BUILD_CXX_BINDINGS)
   message(WARNING "Simulation part requires CXX Bindings!")
@@ -48,13 +44,13 @@ if(BUILD_SIM)
   target_compile_options(${GAPSSIM_LIBRARY_SHARED} PRIVATE -Wall -Wextra -Wpedantic)# -Werror)
   target_include_directories(${GAPSSIM_LIBRARY_SHARED}
                              SYSTEM PUBLIC  
-                             $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
-                             $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/tomlplusplus/include>
+                             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                             $<INSTALL_INTERFACE:include/sqlite_orm>
+                             $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/tomlplusplus/include>
                           )
   target_include_directories(${GAPSSIM_LIBRARY_SHARED}
                               PUBLIC
                               $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include>
-                              #$<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
                               $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
                               $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result>
                               $<INSTALL_INTERFACE:include> 
@@ -64,7 +60,7 @@ if(BUILD_SIM)
   
   target_link_libraries(${GAPSSIM_LIBRARY_SHARED}
                         PUBLIC
-                           $<$<BOOL:${BUILD_CXXDB}>:${SQLite3_LIBRARIES}>
+                           ${SQLite3_LIBRARIES}
                            ${Geant4_LIBRARIES}
   )
   add_executable(geometry-builder bin/geometry-builder.cxx)

@@ -15,7 +15,7 @@ foreach(example "unpack-tofpackets" "print-database" "read-caraspace" "calculate
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/cxxopts/include
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result/
-                            $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                            ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm
   
   )
   target_include_directories(${example}
@@ -44,7 +44,7 @@ if (BUILD_CXX_WITH_ROOT)
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/cxxopts/include
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result/
-                            $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                            ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm
                             $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_INCLUDE_DIRS}>
   
   )
@@ -76,7 +76,7 @@ if (BUILD_CXX_WITH_ROOT)
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/cxxopts/include
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result/
-                            $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                            ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm
                             $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_INCLUDE_DIRS}>
   
   )
@@ -108,7 +108,7 @@ endforeach()
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/cxxopts/include
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result/
-                            $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                            ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm
                             $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_INCLUDE_DIRS}>
   
   )
@@ -140,7 +140,7 @@ if (BUILD_CXX_WITH_ROOT)
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/cxxopts/include
                             ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result/
-                            $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                            ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm
                             $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_INCLUDE_DIRS}>
   
   )
@@ -161,7 +161,6 @@ if (BUILD_CXX_WITH_ROOT)
 endif()
 
 #
-#if (BUILD_CXXDB)
 #  # no longer just a paddle example, but also has tracker strips now
 #  set(paddle-example "print-database")
 #  add_executable(${paddle-example}
@@ -201,7 +200,6 @@ endif()
 #          DESTINATION ${INSTALL_EXAMPLES_DIR}
 #
 #  )
-#endif (BUILD_CXXDB)
 #if (BUILD_CARASPACE)
 #  set(caraspace-example "read-caraspace")
 #  add_executable(${caraspace-example}

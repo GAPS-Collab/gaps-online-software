@@ -13,9 +13,7 @@
 #include "calibration.h"
 #include "errors.hpp"
 #include "result/result.h"
-#ifdef BUILD_CXXDB
 #include "database.h"
-#endif
 
 
 namespace gondola {
@@ -148,9 +146,7 @@ namespace gondola {
     auto cache_telemetry_first() -> void;
 
   private:  
-    #ifdef BUILD_CXXDB
     TofPaddleMap paddles_          ; 
-    #endif 
     bool               exhausted_        ;
     usize              n_packets_read_   ;
     Vec<std::string>   filenames_        ;

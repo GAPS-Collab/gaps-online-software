@@ -9,9 +9,7 @@
 #include "gondola_typedefs.hpp"
 #include "telemetry_dataclasses.hpp"
 #include "io.hpp"
-#ifdef BUILD_CXX_DB
 #include "database.h"
-#endif 
 
 namespace gondola {
 
@@ -58,11 +56,9 @@ namespace gondola {
     /// Restart the reading of packets from the beginning of the underlying buffers 
     auto rewind() -> void;
     
-    #ifdef BUILD_CXX_DB 
     /// The map of all paddles. This is needed later on to look up properties 
     /// of the TOF paddles when we are unpacking events 
     TofPaddleMapPtr paddles = nullptr; 
-    #endif 
 
     private:
       /// Indicate if the reader has run out of 

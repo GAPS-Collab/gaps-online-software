@@ -11,7 +11,6 @@ endif(BUILD_CXX_WITH_ROOT)
 ## Locate the ROOT package and defines a number of variables (e.g. ROOT_INCLUDE_DIRS)
 if(BUILD_CXX_WITH_ROOT AND BUILD_CXX_BINDINGS)
   message(STATUS "-- Using root for gondola-core C++ library. Will build SimpleDet compatibilty layer!")
-  message(STATUS "-- This will requir the DATABASE feature to be turned on!")
   include_directories(
                       ${CMAKE_CURRENT_SOURCE_DIR}/C++/include/ 
                       ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result
@@ -35,7 +34,6 @@ endif()
 
 file(GLOB GONDOLA_CXX_FILES ${CMAKE_CURRENT_SOURCE_DIR}/C++/src/*.cxx)
 list(REMOVE_ITEM GONDOLA_CXX_FILES "${CMAKE_CURRENT_SOURCE_DIR}/C++/src/sd_legacy.cxx")
-list(REMOVE_ITEM GONDOLA_CXX_FILES "${CMAKE_CURRENT_SOURCE_DIR}/C++/src/database.cxx")
 list(REMOVE_ITEM GONDOLA_CXX_FILES "${CMAKE_CURRENT_SOURCE_DIR}/C++/src/${GONDOLA_DICTIONARY}.cxx")
 
 if (BUILD_CXX_BINDINGS)
@@ -44,19 +42,16 @@ if (BUILD_CXX_BINDINGS)
   add_library(${GONDOLA_LIBRARY_SHARED} SHARED
               ${GONDOLA_CXX_FILES}
               $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:C++/src/sd_legacy.cxx>
-              $<$<BOOL:${BUILD_CXX_DB}>:C++/src/database.cxx>
               $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${GONDOLA_DICTIONARY}.cxx>
   )
   set_property(TARGET ${GONDOLA_LIBRARY_SHARED} PROPERTY CXX_STANDARD 20)
   target_compile_options(${GONDOLA_LIBRARY_SHARED} PRIVATE -Wall -Wextra -Wpedantic)# -Werror)
-  if(BUILD_CXX_DB)
-    target_compile_definitions(${GONDOLA_LIBRARY_SHARED} PUBLIC BUILD_CXX_DB)
-  endif(BUILD_CXX_DB)
   
   target_include_directories(${GONDOLA_LIBRARY_SHARED} 
                                SYSTEM PUBLIC
                                  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include>
-                                 $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                                 $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                                 $<INSTALL_INTERFACE:include/sqlite_orm>
   
   )
   target_include_directories(${GONDOLA_LIBRARY_SHARED}
@@ -69,7 +64,7 @@ if (BUILD_CXX_BINDINGS)
   )
   target_link_libraries(${GONDOLA_LIBRARY_SHARED}
                           PUBLIC
-                            "$<$<BOOL:${BUILD_CXX_DB}>:${SQLite3_LIBRARIES}>"
+                            ${SQLite3_LIBRARIES}
                             "$<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_LIBRARIES}>"
   )
   # install the library in the lib directory
@@ -127,7 +122,6 @@ if (BUILD_CXX_STATIC_LIB)
   add_library(${GONDOLA_LIBRARY_STATIC} STATIC 
               ${GONDOLA_CXX_FILES}
               $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:C++/src/sd_legacy.cxx>
-              $<$<BOOL:${BUILD_CXX_DB}>:C++/src/database.cxx>
               $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${GONDOLA_DICTIONARY}.cxx>
   )
   set_target_properties(${GONDOLA_LIBRARY_STATIC} PROPERTIES 
@@ -138,15 +132,13 @@ if (BUILD_CXX_STATIC_LIB)
   )
   
   set_property(TARGET ${GONDOLA_LIBRARY_STATIC} PROPERTY CXX_STANDARD 20)
-  if(BUILD_CXX_DB)
-      target_compile_definitions(${GONDOLA_LIBRARY_STATIC} PUBLIC BUILD_CXX_DB)
-  endif(BUILD_CXX_DB)
   target_compile_options(${GONDOLA_LIBRARY_STATIC} PRIVATE -Wall -Wextra -Wpedantic)# -Werror)
   
   target_include_directories(${GONDOLA_LIBRARY_STATIC} 
                                SYSTEM PUBLIC
                                  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include>
-                                 $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                                 $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                                 $<INSTALL_INTERFACE:include/sqlite_orm>
                                  $<$<BOOL:${BUILD_SIM}>:${Geant4_INCLUDE_DIRS}>
   )
   target_include_directories(${GONDOLA_LIBRARY_STATIC}
@@ -158,7 +150,7 @@ if (BUILD_CXX_STATIC_LIB)
   )
   target_link_libraries(${GONDOLA_LIBRARY_STATIC}
                           PUBLIC
-                            "$<$<BOOL:${BUILD_CXX_DB}>:${SQLite3_LIBRARIES}>"
+                            ${SQLite3_LIBRARIES}
                             "$<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_LIBRARIES}>"
   )
   install(TARGETS ${GONDOLA_LIBRARY_STATIC}

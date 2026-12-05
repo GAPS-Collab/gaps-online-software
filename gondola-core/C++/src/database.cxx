@@ -1,4 +1,3 @@
-#ifdef BUILD_CXX_DB
 #include <cmath>
 #include <cstdlib>
 #include <format>
@@ -342,4 +341,3 @@ std::ostream& operator<<(std::ostream& os, const g::TofPaddleTimingConstant& tc)
   return os;
 }
 
-#endif

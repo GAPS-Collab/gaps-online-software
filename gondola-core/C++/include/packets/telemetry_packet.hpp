@@ -91,11 +91,9 @@ namespace gondola {
     TelemetryPacketHeader header;
     Vec<u8> payload;
     auto to_bytestream() const -> Vec<u8>;
-    #ifdef BUILD_CXX_DB
     /// The map of all paddles. This is needed later on to look up properties 
     /// of the TOF paddles when we are unpacking events 
     TofPaddleMapPtr paddles;
-    #endif 
   };
 }
 

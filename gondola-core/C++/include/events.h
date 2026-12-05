@@ -37,14 +37,11 @@
 #include "events/event_quality.hpp"
 #include "events/rb_waveform.hpp"
 #include "events/tof_event.hpp"
-#include "events/tof_event_summary.hpp"
 #include "events/telemetry_event.hpp"
 #include "calibration.h"
 #include "version.h"
 #include "errors.hpp"
-#ifdef BUILD_CXX_DB
 #include "database.h"
-#endif
 
 namespace r = result;
 

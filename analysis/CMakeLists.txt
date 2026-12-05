@@ -30,7 +30,7 @@ if (BUILD_ZWEERINK)
                                      ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include
                                      ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/cxxopts/include
                                      ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result/
-                                     $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                                     ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm
                                      $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_INCLUDE_DIRS}>
       )
       target_include_directories(${executable}
@@ -58,7 +58,7 @@ if (BUILD_ZWEERINK)
     #                               ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include
     #                               ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/cxxopts/include
     #                               ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result/
-    #                               $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+    #                               ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm
     #                               $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_INCLUDE_DIRS}>
     #)
     #target_include_directories(${executable}
@@ -86,7 +86,7 @@ if (BUILD_ZWEERINK)
                                      ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include
                                      ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/cxxopts/include
                                      ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result/
-                                     $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                                     ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm
                                      $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_INCLUDE_DIRS}>
       )
       target_include_directories(${executable}
@@ -116,7 +116,7 @@ if (BUILD_ZWEERINK)
                                      ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/spdlog/include
                                      ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/cxxopts/include
                                      ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result/
-                                     $<$<BOOL:${BUILD_CXX_DB}>:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm>
+                                     ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm
                                      $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_INCLUDE_DIRS}>
       )
       target_include_directories(${executable}

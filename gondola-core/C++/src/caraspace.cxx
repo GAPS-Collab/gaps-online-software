@@ -338,10 +338,8 @@ g::CRReader::CRReader() :
   fileindex_         (0),
   is_from_telemetry_ (false) {
   telly_reader_ = std::unique_ptr<TelemetryPacketReader>(new TelemetryPacketReader());
-  #ifdef BUILD_CXX_DB
   spdlog::info("Will load tofpaddles from DB for this reader!");
   paddles_ = g::get_tofpaddles();
-  #endif 
 };
 
 //--------------------------------------------------
