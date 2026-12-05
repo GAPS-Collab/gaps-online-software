@@ -112,6 +112,13 @@ auto g::to_le_bytes(f32 number) -> Vec<u8> {
 
 /***********************************************/
 
+auto g::to_le_bytes(f64 number) -> Vec<u8> {
+  auto bytes = std::bit_cast<std::array<u8, 8>>(number);
+  return Vec<u8>(bytes.begin(), bytes.end());
+}
+
+/***********************************************/
+
 auto g::parse_bool(const Vec<u8> &bytestream,
                    usize &pos) -> bool {
   u8 value = bytestream[pos];

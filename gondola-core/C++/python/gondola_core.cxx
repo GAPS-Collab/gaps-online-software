@@ -33,6 +33,9 @@ nb::tuple get_coordinates(f32 x, f32 y, f32 z) {
 
 NB_MODULE(gondola_cxx, m) {
 
+  // the gaps-online-software version, e.g. "0.12.37" 
+  // (see the generated gondola_version.hpp)
+  m.attr("__version__") = GONDOLA_VERSION_STRING;
 
   nb::enum_<g::EventStatus>(m, "EventStatus") 
     .value("Unknown"               , g::EventStatus::Unknown) 

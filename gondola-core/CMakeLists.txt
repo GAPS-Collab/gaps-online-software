@@ -8,11 +8,17 @@ endif(BUILD_CXX_WITH_ROOT)
 
 ##============================================
 
+# version header, generated from the version in the rust Cargo.toml
+set(GONDOLA_GENERATED_INCLUDE_DIR ${CMAKE_CURRENT_BINARY_DIR}/generated/include)
+configure_file(${CMAKE_CURRENT_SOURCE_DIR}/C++/include/gondola_version.hpp.in
+               ${GONDOLA_GENERATED_INCLUDE_DIR}/gondola_version.hpp @ONLY)
+
 ## Locate the ROOT package and defines a number of variables (e.g. ROOT_INCLUDE_DIRS)
 if(BUILD_CXX_WITH_ROOT AND BUILD_CXX_BINDINGS)
   message(STATUS "-- Using root for gondola-core C++ library. Will build SimpleDet compatibilty layer!")
   include_directories(
                       ${CMAKE_CURRENT_SOURCE_DIR}/C++/include/ 
+                      ${GONDOLA_GENERATED_INCLUDE_DIR}
                       ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result
                       ${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/sqlite_orm/include/sqlite_orm
                       $<$<BOOL:${BUILD_SIM}>:${Geant4_INCLUDE_DIRS}>
@@ -57,6 +63,7 @@ if (BUILD_CXX_BINDINGS)
   target_include_directories(${GONDOLA_LIBRARY_SHARED}
                                PUBLIC
                                  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/C++/include>
+                                 $<BUILD_INTERFACE:${GONDOLA_GENERATED_INCLUDE_DIR}>
                                  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result>
                                  $<INSTALL_INTERFACE:include> 
                                  $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_INCLUDE_DIRS}>
@@ -113,6 +120,9 @@ if (BUILD_CXX_BINDINGS)
     DESTINATION ${INSTALL_INCLUDE_DIR}
     FILES_MATCHING PATTERN "*.hxx" PATTERN "*.hpp" PATTERN "*.h"
   )
+  install(FILES ${GONDOLA_GENERATED_INCLUDE_DIR}/gondola_version.hpp
+    DESTINATION ${INSTALL_INCLUDE_DIR}
+  )
 endif(BUILD_CXX_BINDINGS)
   
 # -- static library for pybindings 
@@ -144,6 +154,7 @@ if (BUILD_CXX_STATIC_LIB)
   target_include_directories(${GONDOLA_LIBRARY_STATIC}
                                PUBLIC
                                  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/C++/include>
+                                 $<BUILD_INTERFACE:${GONDOLA_GENERATED_INCLUDE_DIR}>
                                  $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/../resources/extern/result>
                                  $<INSTALL_INTERFACE:include> 
                                  $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_INCLUDE_DIRS}>
