@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>gondola.io &#8212; gondola 0.12.36 documentation</title>
+    <title>gondola.io &#8212; gondola 0.12.37 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c6ddab3a"></script>
+    <script src="../_static/documentation_options.js?v=3bad947c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_autosummary/gondola.io';</script>
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">gondola 0.12.36 documentation</p>
+    <p class="title logo__title">gondola 0.12.37 documentation</p>
   
 </a></div>
     
@@ -278,6 +278,7 @@
 <li class="toctree-l1"><a class="reference internal" href="gondola.calibration.html">gondola.calibration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.db.html">gondola.db</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.events.html">gondola.events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.geometry.html">gondola.geometry</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.gondola_core.html">gondola.gondola_core</a></li>
 <li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">gondola.io</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="gondola.io.streamers.html">gondola.io.streamers</a></li>
@@ -285,7 +286,10 @@
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.monitoring.html">gondola.monitoring</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.packets.html">gondola.packets</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gondola.reconstruction.html">gondola.reconstruction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gondola.reconstruction.html">gondola.reconstruction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gondola.reconstruction.searchlight_training.html">gondola.reconstruction.searchlight_training</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.run.html">gondola.run</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.sim.html">gondola.sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.stats.html">gondola.stats</a></li>
@@ -421,28 +425,43 @@ obtain various flavors of data used trhoughout GAPS.</p>
 <p class="rubric">Classes</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRFrame</span></code>()</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRFileSummary</span></code>()</p></td>
+<td><p>Meta information about a whole caraspace file.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRFrame</span></code>()</p></td>
 <td><p>The central data container of the  caraspace suite.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRFrameHeader</span></code>()</p></td>
+<td><p>A specific type of CRFrameObject, which holds  meta information concerning what this frame containes</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRFrameObject</span></code>()</p></td>
 <td><p>A Caraspace object, that can be stored within a frame.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRReader</span></code>(filenames_or_directory)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRFrameType</span></code>()</p></td>
+<td><p>The Caraspace object type determines the  kind of object we are able to put in  a frame and ultimate (de)serialize</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRReader</span></code>(filenames_or_directory)</p></td>
 <td><p>Read binaries written through the caraspace i/o system</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRWriter</span></code>(filename, run_id[, subrun_id, ...])</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">CRWriter</span></code>(filename, run_id[, subrun_id, ...])</p></td>
 <td><p>Write CRFrames (&quot;caraspace frames&quot;) to disk.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">TelemetryPacketReader</span></code>(filenames_or_directory)</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">GapsDataSource</span></code>()</p></td>
+<td><p>GAPS specific - gaps data source.</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">RunSummary</span></code>()</p></td>
+<td><p>Meta information about a whole run, combined from the CRFileSummaries (footers) of its files.</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">TelemetryPacketReader</span></code>(filenames_or_directory)</p></td>
 <td><p>Read serialized TelemetryPackets from an existing file</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">TelemetryPacketWriter</span></code>(filepath, packet)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">TelemetryPacketWriter</span></code>(filepath, packet)</p></td>
 <td><p>Write TelemetryPackets to disk.</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">TofPacketReader</span></code>(filename_or_directory[, filter])</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">TofPacketReader</span></code>(filename_or_directory[, filter])</p></td>
 <td><p>Read serialized TofPackets from an existing file or directory</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">TofPacketWriter</span></code>(filename, runid)</p></td>
+<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">TofPacketWriter</span></code>(filename, runid)</p></td>
 <td><p>Write TofPackets to disk.</p></td>
 </tr>
 </tbody>

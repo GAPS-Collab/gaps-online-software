@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+
+
+<html lang="python" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>gondola.geometry &#8212; gondola 0.12.37 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=75c7c72ae941e8b558d8" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=8f2a1f02" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=75c7c72ae941e8b558d8"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
+
+    <script src="../_static/documentation_options.js?v=3bad947c"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_autosummary/gondola.geometry';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="gondola.gondola_core" href="gondola.gondola_core.html" />
+    <link rel="prev" title="gondola.events" href="gondola.events.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="python"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation" aria-expanded="false" aria-controls="pst-primary-sidebar-modal">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+  
+    <p class="title logo__title">gondola 0.12.37 documentation</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guided_tour.html">
+    A guided tour to get you started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../liftof.html">
+    The liftof system - TOF command & control
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tofcpu.html">
+    TOFCPU information
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="gondola.html">
+    gondola
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page" aria-expanded="false" aria-controls="pst-secondary-sidebar-modal">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal" tabindex="-1"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../guided_tour.html">
+    A guided tour to get you started
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../liftof.html">
+    The liftof system - TOF command & control
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../tofcpu.html">
+    TOFCPU information
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="gondola.html">
+    gondola
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="gondola.algo.html">gondola.algo</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.calibration.html">gondola.calibration</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.db.html">gondola.db</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.events.html">gondola.events</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">gondola.geometry</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.gondola_core.html">gondola.gondola_core</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gondola.io.html">gondola.io</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gondola.io.streamers.html">gondola.io.streamers</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.monitoring.html">gondola.monitoring</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.packets.html">gondola.packets</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gondola.reconstruction.html">gondola.reconstruction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gondola.reconstruction.searchlight_training.html">gondola.reconstruction.searchlight_training</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.run.html">gondola.run</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.sim.html">gondola.sim</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.stats.html">gondola.stats</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gondola.tof.html">gondola.tof</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gondola.tof.analysis.html">gondola.tof.analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gondola.tracker.html">gondola.tracker</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gondola.tracker.analysis.html">gondola.tracker.analysis</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gondola.visual.html">gondola.visual</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gondola.visual.style.html">gondola.visual.style</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gondola.visual.tof.html">gondola.visual.tof</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gondola.visual.tracker.html">gondola.visual.tracker</a></li>
+</ul>
+</details></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="gondola.html" class="nav-link">gondola</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">gondola.geometry</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-gondola.geometry">
+<span id="gondola-geometry"></span><h1>gondola.geometry<a class="headerlink" href="#module-gondola.geometry" title="Link to this heading">#</a></h1>
+<p>The GAPS detector geometry, read from GDML.</p>
+<p>The geometry is parsed by gondola-core (rust). Since the
+GDML file is large (~500 MB), the parsed geometry can be
+cached in a binary file, which loads in well under a second:</p>
+<blockquote>
+<div><p>geo = Geometry.load('geometry.v26.08.gdml', 'geometry.v26.08.bin')</p>
+</div></blockquote>
+<p>Placements can be looked up by their Geant4 copy number
+(copynumber in the GDML file):</p>
+<blockquote>
+<div><p>p = geo.placement(300000000)</p>
+</div></blockquote>
+<p>The column density (in g/cm2) along a straight track, or
+along a tracklet, is calculated by ray casting:</p>
+<blockquote>
+<div><p>x    = geo.column_density((0, 0, -100), (0, 0, 2000))
+x    = geo.tracklet_column_density(event.primary)
+path = geo.trace((0, 0, -100), (0, 0, 2000))</p>
+</div></blockquote>
+<p>All lengths are in mm, angles in rad and densities in g/cm3.</p>
+<p class="rubric">Functions</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.geometry.main" title="gondola.geometry.main"><code class="xref py py-obj docutils literal notranslate"><span class="pre">main</span></code></a>()</p></td>
+<td><p>Parse a GDML file (or read a geometry cache) and print an inventory of the geometry.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.geometry.print_summary" title="gondola.geometry.print_summary"><code class="xref py py-obj docutils literal notranslate"><span class="pre">print_summary</span></code></a>(geo)</p></td>
+<td><p>Print an inventory of the geometry (materials, solids, volumes and placements)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="rubric">Classes</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.geometry.Crossing" title="gondola.geometry.Crossing"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Crossing</span></code></a>()</p></td>
+<td><p>The part of a track inside one placed volume</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.geometry.Geometry" title="gondola.geometry.Geometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Geometry</span></code></a>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.geometry.Material" title="gondola.geometry.Material"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Material</span></code></a>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.geometry.Placement" title="gondola.geometry.Placement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Placement</span></code></a>()</p></td>
+<td><p>A placement of a (logical) volume inside its mother volume</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.geometry.Solid" title="gondola.geometry.Solid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Solid</span></code></a>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.geometry.SolidKind" title="gondola.geometry.SolidKind"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SolidKind</span></code></a>()</p></td>
+<td><p>The type of a solid, mainly to inspect the geometry from python</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.geometry.TrackPath" title="gondola.geometry.TrackPath"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TrackPath</span></code></a>()</p></td>
+<td><p>The volumes along a straight track</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.geometry.Transform" title="gondola.geometry.Transform"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Transform</span></code></a>()</p></td>
+<td><p>Rigid transformation from a local (daughter) frame into the frame of its parent</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.geometry.Volume" title="gondola.geometry.Volume"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Volume</span></code></a>()</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.geometry.WorldPlacement" title="gondola.geometry.WorldPlacement"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WorldPlacement</span></code></a>()</p></td>
+<td><p>A placed volume with its transformation into the world frame</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">Geometry</span></span><a class="headerlink" href="#gondola.geometry.Geometry" title="Link to this definition">#</a></dt>
+<dd><dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.column_density">
+<span class="sig-name descname"><span class="pre">column_density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.column_density" title="Link to this definition">#</a></dt>
+<dd><p>Column density along the straight track a -&gt; b in
+g/cm2, including the air of the world volume</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><p>a, b : start and stop point (x, y, z) in mm</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.density">
+<span class="sig-name descname"><span class="pre">density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">volume</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.density" title="Link to this definition">#</a></dt>
+<dd><p>Density of the material of a volume in g/cm3</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.depths">
+<span class="sig-name descname"><span class="pre">depths</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">points</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.depths" title="Link to this definition">#</a></dt>
+<dd><p>Cumulative column density in g/cm2 at each point of a
+track made of straight segments between the points.
+The first value is always 0.</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><p>points : list of (x, y, z) in mm</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.from_cache">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.from_cache" title="Link to this definition">#</a></dt>
+<dd><p>Read the geometry from a binary cache file</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.from_gdml">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_gdml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.from_gdml" title="Link to this definition">#</a></dt>
+<dd><p>Parse a GDML file</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.load">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">gdml</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cache</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.load" title="Link to this definition">#</a></dt>
+<dd><p>Load the geometry, either from a GDML file or from a
+binary cache. If cache is given, it will be used if it
+is newer than the GDML file, otherwise the GDML file is
+parsed and the cache (re)written.</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><p>gdml  : path to the GDML file</p></li>
+<li><p>cache : path to the binary cache file</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.materials">
+<span class="sig-name descname"><span class="pre">materials</span></span><a class="headerlink" href="#gondola.geometry.Geometry.materials" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.placement">
+<span class="sig-name descname"><span class="pre">placement</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">copynumber</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.placement" title="Link to this definition">#</a></dt>
+<dd><p>The placement with the given Geant4 copy number,
+None if there is no such placement</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.placements_by_copynumber">
+<span class="sig-name descname"><span class="pre">placements_by_copynumber</span></span><a class="headerlink" href="#gondola.geometry.Geometry.placements_by_copynumber" title="Link to this definition">#</a></dt>
+<dd><p>All placements (except the world) by their Geant4
+copy number. This copies all placements, for a single
+lookup use placement(copynumber)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.solids">
+<span class="sig-name descname"><span class="pre">solids</span></span><a class="headerlink" href="#gondola.geometry.Geometry.solids" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.trace">
+<span class="sig-name descname"><span class="pre">trace</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.trace" title="Link to this definition">#</a></dt>
+<dd><p>The volumes along the straight track a -&gt; b</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><p>a, b : start and stop point (x, y, z) in mm</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.trace_tracklet">
+<span class="sig-name descname"><span class="pre">trace_tracklet</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tracklet</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.trace_tracklet" title="Link to this definition">#</a></dt>
+<dd><p>The volumes along a tracklet, see tracklet_endpoints</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.tracklet_column_density">
+<span class="sig-name descname"><span class="pre">tracklet_column_density</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tracklet</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.tracklet_column_density" title="Link to this definition">#</a></dt>
+<dd><p>Column density along a tracklet in g/cm2, including
+the air of the world volume, see tracklet_endpoints</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.tracklet_endpoints">
+<span class="sig-name descname"><span class="pre">tracklet_endpoints</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tracklet</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.tracklet_endpoints" title="Link to this definition">#</a></dt>
+<dd><p>The start and stop point of a tracklet in mm. For an
+infinite tracklet, the track goes from the start along
+the vertex momentum until it leaves the world volume.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.volumes">
+<span class="sig-name descname"><span class="pre">volumes</span></span><a class="headerlink" href="#gondola.geometry.Geometry.volumes" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.world">
+<span class="sig-name descname"><span class="pre">world</span></span><a class="headerlink" href="#gondola.geometry.Geometry.world" title="Link to this definition">#</a></dt>
+<dd><p>Index of the world volume in volumes</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.world_placements">
+<span class="sig-name descname"><span class="pre">world_placements</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.world_placements" title="Link to this definition">#</a></dt>
+<dd><p>All placed volumes (including the world volume itself)
+with their transformation into the world frame</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.world_volume">
+<span class="sig-name descname"><span class="pre">world_volume</span></span><a class="headerlink" href="#gondola.geometry.Geometry.world_volume" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Geometry.write_cache">
+<span class="sig-name descname"><span class="pre">write_cache</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Geometry.write_cache" title="Link to this definition">#</a></dt>
+<dd><p>Write the geometry to a binary cache file</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.geometry.Material">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">Material</span></span><a class="headerlink" href="#gondola.geometry.Material" title="Link to this definition">#</a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Material.density">
+<span class="sig-name descname"><span class="pre">density</span></span><a class="headerlink" href="#gondola.geometry.Material.density" title="Link to this definition">#</a></dt>
+<dd><p>Density in g/cm3</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Material.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#gondola.geometry.Material.name" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.geometry.Solid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">Solid</span></span><a class="headerlink" href="#gondola.geometry.Solid" title="Link to this definition">#</a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Solid.half_lengths">
+<span class="sig-name descname"><span class="pre">half_lengths</span></span><a class="headerlink" href="#gondola.geometry.Solid.half_lengths" title="Link to this definition">#</a></dt>
+<dd><p>Half lengths in mm of a box, None for other solids</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Solid.kind">
+<span class="sig-name descname"><span class="pre">kind</span></span><a class="headerlink" href="#gondola.geometry.Solid.kind" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Solid.n_triangles">
+<span class="sig-name descname"><span class="pre">n_triangles</span></span><a class="headerlink" href="#gondola.geometry.Solid.n_triangles" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Solid.n_vertices">
+<span class="sig-name descname"><span class="pre">n_vertices</span></span><a class="headerlink" href="#gondola.geometry.Solid.n_vertices" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Solid.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#gondola.geometry.Solid.name" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Solid.operands">
+<span class="sig-name descname"><span class="pre">operands</span></span><a class="headerlink" href="#gondola.geometry.Solid.operands" title="Link to this definition">#</a></dt>
+<dd><p>Indices of the first and second solid of a boolean
+solid, None for other solids</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Solid.second_transform">
+<span class="sig-name descname"><span class="pre">second_transform</span></span><a class="headerlink" href="#gondola.geometry.Solid.second_transform" title="Link to this definition">#</a></dt>
+<dd><p>Placement of the second solid in the frame of the first
+one for a boolean solid, None for other solids</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Solid.triangles">
+<span class="sig-name descname"><span class="pre">triangles</span></span><a class="headerlink" href="#gondola.geometry.Solid.triangles" title="Link to this definition">#</a></dt>
+<dd><p>Triangles of a tessellated solid as an (N,3) array
+of indices into vertices. Empty for other solids.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Solid.tube">
+<span class="sig-name descname"><span class="pre">tube</span></span><a class="headerlink" href="#gondola.geometry.Solid.tube" title="Link to this definition">#</a></dt>
+<dd><p>(rmin, rmax, half_z, start_phi, delta_phi) of a tube
+in mm and rad, None for other solids</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Solid.vertices">
+<span class="sig-name descname"><span class="pre">vertices</span></span><a class="headerlink" href="#gondola.geometry.Solid.vertices" title="Link to this definition">#</a></dt>
+<dd><p>Vertices of a tessellated solid in its local frame
+as an (N,3) array in mm. Empty for other solids.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.geometry.SolidKind">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">SolidKind</span></span><a class="headerlink" href="#gondola.geometry.SolidKind" title="Link to this definition">#</a></dt>
+<dd><p>The type of a solid, mainly to inspect
+the geometry from python</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.SolidKind.Box">
+<span class="sig-name descname"><span class="pre">Box</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SolidKind.Box</span></span><a class="headerlink" href="#gondola.geometry.SolidKind.Box" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.SolidKind.Intersection">
+<span class="sig-name descname"><span class="pre">Intersection</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SolidKind.Intersection</span></span><a class="headerlink" href="#gondola.geometry.SolidKind.Intersection" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.SolidKind.Subtraction">
+<span class="sig-name descname"><span class="pre">Subtraction</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SolidKind.Subtraction</span></span><a class="headerlink" href="#gondola.geometry.SolidKind.Subtraction" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.SolidKind.Tessellated">
+<span class="sig-name descname"><span class="pre">Tessellated</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SolidKind.Tessellated</span></span><a class="headerlink" href="#gondola.geometry.SolidKind.Tessellated" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.SolidKind.Tube">
+<span class="sig-name descname"><span class="pre">Tube</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SolidKind.Tube</span></span><a class="headerlink" href="#gondola.geometry.SolidKind.Tube" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.SolidKind.Union">
+<span class="sig-name descname"><span class="pre">Union</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SolidKind.Union</span></span><a class="headerlink" href="#gondola.geometry.SolidKind.Union" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.SolidKind.Unknown">
+<span class="sig-name descname"><span class="pre">Unknown</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SolidKind.Unknown</span></span><a class="headerlink" href="#gondola.geometry.SolidKind.Unknown" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.SolidKind.from_u8">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_u8</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">byte</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.SolidKind.from_u8" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.geometry.Volume">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">Volume</span></span><a class="headerlink" href="#gondola.geometry.Volume" title="Link to this definition">#</a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Volume.auxiliary">
+<span class="sig-name descname"><span class="pre">auxiliary</span></span><a class="headerlink" href="#gondola.geometry.Volume.auxiliary" title="Link to this definition">#</a></dt>
+<dd><p>GDML auxiliary information as (auxtype, auxvalue)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Volume.daughters">
+<span class="sig-name descname"><span class="pre">daughters</span></span><a class="headerlink" href="#gondola.geometry.Volume.daughters" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Volume.material">
+<span class="sig-name descname"><span class="pre">material</span></span><a class="headerlink" href="#gondola.geometry.Volume.material" title="Link to this definition">#</a></dt>
+<dd><p>Index of the material in Geometry.materials</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Volume.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#gondola.geometry.Volume.name" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Volume.solid">
+<span class="sig-name descname"><span class="pre">solid</span></span><a class="headerlink" href="#gondola.geometry.Volume.solid" title="Link to this definition">#</a></dt>
+<dd><p>Index of the solid in Geometry.solids</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.geometry.Placement">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">Placement</span></span><a class="headerlink" href="#gondola.geometry.Placement" title="Link to this definition">#</a></dt>
+<dd><p>A placement of a (logical) volume inside its mother volume</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Placement.copynumber">
+<span class="sig-name descname"><span class="pre">copynumber</span></span><a class="headerlink" href="#gondola.geometry.Placement.copynumber" title="Link to this definition">#</a></dt>
+<dd><p>The Geant4 copy number of the placement (copynumber
+attribute of the physvol, 0 if not given)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Placement.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#gondola.geometry.Placement.name" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Placement.transform">
+<span class="sig-name descname"><span class="pre">transform</span></span><a class="headerlink" href="#gondola.geometry.Placement.transform" title="Link to this definition">#</a></dt>
+<dd><p>daughter -&gt; mother frame</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Placement.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#gondola.geometry.Placement.volume" title="Link to this definition">#</a></dt>
+<dd><p>Index of the placed logical volume in Geometry.volumes,
+i.e. geo.volumes[p.volume] is the volume which is placed.
+The index follows the order of the volumes in the GDML
+file and is not a Geant4 number. A logical volume can be
+placed many times, so this does not identify the placement
+(use the copynumber for that).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.geometry.WorldPlacement">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">WorldPlacement</span></span><a class="headerlink" href="#gondola.geometry.WorldPlacement" title="Link to this definition">#</a></dt>
+<dd><p>A placed volume with its transformation into the
+world frame</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.WorldPlacement.copynumber">
+<span class="sig-name descname"><span class="pre">copynumber</span></span><a class="headerlink" href="#gondola.geometry.WorldPlacement.copynumber" title="Link to this definition">#</a></dt>
+<dd><p>The Geant4 copy number of the placement, None for
+the world</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.WorldPlacement.depth">
+<span class="sig-name descname"><span class="pre">depth</span></span><a class="headerlink" href="#gondola.geometry.WorldPlacement.depth" title="Link to this definition">#</a></dt>
+<dd><p>Nesting depth, 0 for the world volume</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.WorldPlacement.mother">
+<span class="sig-name descname"><span class="pre">mother</span></span><a class="headerlink" href="#gondola.geometry.WorldPlacement.mother" title="Link to this definition">#</a></dt>
+<dd><p>Index of the logical volume this one is placed in
+(in Geometry.volumes), None for the world</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.WorldPlacement.transform">
+<span class="sig-name descname"><span class="pre">transform</span></span><a class="headerlink" href="#gondola.geometry.WorldPlacement.transform" title="Link to this definition">#</a></dt>
+<dd><p>local -&gt; world frame</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.WorldPlacement.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#gondola.geometry.WorldPlacement.volume" title="Link to this definition">#</a></dt>
+<dd><p>Index of the placed logical volume in Geometry.volumes,
+i.e. geo.volumes[p.volume] is the volume which is placed.
+The index follows the order of the volumes in the GDML
+file and is not a Geant4 number. A logical volume can be
+placed many times, so this does not identify the placement
+(use the copynumber for that).</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.geometry.Transform">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">Transform</span></span><a class="headerlink" href="#gondola.geometry.Transform" title="Link to this definition">#</a></dt>
+<dd><p>Rigid transformation from a local (daughter) frame into
+the frame of its parent</p>
+<p>p_parent = rotation * p_local + translation</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Transform.apply_point">
+<span class="sig-name descname"><span class="pre">apply_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Transform.apply_point" title="Link to this definition">#</a></dt>
+<dd><p>Transform a point from the local into the parent frame</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Transform.apply_vector">
+<span class="sig-name descname"><span class="pre">apply_vector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Transform.apply_vector" title="Link to this definition">#</a></dt>
+<dd><p>Transform a direction from the local into the parent frame</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Transform.inverse_apply_point">
+<span class="sig-name descname"><span class="pre">inverse_apply_point</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Transform.inverse_apply_point" title="Link to this definition">#</a></dt>
+<dd><p>Transform a point from the parent into the local frame</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.Transform.inverse_apply_vector">
+<span class="sig-name descname"><span class="pre">inverse_apply_vector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">v</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.Transform.inverse_apply_vector" title="Link to this definition">#</a></dt>
+<dd><p>Transform a direction from the parent into the local frame</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Transform.rotation">
+<span class="sig-name descname"><span class="pre">rotation</span></span><a class="headerlink" href="#gondola.geometry.Transform.rotation" title="Link to this definition">#</a></dt>
+<dd><p>The rotation matrix, as a list of rows</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Transform.translation">
+<span class="sig-name descname"><span class="pre">translation</span></span><a class="headerlink" href="#gondola.geometry.Transform.translation" title="Link to this definition">#</a></dt>
+<dd><p>Translation in mm</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.geometry.Crossing">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">Crossing</span></span><a class="headerlink" href="#gondola.geometry.Crossing" title="Link to this definition">#</a></dt>
+<dd><p>The part of a track inside one placed volume</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Crossing.column_density">
+<span class="sig-name descname"><span class="pre">column_density</span></span><a class="headerlink" href="#gondola.geometry.Crossing.column_density" title="Link to this definition">#</a></dt>
+<dd><p>Column density inside the volume in g/cm2</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Crossing.copynumber">
+<span class="sig-name descname"><span class="pre">copynumber</span></span><a class="headerlink" href="#gondola.geometry.Crossing.copynumber" title="Link to this definition">#</a></dt>
+<dd><p>Geant4 copy number of the placement, None for the world</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Crossing.density">
+<span class="sig-name descname"><span class="pre">density</span></span><a class="headerlink" href="#gondola.geometry.Crossing.density" title="Link to this definition">#</a></dt>
+<dd><p>Density of the material of the volume in g/cm3</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Crossing.length">
+<span class="sig-name descname"><span class="pre">length</span></span><a class="headerlink" href="#gondola.geometry.Crossing.length" title="Link to this definition">#</a></dt>
+<dd><p>Path length inside the volume in mm</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Crossing.mother">
+<span class="sig-name descname"><span class="pre">mother</span></span><a class="headerlink" href="#gondola.geometry.Crossing.mother" title="Link to this definition">#</a></dt>
+<dd><p>The logical volume it is placed in (index in
+Geometry.volumes), None for the world</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Crossing.start">
+<span class="sig-name descname"><span class="pre">start</span></span><a class="headerlink" href="#gondola.geometry.Crossing.start" title="Link to this definition">#</a></dt>
+<dd><p>Distance from the start of the track where it enters
+the volume in mm</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Crossing.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><a class="headerlink" href="#gondola.geometry.Crossing.stop" title="Link to this definition">#</a></dt>
+<dd><p>Distance from the start of the track where it leaves
+the volume in mm</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.Crossing.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#gondola.geometry.Crossing.volume" title="Link to this definition">#</a></dt>
+<dd><p>The placed logical volume (index in Geometry.volumes)</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.geometry.TrackPath">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">TrackPath</span></span><a class="headerlink" href="#gondola.geometry.TrackPath" title="Link to this definition">#</a></dt>
+<dd><p>The volumes along a straight track</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.TrackPath.column_density">
+<span class="sig-name descname"><span class="pre">column_density</span></span><a class="headerlink" href="#gondola.geometry.TrackPath.column_density" title="Link to this definition">#</a></dt>
+<dd><p>Column density along the track in g/cm2</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.TrackPath.column_density_until">
+<span class="sig-name descname"><span class="pre">column_density_until</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">distance</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.TrackPath.column_density_until" title="Link to this definition">#</a></dt>
+<dd><p>Column density from the start of the track up to a
+distance (in mm) along it in g/cm2</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.TrackPath.crossings">
+<span class="sig-name descname"><span class="pre">crossings</span></span><a class="headerlink" href="#gondola.geometry.TrackPath.crossings" title="Link to this definition">#</a></dt>
+<dd><p>All parts of the track inside a volume (including the
+world), sorted by where they start</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.TrackPath.length">
+<span class="sig-name descname"><span class="pre">length</span></span><a class="headerlink" href="#gondola.geometry.TrackPath.length" title="Link to this definition">#</a></dt>
+<dd><p>Length of the track in mm</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.geometry.TrackPath.overlaps">
+<span class="sig-name descname"><span class="pre">overlaps</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.TrackPath.overlaps" title="Link to this definition">#</a></dt>
+<dd><p>Pairs of crossings of volumes with the same mother
+which overlap along the track, as
+(copynumber, copynumber, overlap in mm)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.geometry.TrackPath.rejected">
+<span class="sig-name descname"><span class="pre">rejected</span></span><a class="headerlink" href="#gondola.geometry.TrackPath.rejected" title="Link to this definition">#</a></dt>
+<dd><p>Copy numbers of volumes which have been left out,
+because the track crosses their (not closed) mesh an
+unequal number of times inwards and outwards</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gondola.geometry.print_summary">
+<span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">print_summary</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geo</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#gondola.geometry.Geometry" title="gondola.geometry.Geometry"><span class="pre">Geometry</span></a></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#gondola.geometry.print_summary" title="Link to this definition">#</a></dt>
+<dd><p>Print an inventory of the geometry (materials,
+solids, volumes and placements)</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gondola.geometry.main">
+<span class="sig-prename descclassname"><span class="pre">gondola.geometry.</span></span><span class="sig-name descname"><span class="pre">main</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gondola.geometry.main" title="Link to this definition">#</a></dt>
+<dd><p>Parse a GDML file (or read a geometry cache) and print
+an inventory of the geometry.</p>
+<p>Installed as the gdml-summary command.</p>
+</dd></dl>
+
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="gondola.events.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">gondola.events</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="gondola.gondola_core.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">gondola.gondola_core</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal" tabindex="-1"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry"><code class="docutils literal notranslate"><span class="pre">Geometry</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.column_density"><code class="docutils literal notranslate"><span class="pre">Geometry.column_density()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.density"><code class="docutils literal notranslate"><span class="pre">Geometry.density()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.depths"><code class="docutils literal notranslate"><span class="pre">Geometry.depths()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.from_cache"><code class="docutils literal notranslate"><span class="pre">Geometry.from_cache()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.from_gdml"><code class="docutils literal notranslate"><span class="pre">Geometry.from_gdml()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.load"><code class="docutils literal notranslate"><span class="pre">Geometry.load()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.materials"><code class="docutils literal notranslate"><span class="pre">Geometry.materials</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.placement"><code class="docutils literal notranslate"><span class="pre">Geometry.placement()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.placements_by_copynumber"><code class="docutils literal notranslate"><span class="pre">Geometry.placements_by_copynumber</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.solids"><code class="docutils literal notranslate"><span class="pre">Geometry.solids</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.trace"><code class="docutils literal notranslate"><span class="pre">Geometry.trace()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.trace_tracklet"><code class="docutils literal notranslate"><span class="pre">Geometry.trace_tracklet()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.tracklet_column_density"><code class="docutils literal notranslate"><span class="pre">Geometry.tracklet_column_density()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.tracklet_endpoints"><code class="docutils literal notranslate"><span class="pre">Geometry.tracklet_endpoints()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.volumes"><code class="docutils literal notranslate"><span class="pre">Geometry.volumes</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.world"><code class="docutils literal notranslate"><span class="pre">Geometry.world</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.world_placements"><code class="docutils literal notranslate"><span class="pre">Geometry.world_placements()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.world_volume"><code class="docutils literal notranslate"><span class="pre">Geometry.world_volume</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Geometry.write_cache"><code class="docutils literal notranslate"><span class="pre">Geometry.write_cache()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Material"><code class="docutils literal notranslate"><span class="pre">Material</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Material.density"><code class="docutils literal notranslate"><span class="pre">Material.density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Material.name"><code class="docutils literal notranslate"><span class="pre">Material.name</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid"><code class="docutils literal notranslate"><span class="pre">Solid</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid.half_lengths"><code class="docutils literal notranslate"><span class="pre">Solid.half_lengths</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid.kind"><code class="docutils literal notranslate"><span class="pre">Solid.kind</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid.n_triangles"><code class="docutils literal notranslate"><span class="pre">Solid.n_triangles</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid.n_vertices"><code class="docutils literal notranslate"><span class="pre">Solid.n_vertices</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid.name"><code class="docutils literal notranslate"><span class="pre">Solid.name</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid.operands"><code class="docutils literal notranslate"><span class="pre">Solid.operands</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid.second_transform"><code class="docutils literal notranslate"><span class="pre">Solid.second_transform</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid.triangles"><code class="docutils literal notranslate"><span class="pre">Solid.triangles</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid.tube"><code class="docutils literal notranslate"><span class="pre">Solid.tube</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Solid.vertices"><code class="docutils literal notranslate"><span class="pre">Solid.vertices</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.SolidKind"><code class="docutils literal notranslate"><span class="pre">SolidKind</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.SolidKind.Box"><code class="docutils literal notranslate"><span class="pre">SolidKind.Box</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.SolidKind.Intersection"><code class="docutils literal notranslate"><span class="pre">SolidKind.Intersection</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.SolidKind.Subtraction"><code class="docutils literal notranslate"><span class="pre">SolidKind.Subtraction</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.SolidKind.Tessellated"><code class="docutils literal notranslate"><span class="pre">SolidKind.Tessellated</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.SolidKind.Tube"><code class="docutils literal notranslate"><span class="pre">SolidKind.Tube</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.SolidKind.Union"><code class="docutils literal notranslate"><span class="pre">SolidKind.Union</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.SolidKind.Unknown"><code class="docutils literal notranslate"><span class="pre">SolidKind.Unknown</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.SolidKind.from_u8"><code class="docutils literal notranslate"><span class="pre">SolidKind.from_u8()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Volume"><code class="docutils literal notranslate"><span class="pre">Volume</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Volume.auxiliary"><code class="docutils literal notranslate"><span class="pre">Volume.auxiliary</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Volume.daughters"><code class="docutils literal notranslate"><span class="pre">Volume.daughters</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Volume.material"><code class="docutils literal notranslate"><span class="pre">Volume.material</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Volume.name"><code class="docutils literal notranslate"><span class="pre">Volume.name</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Volume.solid"><code class="docutils literal notranslate"><span class="pre">Volume.solid</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Placement"><code class="docutils literal notranslate"><span class="pre">Placement</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Placement.copynumber"><code class="docutils literal notranslate"><span class="pre">Placement.copynumber</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Placement.name"><code class="docutils literal notranslate"><span class="pre">Placement.name</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Placement.transform"><code class="docutils literal notranslate"><span class="pre">Placement.transform</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Placement.volume"><code class="docutils literal notranslate"><span class="pre">Placement.volume</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.WorldPlacement"><code class="docutils literal notranslate"><span class="pre">WorldPlacement</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.WorldPlacement.copynumber"><code class="docutils literal notranslate"><span class="pre">WorldPlacement.copynumber</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.WorldPlacement.depth"><code class="docutils literal notranslate"><span class="pre">WorldPlacement.depth</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.WorldPlacement.mother"><code class="docutils literal notranslate"><span class="pre">WorldPlacement.mother</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.WorldPlacement.transform"><code class="docutils literal notranslate"><span class="pre">WorldPlacement.transform</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.WorldPlacement.volume"><code class="docutils literal notranslate"><span class="pre">WorldPlacement.volume</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Transform"><code class="docutils literal notranslate"><span class="pre">Transform</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Transform.apply_point"><code class="docutils literal notranslate"><span class="pre">Transform.apply_point()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Transform.apply_vector"><code class="docutils literal notranslate"><span class="pre">Transform.apply_vector()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Transform.inverse_apply_point"><code class="docutils literal notranslate"><span class="pre">Transform.inverse_apply_point()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Transform.inverse_apply_vector"><code class="docutils literal notranslate"><span class="pre">Transform.inverse_apply_vector()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Transform.rotation"><code class="docutils literal notranslate"><span class="pre">Transform.rotation</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Transform.translation"><code class="docutils literal notranslate"><span class="pre">Transform.translation</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Crossing"><code class="docutils literal notranslate"><span class="pre">Crossing</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Crossing.column_density"><code class="docutils literal notranslate"><span class="pre">Crossing.column_density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Crossing.copynumber"><code class="docutils literal notranslate"><span class="pre">Crossing.copynumber</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Crossing.density"><code class="docutils literal notranslate"><span class="pre">Crossing.density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Crossing.length"><code class="docutils literal notranslate"><span class="pre">Crossing.length</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Crossing.mother"><code class="docutils literal notranslate"><span class="pre">Crossing.mother</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Crossing.start"><code class="docutils literal notranslate"><span class="pre">Crossing.start</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Crossing.stop"><code class="docutils literal notranslate"><span class="pre">Crossing.stop</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.Crossing.volume"><code class="docutils literal notranslate"><span class="pre">Crossing.volume</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.TrackPath"><code class="docutils literal notranslate"><span class="pre">TrackPath</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.TrackPath.column_density"><code class="docutils literal notranslate"><span class="pre">TrackPath.column_density</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.TrackPath.column_density_until"><code class="docutils literal notranslate"><span class="pre">TrackPath.column_density_until()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.TrackPath.crossings"><code class="docutils literal notranslate"><span class="pre">TrackPath.crossings</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.TrackPath.length"><code class="docutils literal notranslate"><span class="pre">TrackPath.length</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.TrackPath.overlaps"><code class="docutils literal notranslate"><span class="pre">TrackPath.overlaps()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.TrackPath.rejected"><code class="docutils literal notranslate"><span class="pre">TrackPath.rejected</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.print_summary"><code class="docutils literal notranslate"><span class="pre">print_summary()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.geometry.main"><code class="docutils literal notranslate"><span class="pre">main()</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../_sources/_autosummary/gondola.geometry.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+    <div class="footer-items__start">
+      
+        <div class="footer-item">
+
+  <p class="copyright">
+    
+      © Copyright 2024, J.A.Stoessl.
+      <br/>
+    
+  </p>
+</div>
+      
+        <div class="footer-item">
+
+  <p class="sphinx-version">
+    Created using <a href="https://www.sphinx-doc.org/">Sphinx</a> 9.1.1.
+  </p>
+</div>
+      
+    </div>
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.24.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

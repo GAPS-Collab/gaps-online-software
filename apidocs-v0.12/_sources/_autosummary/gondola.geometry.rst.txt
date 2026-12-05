@@ -1,0 +1,28 @@
+gondola.geometry
+================
+
+.. automodule:: gondola.geometry
+
+   
+   .. rubric:: Functions
+
+   .. autosummary::
+   
+      main
+      print_summary
+   
+   .. rubric:: Classes
+
+   .. autosummary::
+   
+      Crossing
+      Geometry
+      Material
+      Placement
+      Solid
+      SolidKind
+      TrackPath
+      Transform
+      Volume
+      WorldPlacement
+   

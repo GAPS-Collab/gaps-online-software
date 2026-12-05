@@ -94,6 +94,7 @@ $(document).ready(function(){initNavTree('structgondola_1_1TelemetryPacketReader
 <div class="header">
   <div class="summary">
 <a href="#pub-methods">Public Member Functions</a> &#124;
+<a href="#pub-attribs">Public Attributes</a> &#124;
 <a href="structgondola_1_1TelemetryPacketReader-members.html">List of all members</a>  </div>
   <div class="headertitle"><div class="title">gondola::TelemetryPacketReader Struct Reference</div></div>
 </div><!--header-->
@@ -129,6 +130,11 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:af621967fdf97e696ca285427a8f91207" id="r_af621967fdf97e696ca285427a8f91207"><td class="memItemLeft" align="right" valign="top"><a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">auto</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1TelemetryPacketReader.html#af621967fdf97e696ca285427a8f91207">rewind</a> () -&gt; <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">void</a></td></tr>
 <tr class="memdesc:af621967fdf97e696ca285427a8f91207"><td class="mdescLeft">&#160;</td><td class="mdescRight">Restart the reading of packets from the beginning of the underlying buffers.  <br /></td></tr>
 <tr class="separator:af621967fdf97e696ca285427a8f91207"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
+Public Attributes</h2></td></tr>
+<tr class="memitem:a44b15a1c01f3a1c5e219b21c2c2ca348" id="r_a44b15a1c01f3a1c5e219b21c2c2ca348"><td class="memItemLeft" align="right" valign="top"><a class="el" href="namespacegondola.html#a22af79ae5530ccd2bc4a9caeb455e8c6">TofPaddleMapPtr</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgondola_1_1TelemetryPacketReader.html#a44b15a1c01f3a1c5e219b21c2c2ca348">paddles</a> = <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">nullptr</a></td></tr>
+<tr class="separator:a44b15a1c01f3a1c5e219b21c2c2ca348"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Read serialized TelemetryPackets from an existing file</p>
@@ -358,6 +364,23 @@ Public Member Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Member Data Documentation</h2>
+<a id="a44b15a1c01f3a1c5e219b21c2c2ca348" name="a44b15a1c01f3a1c5e219b21c2c2ca348"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a44b15a1c01f3a1c5e219b21c2c2ca348">&#9670;&#160;</a></span>paddles</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="namespacegondola.html#a22af79ae5530ccd2bc4a9caeb455e8c6">TofPaddleMapPtr</a> gondola::TelemetryPacketReader::paddles = <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">nullptr</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>The map of all paddles. This is needed later on to look up properties of the TOF paddles when we are unpacking events <br  />
+ </p>
 
 </div>
 </div>

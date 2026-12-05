@@ -26,6 +26,7 @@
    calibration
    db
    events
+   geometry
    gondola_core
    io
    monitoring

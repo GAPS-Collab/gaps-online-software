@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>gondola.db &#8212; gondola 0.12.36 documentation</title>
+    <title>gondola.db &#8212; gondola 0.12.37 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c6ddab3a"></script>
+    <script src="../_static/documentation_options.js?v=3bad947c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_autosummary/gondola.db';</script>
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">gondola 0.12.36 documentation</p>
+    <p class="title logo__title">gondola 0.12.37 documentation</p>
   
 </a></div>
     
@@ -278,6 +278,7 @@
 <li class="toctree-l1"><a class="reference internal" href="gondola.calibration.html">gondola.calibration</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">gondola.db</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.events.html">gondola.events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.geometry.html">gondola.geometry</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.gondola_core.html">gondola.gondola_core</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="gondola.io.html">gondola.io</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="gondola.io.streamers.html">gondola.io.streamers</a></li>
@@ -285,7 +286,10 @@
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.monitoring.html">gondola.monitoring</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.packets.html">gondola.packets</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gondola.reconstruction.html">gondola.reconstruction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gondola.reconstruction.html">gondola.reconstruction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gondola.reconstruction.searchlight_training.html">gondola.reconstruction.searchlight_training</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.run.html">gondola.run</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.sim.html">gondola.sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.stats.html">gondola.stats</a></li>
@@ -397,11 +401,17 @@ detector status data</p>
 <tr class="row-odd"><td><p><a class="reference internal" href="#gondola.db.get_all_rbids_in_db" title="gondola.db.get_all_rbids_in_db"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_all_rbids_in_db</span></code></a>()</p></td>
 <td><p>Get all rb ids from paddles which are stored in the  database</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#gondola.db.get_dsi_j_ch_pid_map" title="gondola.db.get_dsi_j_ch_pid_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_dsi_j_ch_pid_map</span></code></a>()</p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.db.get_database" title="gondola.db.get_database"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_database</span></code></a>()</p></td>
+<td><p>The path of the database currently in use (GONDOLA_DB_URL), None if it is not set</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.db.get_dsi_j_ch_pid_map" title="gondola.db.get_dsi_j_ch_pid_map"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_dsi_j_ch_pid_map</span></code></a>()</p></td>
 <td><p>Create a mapping of DSI/J(LTB) -&gt; PaddleID</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_hid_vid_maps</span></code>()</p></td>
+<tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_hid_vid_maps</span></code>()</p></td>
 <td><p>Map the detector ids (&quot;hardware&quot; ids) to volume ids as used in the  simulation</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.db.get_packaged_database" title="gondola.db.get_packaged_database"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_packaged_database</span></code></a>()</p></td>
+<td><p>The path of the database shipped with the gondola package</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_rbid_pbchannel_pid_map</span></code>()</p></td>
 <td><p>Create a mapping of RB/PB Channel -&gt; PaddleID</p></td>
@@ -426,6 +436,12 @@ detector status data</p>
 </tr>
 <tr class="row-odd"><td><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">load_calibration_db_elena</span></code>(db_path[, cali_ftype])</p></td>
 <td><p>This loads the calbration DB for SimpleDet as provided by Elena  and INFN.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.db.set_database" title="gondola.db.set_database"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_database</span></code></a>(db_path)</p></td>
+<td><p>Use the database at db_path from now on.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.db.use_packaged_database" title="gondola.db.use_packaged_database"><code class="xref py py-obj docutils literal notranslate"><span class="pre">use_packaged_database</span></code></a>()</p></td>
+<td><p>Switch back to the database shipped with the gondola package</p></td>
 </tr>
 </tbody>
 </table>
@@ -478,6 +494,47 @@ detector status data</p>
 </tbody>
 </table>
 </div>
+<dl class="py function">
+<dt class="sig sig-object py" id="gondola.db.get_database">
+<span class="sig-prename descclassname"><span class="pre">gondola.db.</span></span><span class="sig-name descname"><span class="pre">get_database</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><span class="pre">None</span></span></span><a class="headerlink" href="#gondola.db.get_database" title="Link to this definition">#</a></dt>
+<dd><p>The path of the database currently in use (GONDOLA_DB_URL),
+None if it is not set</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gondola.db.get_packaged_database">
+<span class="sig-prename descclassname"><span class="pre">gondola.db.</span></span><span class="sig-name descname"><span class="pre">get_packaged_database</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span></span></span><a class="headerlink" href="#gondola.db.get_packaged_database" title="Link to this definition">#</a></dt>
+<dd><p>The path of the database shipped with the gondola package</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gondola.db.set_database">
+<span class="sig-prename descclassname"><span class="pre">gondola.db.</span></span><span class="sig-name descname"><span class="pre">set_database</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">db_path</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span></span></span><a class="headerlink" href="#gondola.db.set_database" title="Link to this definition">#</a></dt>
+<dd><p>Use the database at db_path from now on.</p>
+<p>This works at any time after the import, since the rust and
+C++ parts read GONDOLA_DB_URL on every database access. Objects
+which have been loaded from the previous database keep their
+values. Set the database before any parallel work, changing
+environment variables is not thread safe.</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><p>db_path : path to a gondola SQLite database file</p></li>
+</ul>
+</dd>
+<dt># Raises:</dt><dd><ul class="simple">
+<li><p>FileNotFoundError : there is no file at db_path</p></li>
+<li><p>ValueError        : the file is not a gondola database</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="gondola.db.use_packaged_database">
+<span class="sig-prename descclassname"><span class="pre">gondola.db.</span></span><span class="sig-name descname"><span class="pre">use_packaged_database</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">Path</span></span></span><a class="headerlink" href="#gondola.db.use_packaged_database" title="Link to this definition">#</a></dt>
+<dd><p>Switch back to the database shipped with the gondola package</p>
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="gondola.db.TofPaddle">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.db.</span></span><span class="sig-name descname"><span class="pre">TofPaddle</span></span><a class="headerlink" href="#gondola.db.TofPaddle" title="Link to this definition">#</a></dt>
@@ -639,8 +696,10 @@ used by the MTB to identify ReadoutBoards</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gondola.db.TofPaddle.normal">
 <span class="sig-name descname"><span class="pre">normal</span></span><a class="headerlink" href="#gondola.db.TofPaddle.normal" title="Link to this definition">#</a></dt>
-<dd><p>Return normal axis - that is orthogonal to the principal ans 
-paralel to the axis of &quot;width&quot;</p>
+<dd><p>Return normal axis - that is orthogonal to the principal and
+to the axis of &quot;width&quot;, so parallel to the axis of &quot;height&quot;
+(the thickness of the paddle). E.g. the paddles of the cube
+top (panel 1) have the normal (0, 0, 1)</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1090,9 +1149,10 @@ the db for a set of values</p>
 <span class="sig-name descname"><span class="pre">invert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mv</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">epsilon</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.db.TrackerStripTransferFunction.invert" title="Link to this definition">#</a></dt>
 <dd><p>The inverse transfer function as to be used 
 in the simulation. 
-If this returns errors for values within 
-range, try to reduce the convergence 
-crtierion epsilon</p>
+The pieces of the transfer functions do not
+always join at adc 190, 500 and 900, so there
+might be no solution for values in such a gap
+(unless epsilon is larger than the gap)</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1521,6 +1581,10 @@ triggered.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.db.get_database"><code class="docutils literal notranslate"><span class="pre">get_database()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.db.get_packaged_database"><code class="docutils literal notranslate"><span class="pre">get_packaged_database()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.db.set_database"><code class="docutils literal notranslate"><span class="pre">set_database()</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.db.use_packaged_database"><code class="docutils literal notranslate"><span class="pre">use_packaged_database()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.db.TofPaddle"><code class="docutils literal notranslate"><span class="pre">TofPaddle</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.db.TofPaddle.all"><code class="docutils literal notranslate"><span class="pre">TofPaddle.all()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.db.TofPaddle.all_as_dict"><code class="docutils literal notranslate"><span class="pre">TofPaddle.all_as_dict()</span></code></a></li>

@@ -11,5 +11,5 @@ var searchData=
   ['mom_5fy_8',['mom_y',['../structgondola_1_1McHit.html#ad4eae05ad1c0174cc06086d0091f4d82',1,'gondola::McHit']]],
   ['mom_5fz_9',['mom_z',['../structgondola_1_1McHit.html#a8a4c1d6038555cf107931ea9f3ef93e3',1,'gondola::McHit']]],
   ['mtb_5flink_5fid_10',['mtb_link_id',['../structgondola_1_1TofPaddle.html#a0db53fd960807fa52fb8b7df9aa00369',1,'gondola::TofPaddle']]],
-  ['mtb_5flink_5fmask_11',['mtb_link_mask',['../structgondola_1_1TofEvent.html#ae9026f0e498aa7b24847862c1f5a6851',1,'gondola::TofEvent::mtb_link_mask'],['../structgondola_1_1TofEventSummary.html#aa9e34dff102d7922f57c7bfb02de1010',1,'gondola::TofEventSummary::mtb_link_mask']]]
+  ['mtb_5flink_5fmask_11',['mtb_link_mask',['../structgondola_1_1TofEvent.html#ae9026f0e498aa7b24847862c1f5a6851',1,'gondola::TofEvent']]]
 ];

@@ -28,10 +28,15 @@ gondola.io
 
    .. autosummary::
    
+      CRFileSummary
       CRFrame
+      CRFrameHeader
       CRFrameObject
+      CRFrameType
       CRReader
       CRWriter
+      GapsDataSource
+      RunSummary
       TelemetryPacketReader
       TelemetryPacketWriter
       TofPacketReader

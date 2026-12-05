@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>gondola.packets &#8212; gondola 0.12.36 documentation</title>
+    <title>gondola.packets &#8212; gondola 0.12.37 documentation</title>
   
   
   
@@ -37,7 +37,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c6ddab3a"></script>
+    <script src="../_static/documentation_options.js?v=3bad947c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_autosummary/gondola.packets';</script>
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">gondola 0.12.36 documentation</p>
+    <p class="title logo__title">gondola 0.12.37 documentation</p>
   
 </a></div>
     
@@ -278,6 +278,7 @@
 <li class="toctree-l1"><a class="reference internal" href="gondola.calibration.html">gondola.calibration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.db.html">gondola.db</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.events.html">gondola.events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.geometry.html">gondola.geometry</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.gondola_core.html">gondola.gondola_core</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="gondola.io.html">gondola.io</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="gondola.io.streamers.html">gondola.io.streamers</a></li>
@@ -285,7 +286,10 @@
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.monitoring.html">gondola.monitoring</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">gondola.packets</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gondola.reconstruction.html">gondola.reconstruction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gondola.reconstruction.html">gondola.reconstruction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gondola.reconstruction.searchlight_training.html">gondola.reconstruction.searchlight_training</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.run.html">gondola.run</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.sim.html">gondola.sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.stats.html">gondola.stats</a></li>
@@ -792,6 +796,22 @@ SIZE    : u32
 PAYLOAD : [u8;6-SIZE]
 TAIL    : u16 = 0x5555</p>
 <p>The total packet size is thus 13 + SIZE</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.packets.TofPacket.event_id">
+<span class="sig-name descname"><span class="pre">event_id</span></span><a class="headerlink" href="#gondola.packets.TofPacket.event_id" title="Link to this definition">#</a></dt>
+<dd><p>In case this packet is of type TofEvent, 
+we can retrieve the event id without unpacking it</p>
+<dl class="simple">
+<dt># Returns </dt><dd><ul class="simple">
+<li><p>None in case this is not an packet of type 
+TofEvent</p></li>
+<li><p>Some(eventid ) - event id from packet for 
+TofEvents</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
 <dl class="py method">
 <dt class="sig sig-object py" id="gondola.packets.TofPacket.from_bytestream">
 <span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_bytestream</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">stream</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start_pos</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.packets.TofPacket.from_bytestream" title="Link to this definition">#</a></dt>
@@ -1048,6 +1068,11 @@ throughout the TOF system.</p>
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.packets.TofPacketType.TofPulseTemplate">
+<span class="sig-name descname"><span class="pre">TofPulseTemplate</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">TofPacketType.TofPulseTemplate</span></span><a class="headerlink" href="#gondola.packets.TofPacketType.TofPulseTemplate" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="gondola.packets.TofPacketType.TofRBConfig">
 <span class="sig-name descname"><span class="pre">TofRBConfig</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">TofPacketType.TofRBConfig</span></span><a class="headerlink" href="#gondola.packets.TofPacketType.TofRBConfig" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
@@ -1207,6 +1232,7 @@ throughout the TOF system.</p>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacket"><code class="docutils literal notranslate"><span class="pre">TofPacket</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacket.event_id"><code class="docutils literal notranslate"><span class="pre">TofPacket.event_id</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacket.from_bytestream"><code class="docutils literal notranslate"><span class="pre">TofPacket.from_bytestream()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacket.get_paddle"><code class="docutils literal notranslate"><span class="pre">TofPacket.get_paddle()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacket.packet_type"><code class="docutils literal notranslate"><span class="pre">TofPacket.packet_type</span></code></a></li>
@@ -1256,6 +1282,7 @@ throughout the TOF system.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacketType.TofDetectorStatus"><code class="docutils literal notranslate"><span class="pre">TofPacketType.TofDetectorStatus</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacketType.TofEvent"><code class="docutils literal notranslate"><span class="pre">TofPacketType.TofEvent</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacketType.TofEventDeprecated"><code class="docutils literal notranslate"><span class="pre">TofPacketType.TofEventDeprecated</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacketType.TofPulseTemplate"><code class="docutils literal notranslate"><span class="pre">TofPacketType.TofPulseTemplate</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacketType.TofRBConfig"><code class="docutils literal notranslate"><span class="pre">TofPacketType.TofRBConfig</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacketType.TofResponse"><code class="docutils literal notranslate"><span class="pre">TofPacketType.TofResponse</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.packets.TofPacketType.TofRunConfig"><code class="docutils literal notranslate"><span class="pre">TofPacketType.TofRunConfig</span></code></a></li>

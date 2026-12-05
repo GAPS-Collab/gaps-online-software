@@ -43,8 +43,6 @@ struct \mbox{\hyperlink{structgondola_1_1TelemetryPacketReader}{Telemetry\+Packe
 \item 
 struct \mbox{\hyperlink{structgondola_1_1TofEvent}{Tof\+Event}}
 \item 
-struct \mbox{\hyperlink{structgondola_1_1TofEventSummary}{Tof\+Event\+Summary}}
-\item 
 struct \mbox{\hyperlink{structgondola_1_1TofHit}{Tof\+Hit}}
 \item 
 struct \mbox{\hyperlink{structgondola_1_1TofMetaData}{Tof\+Meta\+Data}}
@@ -343,8 +341,6 @@ std\+::ostream \& \mbox{\hyperlink{namespacegondola_ac9cb0b91c67a4b60151e456492a
 \item 
 std\+::ostream \& \mbox{\hyperlink{namespacegondola_a6878be1debdc1d7832f0e68faa4be862}{operator$<$$<$}} (std\+::ostream \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{os}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TofEvent}{gondola\+::\+Tof\+Event}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{et}})
 \item 
-std\+::ostream \& \mbox{\hyperlink{namespacegondola_ad142b09b980b0577047b677bd0750252}{operator$<$$<$}} (std\+::ostream \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{os}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TofEventSummary}{gondola\+::\+Tof\+Event\+Summary}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{tes}})
-\item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{namespacegondola_af0b5e7179d54ca27e9e392c0b7be5c33}{classify\+\_\+side}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a5f6906312a689f27d70e9d086649d3fd}{f32}} rms, \mbox{\hyperlink{gondola__typedefs_8hpp_a5f6906312a689f27d70e9d086649d3fd}{f32}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{peak}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a5f6906312a689f27d70e9d086649d3fd}{f32}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{ped}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a5f6906312a689f27d70e9d086649d3fd}{f32}} \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{tot725}}) -\/$>$ \mbox{\hyperlink{namespacegondola_a6f6c2584bb01630af689a2c451eefae4}{Hit\+Quality}}
 \item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{namespacegondola_a0e1fb097c830801cbb92ff76615785d1}{classify\+\_\+hit}} (\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TofHit}{Tof\+Hit}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{hit}}) -\/$>$ \mbox{\hyperlink{namespacegondola_a6f6c2584bb01630af689a2c451eefae4}{Hit\+Quality}}
@@ -412,6 +408,12 @@ std\+::ostream \& \mbox{\hyperlink{namespacegondola_a2fbc2e985a2cc0029eef7e72a91
 std\+::ostream \& \mbox{\hyperlink{namespacegondola_a76923511b147ba22b4bd784c42a31ebb}{operator$<$$<$}} (std\+::ostream \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{os}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1Tracklet}{gondola\+::\+Tracklet}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{et}})
 \item 
 std\+::string \mbox{\hyperlink{namespacegondola_a1171cd3cced2c82a0f7bf971a972de24}{pversion\+\_\+to\+\_\+string}} (\mbox{\hyperlink{namespacegondola_af998b820a54bca400c19e03948e82c28}{Protocol\+Version}} version)
+\item 
+std\+::ostream \& \mbox{\hyperlink{namespacegondola_a86223bde5953b2cb8d58451ebd9745be}{operator$<$$<$}} (std\+::ostream \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{os}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TrackerStrip}{g\+::\+Tracker\+Strip}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{ts}})
+\item 
+std\+::ostream \& \mbox{\hyperlink{namespacegondola_a1f00b31b97a8625a67d14580e85e1eab}{operator$<$$<$}} (std\+::ostream \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{os}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TrackerStripGain}{Tracker\+Strip\+Gain}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{ts\+\_\+gain}})
+\item 
+std\+::ostream \& \mbox{\hyperlink{namespacegondola_a4fa328535bae0556230ad34440c37ab1}{operator$<$$<$}} (std\+::ostream \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{os}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TrackerStripTransferFunction}{g\+::\+Tracker\+Strip\+Transfer\+Function}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{tf}})
 \item 
 std\+::ostream \& \mbox{\hyperlink{namespacegondola_a086456c842b55bcf0d01370b8f1bbae8}{operator$<$$<$}} (std\+::ostream \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{os}}, \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1RecoHit}{g\+::\+Reco\+Hit}} \&\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{th}})
 \end{DoxyCompactItemize}
@@ -1145,7 +1147,7 @@ Allow to write f16 to a bytestream. The half type is used in \doxylink{structgon
 \index{gondola@{gondola}!get\_dsi\_j\_paddles@{get\_dsi\_j\_paddles}}
 \index{get\_dsi\_j\_paddles@{get\_dsi\_j\_paddles}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_dsi\_j\_paddles()}{get\_dsi\_j\_paddles()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+dsi\+\_\+j\+\_\+paddles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_a770bde374c96a3200b922ace0d70e09b}{Dsi\+JChn\+Paddle\+Id\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+dsi\+\_\+j\+\_\+paddles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_a770bde374c96a3200b922ace0d70e09b}{Dsi\+JChn\+Paddle\+Id\+Map}}}
 
 
 
@@ -1155,13 +1157,13 @@ Get a paddle if the dsi,j connection of a paddle is known (LTB, LG)
 \index{gondola@{gondola}!get\_hid\_vid\_map\_tof@{get\_hid\_vid\_map\_tof}}
 \index{get\_hid\_vid\_map\_tof@{get\_hid\_vid\_map\_tof}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_hid\_vid\_map\_tof()}{get\_hid\_vid\_map\_tof()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+hid\+\_\+vid\+\_\+map\+\_\+tof (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{gondola__typedefs_8hpp_af5449d3b4076aa8188b912b9b069fc5a}{Hash\+Map}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} $>$}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+hid\+\_\+vid\+\_\+map\+\_\+tof (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_af5449d3b4076aa8188b912b9b069fc5a}{Hash\+Map}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}$>$}
 
 \Hypertarget{namespacegondola_a51e0333172307de3ac0e30e85bc059dd}\label{namespacegondola_a51e0333172307de3ac0e30e85bc059dd} 
 \index{gondola@{gondola}!get\_hid\_vid\_map\_tracker@{get\_hid\_vid\_map\_tracker}}
 \index{get\_hid\_vid\_map\_tracker@{get\_hid\_vid\_map\_tracker}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_hid\_vid\_map\_tracker()}{get\_hid\_vid\_map\_tracker()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+hid\+\_\+vid\+\_\+map\+\_\+tracker (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{gondola__typedefs_8hpp_af5449d3b4076aa8188b912b9b069fc5a}{Hash\+Map}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} $>$}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+hid\+\_\+vid\+\_\+map\+\_\+tracker (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_af5449d3b4076aa8188b912b9b069fc5a}{Hash\+Map}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}$>$}
 
 
 
@@ -1171,7 +1173,7 @@ The mapping of volume id to hardware id, in this case, strip id.
 \index{gondola@{gondola}!get\_module\_position@{get\_module\_position}}
 \index{get\_module\_position@{get\_module\_position}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_module\_position()}{get\_module\_position()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+module\+\_\+position (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}}]{layer,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}}]{row,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}}]{mod,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{namespacegondola_a7194e6290842ab0c0b3977a2a4e819d8}{Trk\+Strip\+Map}} \&}]{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a5f6906312a689f27d70e9d086649d3fd}{f32}} $>$}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+module\+\_\+position (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}}]{layer,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}}]{row,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}}}]{mod,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{namespacegondola_a7194e6290842ab0c0b3977a2a4e819d8}{Trk\+Strip\+Map}} \&}]{strips }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_a5f6906312a689f27d70e9d086649d3fd}{f32}}$>$}
 
 
 
@@ -1181,7 +1183,7 @@ Get the position of a module -\/ returns in cm.
 \index{gondola@{gondola}!get\_rb\_id\_paddles@{get\_rb\_id\_paddles}}
 \index{get\_rb\_id\_paddles@{get\_rb\_id\_paddles}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_rb\_id\_paddles()}{get\_rb\_id\_paddles()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+rb\+\_\+id\+\_\+paddles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_a2b826021db643b07ffc9b141e01d2c34}{Rb\+Id\+Channel\+Paddle\+Id\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+rb\+\_\+id\+\_\+paddles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_a2b826021db643b07ffc9b141e01d2c34}{Rb\+Id\+Channel\+Paddle\+Id\+Map}}}
 
 
 
@@ -1201,7 +1203,7 @@ A standardized way to tag files with run id/subrun id/ timestamp.
 \index{gondola@{gondola}!get\_tofpaddles@{get\_tofpaddles}}
 \index{get\_tofpaddles@{get\_tofpaddles}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_tofpaddles()}{get\_tofpaddles()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+tofpaddles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_afe901f112c6aac213f44b6dd5b614035}{Tof\+Paddle\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+tofpaddles (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_afe901f112c6aac213f44b6dd5b614035}{Tof\+Paddle\+Map}}}
 
 
 
@@ -1211,7 +1213,7 @@ Get a paddle from the database.
 \index{gondola@{gondola}!get\_tofpaddles\_by\_volumeid@{get\_tofpaddles\_by\_volumeid}}
 \index{get\_tofpaddles\_by\_volumeid@{get\_tofpaddles\_by\_volumeid}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_tofpaddles\_by\_volumeid()}{get\_tofpaddles\_by\_volumeid()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+tofpaddles\+\_\+by\+\_\+volumeid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_a61693850181f2b207990247d828c1943}{Tof\+Paddle\+Map\+Vol\+Id}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+tofpaddles\+\_\+by\+\_\+volumeid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_a61693850181f2b207990247d828c1943}{Tof\+Paddle\+Map\+Vol\+Id}}}
 
 
 
@@ -1221,43 +1223,43 @@ Get a paddle from the database.
 \index{gondola@{gondola}!get\_tofpaddletimingconstants@{get\_tofpaddletimingconstants}}
 \index{get\_tofpaddletimingconstants@{get\_tofpaddletimingconstants}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_tofpaddletimingconstants()}{get\_tofpaddletimingconstants()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+tofpaddletimingconstants (\begin{DoxyParamCaption}\item[{std\+::string}]{mask\+\_\+name = {\ttfamily "{}"{}} }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_a1c2c2768738a98e4ab3c0aa6d31d88e0}{Tof\+Paddle\+Timing\+Constant\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+tofpaddletimingconstants (\begin{DoxyParamCaption}\item[{std\+::string}]{mask\+\_\+name = {\ttfamily "{}"{}} }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_a1c2c2768738a98e4ab3c0aa6d31d88e0}{Tof\+Paddle\+Timing\+Constant\+Map}}}
 
 \Hypertarget{namespacegondola_a11cb999e970adcf2da2d6b14cb8c1e94}\label{namespacegondola_a11cb999e970adcf2da2d6b14cb8c1e94} 
 \index{gondola@{gondola}!get\_trackerstripgains@{get\_trackerstripgains}}
 \index{get\_trackerstripgains@{get\_trackerstripgains}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_trackerstripgains()}{get\_trackerstripgains()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstripgains (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_a9d17670b58a3edb8eea63f0f23d950b0}{Trk\+Strip\+Gain\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstripgains (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_a9d17670b58a3edb8eea63f0f23d950b0}{Trk\+Strip\+Gain\+Map}}}
 
 Get all gain (values) for a specific name (the name will be usually related to the filename \Hypertarget{namespacegondola_a1263b65d7e01f35d3837565d55846331}\label{namespacegondola_a1263b65d7e01f35d3837565d55846331} 
 \index{gondola@{gondola}!get\_trackerstripmasks@{get\_trackerstripmasks}}
 \index{get\_trackerstripmasks@{get\_trackerstripmasks}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_trackerstripmasks()}{get\_trackerstripmasks()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstripmasks (\begin{DoxyParamCaption}\item[{std\+::string}]{mask\+\_\+name }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_ad266ce89247b083c1c156da2505d7818}{Trk\+Strip\+Mask\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstripmasks (\begin{DoxyParamCaption}\item[{std\+::string}]{mask\+\_\+name }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_ad266ce89247b083c1c156da2505d7818}{Trk\+Strip\+Mask\+Map}}}
 
 \Hypertarget{namespacegondola_a55aa39855bef733f7b202a28a9b661f7}\label{namespacegondola_a55aa39855bef733f7b202a28a9b661f7} 
 \index{gondola@{gondola}!get\_trackerstripmasks\_by\_volumeid@{get\_trackerstripmasks\_by\_volumeid}}
 \index{get\_trackerstripmasks\_by\_volumeid@{get\_trackerstripmasks\_by\_volumeid}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_trackerstripmasks\_by\_volumeid()}{get\_trackerstripmasks\_by\_volumeid()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstripmasks\+\_\+by\+\_\+volumeid (\begin{DoxyParamCaption}\item[{std\+::string}]{mask\+\_\+name }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_ad266ce89247b083c1c156da2505d7818}{Trk\+Strip\+Mask\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstripmasks\+\_\+by\+\_\+volumeid (\begin{DoxyParamCaption}\item[{std\+::string}]{mask\+\_\+name }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_ad266ce89247b083c1c156da2505d7818}{Trk\+Strip\+Mask\+Map}}}
 
 \Hypertarget{namespacegondola_a81584f7b6b4909a158d6285da1fa855b}\label{namespacegondola_a81584f7b6b4909a158d6285da1fa855b} 
 \index{gondola@{gondola}!get\_trackerstrippedestals@{get\_trackerstrippedestals}}
 \index{get\_trackerstrippedestals@{get\_trackerstrippedestals}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_trackerstrippedestals()}{get\_trackerstrippedestals()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstrippedestals (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_ade9651d29d2bd4c235bc490a57affaf2}{Trk\+Strip\+Ped\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstrippedestals (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_ade9651d29d2bd4c235bc490a57affaf2}{Trk\+Strip\+Ped\+Map}}}
 
 \Hypertarget{namespacegondola_afb9f34ea88da3f48b6b7534e43fdd1f1}\label{namespacegondola_afb9f34ea88da3f48b6b7534e43fdd1f1} 
 \index{gondola@{gondola}!get\_trackerstrippedestals\_by\_volumeid@{get\_trackerstrippedestals\_by\_volumeid}}
 \index{get\_trackerstrippedestals\_by\_volumeid@{get\_trackerstrippedestals\_by\_volumeid}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_trackerstrippedestals\_by\_volumeid()}{get\_trackerstrippedestals\_by\_volumeid()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstrippedestals\+\_\+by\+\_\+volumeid (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_ade9651d29d2bd4c235bc490a57affaf2}{Trk\+Strip\+Ped\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstrippedestals\+\_\+by\+\_\+volumeid (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_ade9651d29d2bd4c235bc490a57affaf2}{Trk\+Strip\+Ped\+Map}}}
 
 \Hypertarget{namespacegondola_af743678888adf4609f0f9312abd50304}\label{namespacegondola_af743678888adf4609f0f9312abd50304} 
 \index{gondola@{gondola}!get\_trackerstrips@{get\_trackerstrips}}
 \index{get\_trackerstrips@{get\_trackerstrips}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_trackerstrips()}{get\_trackerstrips()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstrips (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_a7194e6290842ab0c0b3977a2a4e819d8}{Trk\+Strip\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstrips (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_a7194e6290842ab0c0b3977a2a4e819d8}{Trk\+Strip\+Map}}}
 
 
 
@@ -1267,20 +1269,20 @@ Retrieve all tracker strips from the database.
 \index{gondola@{gondola}!get\_trackerstrips\_by\_volumeid@{get\_trackerstrips\_by\_volumeid}}
 \index{get\_trackerstrips\_by\_volumeid@{get\_trackerstrips\_by\_volumeid}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_trackerstrips\_by\_volumeid()}{get\_trackerstrips\_by\_volumeid()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstrips\+\_\+by\+\_\+volumeid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_a7194e6290842ab0c0b3977a2a4e819d8}{Trk\+Strip\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trackerstrips\+\_\+by\+\_\+volumeid (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_a7194e6290842ab0c0b3977a2a4e819d8}{Trk\+Strip\+Map}}}
 
 Retrieve all tracker strips from the database but use the volume id a skeys ~\newline
  \Hypertarget{namespacegondola_aab40b08cd09978f1f446337bcb41d6db}\label{namespacegondola_aab40b08cd09978f1f446337bcb41d6db} 
 \index{gondola@{gondola}!get\_trkstriptransferfn@{get\_trkstriptransferfn}}
 \index{get\_trkstriptransferfn@{get\_trkstriptransferfn}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_trkstriptransferfn()}{get\_trkstriptransferfn()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trkstriptransferfn (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_a6bc76420ae0b049db7a32b0ea3fb5203}{Trk\+Strip\+Transfer\+Fn\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trkstriptransferfn (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_a6bc76420ae0b049db7a32b0ea3fb5203}{Trk\+Strip\+Transfer\+Fn\+Map}}}
 
 \Hypertarget{namespacegondola_a9b90155b4dc5095eec4fc67005d48595}\label{namespacegondola_a9b90155b4dc5095eec4fc67005d48595} 
 \index{gondola@{gondola}!get\_trkstriptransferfn\_by\_volumeid@{get\_trkstriptransferfn\_by\_volumeid}}
 \index{get\_trkstriptransferfn\_by\_volumeid@{get\_trkstriptransferfn\_by\_volumeid}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_trkstriptransferfn\_by\_volumeid()}{get\_trkstriptransferfn\_by\_volumeid()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trkstriptransferfn\+\_\+by\+\_\+volumeid (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{namespacegondola_a6bc76420ae0b049db7a32b0ea3fb5203}{Trk\+Strip\+Transfer\+Fn\+Map}}}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+trkstriptransferfn\+\_\+by\+\_\+volumeid (\begin{DoxyParamCaption}\item[{std\+::string}]{name }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{namespacegondola_a6bc76420ae0b049db7a32b0ea3fb5203}{Trk\+Strip\+Transfer\+Fn\+Map}}}
 
 
 
@@ -1290,13 +1292,13 @@ Get a paddle from the database.
 \index{gondola@{gondola}!get\_vid\_hid\_map\_tof@{get\_vid\_hid\_map\_tof}}
 \index{get\_vid\_hid\_map\_tof@{get\_vid\_hid\_map\_tof}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_vid\_hid\_map\_tof()}{get\_vid\_hid\_map\_tof()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+vid\+\_\+hid\+\_\+map\+\_\+tof (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{gondola__typedefs_8hpp_af5449d3b4076aa8188b912b9b069fc5a}{Hash\+Map}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} $>$}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+vid\+\_\+hid\+\_\+map\+\_\+tof (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_af5449d3b4076aa8188b912b9b069fc5a}{Hash\+Map}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}$>$}
 
 \Hypertarget{namespacegondola_acb394640fc149ebaad55841d1e8b6125}\label{namespacegondola_acb394640fc149ebaad55841d1e8b6125} 
 \index{gondola@{gondola}!get\_vid\_hid\_map\_tracker@{get\_vid\_hid\_map\_tracker}}
 \index{get\_vid\_hid\_map\_tracker@{get\_vid\_hid\_map\_tracker}!gondola@{gondola}}
 \doxysubsubsection{\texorpdfstring{get\_vid\_hid\_map\_tracker()}{get\_vid\_hid\_map\_tracker()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+vid\+\_\+hid\+\_\+map\+\_\+tracker (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$  \mbox{\hyperlink{gondola__typedefs_8hpp_af5449d3b4076aa8188b912b9b069fc5a}{Hash\+Map}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}} $>$}
+{\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::get\+\_\+vid\+\_\+hid\+\_\+map\+\_\+tracker (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_af5449d3b4076aa8188b912b9b069fc5a}{Hash\+Map}}$<$\mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}, \mbox{\hyperlink{gondola__typedefs_8hpp_afaa62991928fb9fb18ff0db62a040aba}{u32}}$>$}
 
 The mapping of hardwer id, in this case, strip id to volume id \Hypertarget{namespacegondola_ae1a0adbbbcd177ece4e936813e8ab262}\label{namespacegondola_ae1a0adbbbcd177ece4e936813e8ab262} 
 \index{gondola@{gondola}!list\_path\_contents\_sorted@{list\_path\_contents\_sorted}}
@@ -1334,98 +1336,110 @@ convenience function to load all the calibration files from a certain directory
 \Hypertarget{namespacegondola_accbe4d2d1e3b9822ec059c62f1fd9744}\label{namespacegondola_accbe4d2d1e3b9822ec059c62f1fd9744} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [1/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [1/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{namespacegondola_ae4efa4080cf89476f85e917971613baa}{Event\+Status}} \&}]{status }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_a086456c842b55bcf0d01370b8f1bbae8}\label{namespacegondola_a086456c842b55bcf0d01370b8f1bbae8} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [2/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [2/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1RecoHit}{g\+::\+Reco\+Hit}} \&}]{th }\end{DoxyParamCaption})}
+
+\Hypertarget{namespacegondola_a86223bde5953b2cb8d58451ebd9745be}\label{namespacegondola_a86223bde5953b2cb8d58451ebd9745be} 
+\index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [3/18]}}
+{\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TrackerStrip}{g\+::\+Tracker\+Strip}} \&}]{ts }\end{DoxyParamCaption})}
+
+\Hypertarget{namespacegondola_a4fa328535bae0556230ad34440c37ab1}\label{namespacegondola_a4fa328535bae0556230ad34440c37ab1} 
+\index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [4/18]}}
+{\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TrackerStripTransferFunction}{g\+::\+Tracker\+Strip\+Transfer\+Function}} \&}]{tf }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_a9086a1522bf1269d1824786811a08141}\label{namespacegondola_a9086a1522bf1269d1824786811a08141} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [3/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [5/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{namespacegondola_a62baa478e4adaaf6d242f135c1c9f84d}{gondola\+::\+Compression\+Level}} \&}]{level }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_a9de221b8ccf9c0782f0790897ff063c5}\label{namespacegondola_a9de221b8ccf9c0782f0790897ff063c5} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [4/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [6/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{namespacegondola_ac61bd1b8e62eab79a1089be6ecc1ca3d}{gondola\+::\+Event\+Quality}} \&}]{qual }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_ada381e9964f4564151c78428f5cec383}\label{namespacegondola_ada381e9964f4564151c78428f5cec383} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [5/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [7/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{namespacegondola_a6f6c2584bb01630af689a2c451eefae4}{gondola\+::\+Hit\+Quality}} \&}]{quality }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_a95d0c48f85317911ad997722c25219b6}\label{namespacegondola_a95d0c48f85317911ad997722c25219b6} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [6/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [8/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{namespacegondola_a3e679dd5cf65b9be26ead6c7555f2580}{gondola\+::\+LTBThreshold}} \&}]{thresh }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_aba7a0abca261a73c5b085036ea3d85c9}\label{namespacegondola_aba7a0abca261a73c5b085036ea3d85c9} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [7/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [9/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1RBEvent}{gondola\+::\+RBEvent}} \&}]{re }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_a801130bb64dc4827fdc3f24f8c8894eb}\label{namespacegondola_a801130bb64dc4827fdc3f24f8c8894eb} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [8/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [10/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1RBEventHeader}{gondola\+::\+RBEvent\+Header}} \&}]{rh }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_ac9cb0b91c67a4b60151e456492a27d37}\label{namespacegondola_ac9cb0b91c67a4b60151e456492a27d37} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [9/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [11/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1RBWaveform}{gondola\+::\+RBWaveform}} \&}]{rh }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_a6878be1debdc1d7832f0e68faa4be862}\label{namespacegondola_a6878be1debdc1d7832f0e68faa4be862} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [10/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [12/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TofEvent}{gondola\+::\+Tof\+Event}} \&}]{et }\end{DoxyParamCaption})}
-
-\Hypertarget{namespacegondola_ad142b09b980b0577047b677bd0750252}\label{namespacegondola_ad142b09b980b0577047b677bd0750252} 
-\index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
-\index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [11/16]}}
-{\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TofEventSummary}{gondola\+::\+Tof\+Event\+Summary}} \&}]{tes }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_a76923511b147ba22b4bd784c42a31ebb}\label{namespacegondola_a76923511b147ba22b4bd784c42a31ebb} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [12/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [13/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1Tracklet}{gondola\+::\+Tracklet}} \&}]{et }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_a70a1b591bf58b6e149e2ec815142e4ac}\label{namespacegondola_a70a1b591bf58b6e149e2ec815142e4ac} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [13/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [14/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{namespacegondola_aac91e1b082fd02305f77ee3d0338ff21}{gondola\+::\+Trigger\+Type}} \&}]{t\+\_\+type }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_ac9b115d5a1e5b9755b3345e438f9f2e2}\label{namespacegondola_ac9b115d5a1e5b9755b3345e438f9f2e2} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [14/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [15/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TofHit}{Tof\+Hit}} \&}]{pad }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_a2fbc2e985a2cc0029eef7e72a9163ba2}\label{namespacegondola_a2fbc2e985a2cc0029eef7e72a9163ba2} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [15/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [16/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TrackerDAQEventPacket}{Tracker\+DAQEvent\+Packet}} \&}]{pck }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_aad53c2112836fca75bca80a0a098547f}\label{namespacegondola_aad53c2112836fca75bca80a0a098547f} 
 \index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
 \index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
-\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [16/16]}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [17/18]}}
 {\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TrackerHeader}{Tracker\+Header}} \&}]{pck }\end{DoxyParamCaption})}
+
+\Hypertarget{namespacegondola_a1f00b31b97a8625a67d14580e85e1eab}\label{namespacegondola_a1f00b31b97a8625a67d14580e85e1eab} 
+\index{gondola@{gondola}!operator$<$$<$@{operator$<$$<$}}
+\index{operator$<$$<$@{operator$<$$<$}!gondola@{gondola}}
+\doxysubsubsection{\texorpdfstring{operator$<$$<$()}{operator<<()}\hspace{0.1cm}{\footnotesize\ttfamily [18/18]}}
+{\footnotesize\ttfamily std\+::ostream \& gondola\+::operator$<$$<$ (\begin{DoxyParamCaption}\item[{std\+::ostream \&}]{os,  }\item[{\mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{const}} \mbox{\hyperlink{structgondola_1_1TrackerStripGain}{Tracker\+Strip\+Gain}} \&}]{ts\+\_\+gain }\end{DoxyParamCaption})}
 
 \Hypertarget{namespacegondola_a4e34052f6dbf7321e933fbaa9000d94d}\label{namespacegondola_a4e34052f6dbf7321e933fbaa9000d94d} 
 \index{gondola@{gondola}!parse\_bool@{parse\_bool}}

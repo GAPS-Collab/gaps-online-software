@@ -17,8 +17,10 @@ gondola.db
       create_trk_transfer_fn_table
       get_all_pbids_in_db
       get_all_rbids_in_db
+      get_database
       get_dsi_j_ch_pid_map
       get_hid_vid_maps
+      get_packaged_database
       get_rbid_pbchannel_pid_map
       get_rbids_for_pbid
       get_tof_cbe_paddles
@@ -27,6 +29,8 @@ gondola.db
       get_vid_hid_maps
       is_in_tracker_cali_window
       load_calibration_db_elena
+      set_database
+      use_packaged_database
    
    .. rubric:: Classes
 

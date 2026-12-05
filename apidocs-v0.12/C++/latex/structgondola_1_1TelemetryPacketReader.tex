@@ -31,6 +31,11 @@
 \item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} \mbox{\hyperlink{structgondola_1_1TelemetryPacketReader_af621967fdf97e696ca285427a8f91207}{rewind}} () -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{void}}
 \begin{DoxyCompactList}\small\item\em Restart the reading of packets from the beginning of the underlying buffers. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{namespacegondola_a22af79ae5530ccd2bc4a9caeb455e8c6}{Tof\+Paddle\+Map\+Ptr}} \mbox{\hyperlink{structgondola_1_1TelemetryPacketReader_a44b15a1c01f3a1c5e219b21c2c2ca348}{paddles}} = \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{nullptr}}
+\end{DoxyCompactItemize}
 
 
 \doxysubsection{Detailed Description}
@@ -127,6 +132,16 @@ Restart the reading of packets from the beginning of the underlying buffers.
 {\footnotesize\ttfamily \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{auto}} gondola\+::\+Telemetry\+Packet\+Reader\+::set\+\_\+path (\begin{DoxyParamCaption}\item[{std\+::string}]{pathname }\end{DoxyParamCaption}) -\/$>$ \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{void}}}
 
 
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{structgondola_1_1TelemetryPacketReader_a44b15a1c01f3a1c5e219b21c2c2ca348}\label{structgondola_1_1TelemetryPacketReader_a44b15a1c01f3a1c5e219b21c2c2ca348} 
+\index{gondola::TelemetryPacketReader@{gondola::TelemetryPacketReader}!paddles@{paddles}}
+\index{paddles@{paddles}!gondola::TelemetryPacketReader@{gondola::TelemetryPacketReader}}
+\doxysubsubsection{\texorpdfstring{paddles}{paddles}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacegondola_a22af79ae5530ccd2bc4a9caeb455e8c6}{Tof\+Paddle\+Map\+Ptr}} gondola\+::\+Telemetry\+Packet\+Reader\+::paddles = \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{nullptr}}}
+
+The map of all paddles. This is needed later on to look up properties of the TOF paddles when we are unpacking events ~\newline
+ 
 
 The documentation for this struct was generated from the following files\+:\begin{DoxyCompactItemize}
 \item 

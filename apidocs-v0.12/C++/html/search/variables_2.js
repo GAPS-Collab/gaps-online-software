@@ -3,7 +3,7 @@ var searchData=
   ['cable_5flen_0',['cable_len',['../structgondola_1_1TofPaddle.html#a77768b14f42da4df4886080b20f66a1c',1,'gondola::TofPaddle']]],
   ['calibrated_5fhits_1',['calibrated_hits',['../structgondola_1_1TrkMetaData.html#aedfd84d7e9ba7be6f34ed534a37c08fd',1,'gondola::TrkMetaData']]],
   ['channel_2',['channel',['../structgondola_1_1TrackerStrip.html#a10bed513a14dfc5d61ca2c8741b6e5bb',1,'gondola::TrackerStrip::channel'],['../structgondola_1_1TrkHit.html#a4461756861f59f9a6464621b380f809b',1,'gondola::TrkHit::channel']]],
-  ['channel_5fmask_3',['channel_mask',['../structgondola_1_1RBEventHeader.html#acf2472f9f64e05b3c4518e33222465b6',1,'gondola::RBEventHeader::channel_mask'],['../structgondola_1_1TofEvent.html#ae3ebafe20044ee6ccced77eaf60c2242',1,'gondola::TofEvent::channel_mask'],['../structgondola_1_1TofEventSummary.html#af828cd81c1608dcb33f25aa1fb6599ac',1,'gondola::TofEventSummary::channel_mask']]],
+  ['channel_5fmask_3',['channel_mask',['../structgondola_1_1RBEventHeader.html#acf2472f9f64e05b3c4518e33222465b6',1,'gondola::RBEventHeader::channel_mask'],['../structgondola_1_1TofEvent.html#ae3ebafe20044ee6ccced77eaf60c2242',1,'gondola::TofEvent::channel_mask']]],
   ['charge_5fa_5ff32_4',['charge_a_f32',['../structgondola_1_1TofHit.html#a2401c74ae2cb7287f2e2233164d7a99e',1,'gondola::TofHit']]],
   ['charge_5fb_5ff32_5',['charge_b_f32',['../structgondola_1_1TofHit.html#a7007095576b02d9b621e93fcdb4d3d76',1,'gondola::TofHit']]],
   ['charge_5fhigh_6',['charge_high',['../structgondola_1_1TofPulseTemplate.html#a7087aa0a30cda0763b3c6138b94b1245',1,'gondola::TofPulseTemplate']]],

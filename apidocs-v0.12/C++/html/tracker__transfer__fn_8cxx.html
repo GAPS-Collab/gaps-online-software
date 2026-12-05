@@ -92,9 +92,72 @@ $(document).ready(function(){initNavTree('tracker__transfer__fn_8cxx.html',''); 
 </div>
 
 <div class="header">
+  <div class="summary">
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">tracker_transfer_fn.cxx File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+<div class="textblock"><code>#include &lt;format&gt;</code><br />
+<code>#include &lt;iostream&gt;</code><br />
+<code>#include &quot;sqlite_orm.h&quot;</code><br />
+<code>#include &quot;spdlog/spdlog.h&quot;</code><br />
+<code>#include &quot;<a class="el" href="tracker__strip_8hpp_source.html">database/tracker_strip.hpp</a>&quot;</code><br />
+<code>#include &quot;<a class="el" href="tracker__transfer__fn_8hpp_source.html">database/tracker_transfer_fn.hpp</a>&quot;</code><br />
+</div><div class="textblock"><div class="dynheader">
+Include dependency graph for tracker_transfer_fn.cxx:</div>
+<div class="dyncontent">
+<div class="center"><img src="tracker__transfer__fn_8cxx__incl.png" border="0" usemap="#a_2home_2runner_2work_2gaps-online-software_2gaps-online-software_2gondola-core_2C_09_09_2src_2tracker__transfer__fn_8cxx" alt=""/></div>
+<map name="a_2home_2runner_2work_2gaps-online-software_2gaps-online-software_2gondola-core_2C_09_09_2src_2tracker__transfer__fn_8cxx" id="a_2home_2runner_2work_2gaps-online-software_2gaps-online-software_2gondola-core_2C_09_09_2src_2tracker__transfer__fn_8cxx">
+<area shape="rect" title=" " alt="" coords="187,5,453,75"/>
+<area shape="rect" title=" " alt="" coords="5,130,72,155"/>
+<area shape="poly" title=" " alt="" coords="220,77,85,125,79,127,77,122,83,120,218,72"/>
+<area shape="rect" title=" " alt="" coords="96,130,176,155"/>
+<area shape="poly" title=" " alt="" coords="259,77,170,126,168,121,257,73"/>
+<area shape="rect" title=" " alt="" coords="201,130,303,155"/>
+<area shape="poly" title=" " alt="" coords="299,77,270,120,265,117,295,74"/>
+<area shape="rect" title=" " alt="" coords="327,130,451,155"/>
+<area shape="poly" title=" " alt="" coords="346,74,376,117,371,120,341,77"/>
+<area shape="rect" href="tracker__strip_8hpp.html" title=" " alt="" coords="476,130,671,155"/>
+<area shape="poly" title=" " alt="" coords="406,72,533,122,531,127,404,77"/>
+<area shape="rect" href="tracker__transfer__fn_8hpp.html" title=" " alt="" coords="695,123,884,163"/>
+<area shape="poly" title=" " alt="" coords="454,67,689,117,688,122,453,72"/>
+<area shape="rect" href="gondola__typedefs_8hpp.html" title=" " alt="" coords="515,211,682,236"/>
+<area shape="poly" title=" " alt="" coords="580,155,593,197,588,199,575,156"/>
+<area shape="rect" title=" " alt="" coords="269,284,331,309"/>
+<area shape="poly" title=" " alt="" coords="549,239,345,286,344,281,548,233"/>
+<area shape="rect" title=" " alt="" coords="356,284,407,309"/>
+<area shape="poly" title=" " alt="" coords="565,239,421,285,419,280,563,233"/>
+<area shape="rect" title=" " alt="" coords="431,284,502,309"/>
+<area shape="poly" title=" " alt="" coords="579,238,501,280,499,275,576,234"/>
+<area shape="rect" title=" " alt="" coords="527,284,585,309"/>
+<area shape="poly" title=" " alt="" coords="594,238,572,274,568,271,589,235"/>
+<area shape="rect" title=" " alt="" coords="609,284,676,309"/>
+<area shape="poly" title=" " alt="" coords="608,235,631,271,626,274,604,238"/>
+<area shape="rect" title=" " alt="" coords="700,284,775,309"/>
+<area shape="poly" title=" " alt="" coords="622,234,704,275,701,280,620,238"/>
+<area shape="rect" title=" " alt="" coords="799,284,886,309"/>
+<area shape="poly" title=" " alt="" coords="639,233,791,278,789,283,637,239"/>
+<area shape="rect" title=" " alt="" coords="910,284,970,309"/>
+<area shape="poly" title=" " alt="" coords="664,233,897,281,896,286,663,239"/>
+<area shape="poly" title=" " alt="" coords="745,165,640,208,638,203,743,160"/>
+<area shape="rect" title=" " alt="" coords="720,211,832,236"/>
+<area shape="poly" title=" " alt="" coords="789,163,783,198,778,197,783,162"/>
+<area shape="rect" href="errors_8hpp.html" title=" " alt="" coords="856,211,944,236"/>
+<area shape="poly" title=" " alt="" coords="818,161,874,200,871,205,815,165"/>
+</map>
+</div>
+</div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="namespaces" name="namespaces"></a>
+Namespaces</h2></td></tr>
+<tr class="memitem:namespacegondola" id="r_namespacegondola"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html">gondola</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a4fa328535bae0556230ad34440c37ab1" id="r_a4fa328535bae0556230ad34440c37ab1"><td class="memItemLeft" align="right" valign="top">std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegondola.html#a4fa328535bae0556230ad34440c37ab1">gondola::operator&lt;&lt;</a> (std::ostream &amp;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">os</a>, <a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">const</a> <a class="el" href="structgondola_1_1TrackerStripTransferFunction.html">g::TrackerStripTransferFunction</a> &amp;<a class="el" href="gondola__typedefs_8hpp.html#a1b01c504448c96cd2191a5184dd31acf">tf</a>)</td></tr>
+<tr class="separator:a4fa328535bae0556230ad34440c37ab1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->

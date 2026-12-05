@@ -16,7 +16,24 @@ gondola.reconstruction
 
    .. autosummary::
    
+      CleanedLineFit
       FitStatus
       LeastSquares
+      LineFit
+      LineFitCleaning
+      LineFitCost
       Reconstruction
+      Searchlight
+      SearchlightCandidate
+      SearchlightGeometry
+      SearchlightResult
+      SearchlightSettings
+      TofPaddleOverlaps
    
+.. rubric:: Modules
+
+.. autosummary::
+   :toctree:
+   :recursive:
+
+   searchlight_training

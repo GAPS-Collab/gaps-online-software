@@ -39,6 +39,7 @@ gondola.tof
       TofCommand
       TofCuts
       TofDetectorStatus
+      TofPulseTemplate
       TofRunConfig
       TriggerConfig
    

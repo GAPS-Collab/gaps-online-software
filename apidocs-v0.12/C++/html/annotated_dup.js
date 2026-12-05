@@ -21,7 +21,6 @@ var annotated_dup =
       [ "TelemetryPacketHeader", "structgondola_1_1TelemetryPacketHeader.html", "structgondola_1_1TelemetryPacketHeader" ],
       [ "TelemetryPacketReader", "structgondola_1_1TelemetryPacketReader.html", "structgondola_1_1TelemetryPacketReader" ],
       [ "TofEvent", "structgondola_1_1TofEvent.html", "structgondola_1_1TofEvent" ],
-      [ "TofEventSummary", "structgondola_1_1TofEventSummary.html", "structgondola_1_1TofEventSummary" ],
       [ "TofHit", "structgondola_1_1TofHit.html", "structgondola_1_1TofHit" ],
       [ "TofMetaData", "structgondola_1_1TofMetaData.html", "structgondola_1_1TofMetaData" ],
       [ "TofPacketReader", "classgondola_1_1TofPacketReader.html", "classgondola_1_1TofPacketReader" ],

@@ -30,9 +30,10 @@ var searchData=
   ['mom_5fz_27',['mom_z',['../structgondola_1_1McHit.html#a8a4c1d6038555cf107931ea9f3ef93e3',1,'gondola::McHit']]],
   ['monitoring_2ecxx_28',['monitoring.cxx',['../monitoring_8cxx.html',1,'']]],
   ['monitoring_2eh_29',['monitoring.h',['../monitoring_8h.html',1,'']]],
-  ['mt_5fevent_5fget_5ftimestamp_5fabs48_30',['mt_event_get_timestamp_abs48',['../namespacegondola.html#a114055541b66e05a894b76d349104a4c',1,'gondola']]],
-  ['mtb_5flink_5fid_31',['mtb_link_id',['../structgondola_1_1TofPaddle.html#a0db53fd960807fa52fb8b7df9aa00369',1,'gondola::TofPaddle']]],
-  ['mtb_5flink_5fmask_32',['mtb_link_mask',['../structgondola_1_1TofEventSummary.html#aa9e34dff102d7922f57c7bfb02de1010',1,'gondola::TofEventSummary::mtb_link_mask'],['../structgondola_1_1TofEvent.html#ae9026f0e498aa7b24847862c1f5a6851',1,'gondola::TofEvent::mtb_link_mask']]],
-  ['mtbmoni_33',['MTBMoni',['../tof__packet_8h.html#aa69433dde428a8cd2a2242fb3592a565ad7a28d6ab27c3c5981ed8ec8b27c2fd5',1,'tof_packet.h']]],
-  ['mtbmonidata_34',['mtbmonidata',['../structMtbMoniData.html#a29bb45ae96b1920aca3fc2c212e3c3af',1,'MtbMoniData::MtbMoniData()'],['../structMtbMoniData.html',1,'MtbMoniData']]]
+  ['move_5fhits_30',['move_hits',['../structgondola_1_1TofEvent.html#a3b020f8bb88eeaf31ca4590a28c11d86',1,'gondola::TofEvent']]],
+  ['mt_5fevent_5fget_5ftimestamp_5fabs48_31',['mt_event_get_timestamp_abs48',['../namespacegondola.html#a114055541b66e05a894b76d349104a4c',1,'gondola']]],
+  ['mtb_5flink_5fid_32',['mtb_link_id',['../structgondola_1_1TofPaddle.html#a0db53fd960807fa52fb8b7df9aa00369',1,'gondola::TofPaddle']]],
+  ['mtb_5flink_5fmask_33',['mtb_link_mask',['../structgondola_1_1TofEvent.html#ae9026f0e498aa7b24847862c1f5a6851',1,'gondola::TofEvent']]],
+  ['mtbmoni_34',['MTBMoni',['../tof__packet_8h.html#aa69433dde428a8cd2a2242fb3592a565ad7a28d6ab27c3c5981ed8ec8b27c2fd5',1,'tof_packet.h']]],
+  ['mtbmonidata_35',['mtbmonidata',['../structMtbMoniData.html#a29bb45ae96b1920aca3fc2c212e3c3af',1,'MtbMoniData::MtbMoniData()'],['../structMtbMoniData.html',1,'MtbMoniData']]]
 ];

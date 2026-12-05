@@ -34,6 +34,8 @@ Collaboration diagram for gondola\+::Telemetry\+Packet\+:
 \mbox{\hyperlink{structgondola_1_1TelemetryPacketHeader}{Telemetry\+Packet\+Header}} \mbox{\hyperlink{structgondola_1_1TelemetryPacket_a4e3ac98e36c40cafe46281910db6757f}{header}}
 \item 
 \mbox{\hyperlink{gondola__typedefs_8hpp_a1b01c504448c96cd2191a5184dd31acf}{Vec}}$<$ \mbox{\hyperlink{gondola__typedefs_8hpp_a92c50087ca0e64fa93fc59402c55f8ca}{u8}} $>$ \mbox{\hyperlink{structgondola_1_1TelemetryPacket_ac939a6dd619c94ea83d56441c564a5fc}{payload}}
+\item 
+\mbox{\hyperlink{namespacegondola_a22af79ae5530ccd2bc4a9caeb455e8c6}{Tof\+Paddle\+Map\+Ptr}} \mbox{\hyperlink{structgondola_1_1TelemetryPacket_a71dc49b5fb4b320d425629956b6ad6bd}{paddles}}
 \end{DoxyCompactItemize}
 
 
@@ -71,7 +73,14 @@ Is the packet type of this packet one of the "{}merged"{} event types? Interesti
 \doxysubsubsection{\texorpdfstring{header}{header}}
 {\footnotesize\ttfamily \mbox{\hyperlink{structgondola_1_1TelemetryPacketHeader}{Telemetry\+Packet\+Header}} gondola\+::\+Telemetry\+Packet\+::header}
 
-\Hypertarget{structgondola_1_1TelemetryPacket_ac939a6dd619c94ea83d56441c564a5fc}\label{structgondola_1_1TelemetryPacket_ac939a6dd619c94ea83d56441c564a5fc} 
+\Hypertarget{structgondola_1_1TelemetryPacket_a71dc49b5fb4b320d425629956b6ad6bd}\label{structgondola_1_1TelemetryPacket_a71dc49b5fb4b320d425629956b6ad6bd} 
+\index{gondola::TelemetryPacket@{gondola::TelemetryPacket}!paddles@{paddles}}
+\index{paddles@{paddles}!gondola::TelemetryPacket@{gondola::TelemetryPacket}}
+\doxysubsubsection{\texorpdfstring{paddles}{paddles}}
+{\footnotesize\ttfamily \mbox{\hyperlink{namespacegondola_a22af79ae5530ccd2bc4a9caeb455e8c6}{Tof\+Paddle\+Map\+Ptr}} gondola\+::\+Telemetry\+Packet\+::paddles}
+
+The map of all paddles. This is needed later on to look up properties of the TOF paddles when we are unpacking events ~\newline
+ \Hypertarget{structgondola_1_1TelemetryPacket_ac939a6dd619c94ea83d56441c564a5fc}\label{structgondola_1_1TelemetryPacket_ac939a6dd619c94ea83d56441c564a5fc} 
 \index{gondola::TelemetryPacket@{gondola::TelemetryPacket}!payload@{payload}}
 \index{payload@{payload}!gondola::TelemetryPacket@{gondola::TelemetryPacket}}
 \doxysubsubsection{\texorpdfstring{payload}{payload}}

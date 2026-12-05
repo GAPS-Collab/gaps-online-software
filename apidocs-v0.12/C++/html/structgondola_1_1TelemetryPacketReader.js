@@ -11,5 +11,6 @@ var structgondola_1_1TelemetryPacketReader =
     [ "is_exhausted", "structgondola_1_1TelemetryPacketReader.html#a16cf37c876f8496252347f8c21939b2f", null ],
     [ "print_packet_index", "structgondola_1_1TelemetryPacketReader.html#a8c859d9bd436871196abae1261b880b4", null ],
     [ "rewind", "structgondola_1_1TelemetryPacketReader.html#af621967fdf97e696ca285427a8f91207", null ],
-    [ "set_path", "structgondola_1_1TelemetryPacketReader.html#aecb4a47ffb724ec5913e15928b4e0aaa", null ]
+    [ "set_path", "structgondola_1_1TelemetryPacketReader.html#aecb4a47ffb724ec5913e15928b4e0aaa", null ],
+    [ "paddles", "structgondola_1_1TelemetryPacketReader.html#a44b15a1c01f3a1c5e219b21c2c2ca348", null ]
 ];

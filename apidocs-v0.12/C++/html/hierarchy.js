@@ -39,7 +39,6 @@ var hierarchy =
     [ "gondola::TelemetryPacketHeader", "structgondola_1_1TelemetryPacketHeader.html", null ],
     [ "gondola::TelemetryPacketReader", "structgondola_1_1TelemetryPacketReader.html", null ],
     [ "gondola::TofEvent", "structgondola_1_1TofEvent.html", null ],
-    [ "gondola::TofEventSummary", "structgondola_1_1TofEventSummary.html", null ],
     [ "gondola::TofHit", "structgondola_1_1TofHit.html", null ],
     [ "gondola::TofMetaData", "structgondola_1_1TofMetaData.html", null ],
     [ "TofPacket", "structTofPacket.html", null ],

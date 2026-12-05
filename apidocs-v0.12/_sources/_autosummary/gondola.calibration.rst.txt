@@ -8,6 +8,7 @@ gondola.calibration
 
    .. autosummary::
    
+      apply_energy_calibration_tof
       load_rb_calibrations
    
    .. rubric:: Classes

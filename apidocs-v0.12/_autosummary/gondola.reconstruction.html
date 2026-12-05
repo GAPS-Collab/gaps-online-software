@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>gondola.reconstruction &#8212; gondola 0.12.36 documentation</title>
+    <title>gondola.reconstruction &#8212; gondola 0.12.37 documentation</title>
   
   
   
@@ -37,14 +37,14 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c6ddab3a"></script>
+    <script src="../_static/documentation_options.js?v=3bad947c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_autosummary/gondola.reconstruction';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="gondola.run" href="gondola.run.html" />
+    <link rel="next" title="gondola.reconstruction.searchlight_training" href="gondola.reconstruction.searchlight_training.html" />
     <link rel="prev" title="gondola.packets" href="gondola.packets.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">gondola 0.12.36 documentation</p>
+    <p class="title logo__title">gondola 0.12.37 documentation</p>
   
 </a></div>
     
@@ -278,6 +278,7 @@
 <li class="toctree-l1"><a class="reference internal" href="gondola.calibration.html">gondola.calibration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.db.html">gondola.db</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.events.html">gondola.events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.geometry.html">gondola.geometry</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.gondola_core.html">gondola.gondola_core</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="gondola.io.html">gondola.io</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="gondola.io.streamers.html">gondola.io.streamers</a></li>
@@ -285,7 +286,10 @@
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.monitoring.html">gondola.monitoring</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.packets.html">gondola.packets</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">gondola.reconstruction</a></li>
+<li class="toctree-l1 current active has-children"><a aria-current="page" class="current reference internal" href="#">gondola.reconstruction</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gondola.reconstruction.searchlight_training.html">gondola.reconstruction.searchlight_training</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.run.html">gondola.run</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.sim.html">gondola.sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.stats.html">gondola.stats</a></li>
@@ -366,6 +370,45 @@
   <section id="module-gondola.reconstruction">
 <span id="gondola-reconstruction"></span><h1>gondola.reconstruction<a class="headerlink" href="#module-gondola.reconstruction" title="Link to this heading">#</a></h1>
 <p>GAPS first guess &amp; prototype event reconstructions</p>
+<p>The straight line fit is implemented in gondola-core (rust),
+including a hit cleaning, which only uses hits within a
+cylinder around the line, optionally shrinking from a wide
+to a narrow one:</p>
+<blockquote>
+<div><p>fit      = LineFit.fit(xs, ys, zs)
+cleaning = LineFitCleaning(150.0, final_radius=75.0)
+cleaned  = LineFit.fit_cleaned_event(event, cleaning)
+cleaned.fit, cleaned.accepted</p>
+</div></blockquote>
+<p>Neighbouring TOF paddles overlap a little; hits in both paddles
+of an overlap at the same time are moved to the middle of the
+overlap (before the fit, after normalizing the hit times):</p>
+<blockquote>
+<div><p>overlaps = TofPaddleOverlaps(gondola.db.TofPaddle.all_as_dict())
+event.tof_normalize_hit_times()
+event.tof_merge_overlapping_hits(overlaps)</p>
+</div></blockquote>
+<p>Searchlight reconstructs the primary: it flags seed hits which
+belong to secondaries and replaces them by the vertex, tracker
+hits or triggered paddles, and picks the best candidate line
+(normalized TOF hit times, calibrated tracker hits):</p>
+<blockquote>
+<div><dl class="simple">
+<dt>geometry = SearchlightGeometry(gondola.db.TofPaddle.all_as_dict(),</dt><dd><p>gondola.db.TrackerStrip.all_as_dict())</p>
+</dd>
+</dl>
+<p>searchlight = Searchlight(geometry)
+event.tof_normalize_hit_times()
+result = searchlight.reconstruct(event)
+result.direction, result.candidate, result.vertex</p>
+</div></blockquote>
+<p>The parts of searchlight can be switched in SearchlightSettings
+(independent_vertex, use_tracks, use_timing, ...);
+SearchlightSettings.phase_a() is the version without the
+independent vertex, the secondary tracks and the timing. The
+weights of the selection can be retrained with the module
+gondola.reconstruction.searchlight_training.</p>
+<p>All lengths are in mm.</p>
 <p class="rubric">Functions</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
@@ -384,34 +427,719 @@
 <p class="rubric">Classes</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
-<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.reconstruction.FitStatus" title="gondola.reconstruction.FitStatus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FitStatus</span></code></a>(*values)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.reconstruction.CleanedLineFit" title="gondola.reconstruction.CleanedLineFit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CleanedLineFit</span></code></a>()</p></td>
+<td><p>The result of LineFit::fit_cleaned</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.reconstruction.FitStatus" title="gondola.reconstruction.FitStatus"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FitStatus</span></code></a>()</p></td>
 <td><p></p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#gondola.reconstruction.LeastSquares" title="gondola.reconstruction.LeastSquares"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LeastSquares</span></code></a>(model, x, y, z, x_err, y_err)</p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.reconstruction.LeastSquares" title="gondola.reconstruction.LeastSquares"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LeastSquares</span></code></a>(model, x, y, z, x_err, y_err)</p></td>
 <td><p>Generic least-squares cost function with error.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.reconstruction.LineFit" title="gondola.reconstruction.LineFit"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LineFit</span></code></a>()</p></td>
+<td><p>A straight line through a pointcloud, parametrized in z, since that is our best constrained value</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.reconstruction.LineFitCleaning" title="gondola.reconstruction.LineFitCleaning"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LineFitCleaning</span></code></a>(cylinder_radius[, ...])</p></td>
+<td><p>Settings for the hit cleaning of LineFit::fit_cleaned</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.reconstruction.LineFitCost" title="gondola.reconstruction.LineFitCost"><code class="xref py py-obj docutils literal notranslate"><span class="pre">LineFitCost</span></code></a>()</p></td>
+<td><p>The cost function a LineFit minimizes</p></td>
 </tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#gondola.reconstruction.Reconstruction" title="gondola.reconstruction.Reconstruction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Reconstruction</span></code></a>([nbins, active, chi2_cut])</p></td>
 <td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.reconstruction.Searchlight" title="gondola.reconstruction.Searchlight"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Searchlight</span></code></a>(geometry[, settings])</p></td>
+<td><p>The searchlight reconstruction of the primary track</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.reconstruction.SearchlightCandidate" title="gondola.reconstruction.SearchlightCandidate"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SearchlightCandidate</span></code></a>()</p></td>
+<td><p>The kind of a candidate line for the primary: through which two points its cleaned fit is seeded</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.reconstruction.SearchlightGeometry" title="gondola.reconstruction.SearchlightGeometry"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SearchlightGeometry</span></code></a>(paddles[, strips])</p></td>
+<td><p>The detector geometry for searchlight, built once from the database</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.reconstruction.SearchlightResult" title="gondola.reconstruction.SearchlightResult"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SearchlightResult</span></code></a>()</p></td>
+<td><p>The result of searchlight for one event</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#gondola.reconstruction.SearchlightSettings" title="gondola.reconstruction.SearchlightSettings"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SearchlightSettings</span></code></a>()</p></td>
+<td><p>Settings of searchlight</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#gondola.reconstruction.TofPaddleOverlaps" title="gondola.reconstruction.TofPaddleOverlaps"><code class="xref py py-obj docutils literal notranslate"><span class="pre">TofPaddleOverlaps</span></code></a>(paddles)</p></td>
+<td><p>Neighbouring TOF paddles of a panel overlap a little across their width (about 11 mm).</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <dl class="py class">
 <dt class="sig sig-object py" id="gondola.reconstruction.FitStatus">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">FitStatus</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.FitStatus" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">FitStatus</span></span><a class="headerlink" href="#gondola.reconstruction.FitStatus" title="Link to this definition">#</a></dt>
 <dd><dl class="py attribute">
-<dt class="sig sig-object py" id="gondola.reconstruction.FitStatus.Unknown">
-<span class="sig-name descname"><span class="pre">Unknown</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">0</span></span><a class="headerlink" href="#gondola.reconstruction.FitStatus.Unknown" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="gondola.reconstruction.FitStatus.DidNotConverge">
+<span class="sig-name descname"><span class="pre">DidNotConverge</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">FitStatus.DidNotConverge</span></span><a class="headerlink" href="#gondola.reconstruction.FitStatus.DidNotConverge" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="gondola.reconstruction.FitStatus.DidNotConverge">
-<span class="sig-name descname"><span class="pre">DidNotConverge</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">10</span></span><a class="headerlink" href="#gondola.reconstruction.FitStatus.DidNotConverge" title="Link to this definition">#</a></dt>
+<dt class="sig sig-object py" id="gondola.reconstruction.FitStatus.FallbackPreviousIteration">
+<span class="sig-name descname"><span class="pre">FallbackPreviousIteration</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">FitStatus.FallbackPreviousIteration</span></span><a class="headerlink" href="#gondola.reconstruction.FitStatus.FallbackPreviousIteration" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gondola.reconstruction.FitStatus.Success">
-<span class="sig-name descname"><span class="pre">Success</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">42</span></span><a class="headerlink" href="#gondola.reconstruction.FitStatus.Success" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">Success</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">FitStatus.Success</span></span><a class="headerlink" href="#gondola.reconstruction.FitStatus.Success" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.FitStatus.Unknown">
+<span class="sig-name descname"><span class="pre">Unknown</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">FitStatus.Unknown</span></span><a class="headerlink" href="#gondola.reconstruction.FitStatus.Unknown" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.FitStatus.from_u8">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_u8</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">byte</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.FitStatus.from_u8" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">LineFit</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit" title="Link to this definition">#</a></dt>
+<dd><p>A straight line through a pointcloud, parametrized
+in z, since that is our best constrained value</p>
+<p>x(z) = x0 + tx * (z - z0)
+y(z) = y0 + ty * (z - z0)</p>
+<p>The anchor z0 is fixed to the mean z of the hits, so
+the line has 4 free parameters (x0, y0, tx, ty). The
+6 parameter model of line3d is degenerate (the anchor
+can slide along the line and the direction vector can
+be scaled), which only introduces flat directions
+for a minimizer.</p>
+<p>For the standard chi2 (sum of squared, normalized
+residuals) the fit decouples into two independent
+weighted linear regressions x(z) and y(z), which
+can be solved analytically (LineFit::fit).</p>
+<p>The python version minimizes the sum of the normalized
+distances instead (sum of sqrt(rx^2/sx^2 + ry^2/sy^2)),
+which is less sensitive to outliers, but has no closed
+form solution. This is available through
+LineFit::fit_sum_of_distances, which uses the analytic
+solution as a seed for a Nelder-Mead minimization.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.chi2">
+<span class="sig-name descname"><span class="pre">chi2</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.chi2" title="Link to this definition">#</a></dt>
+<dd><p>Sum of the squared, normalized residuals</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.cos_theta">
+<span class="sig-name descname"><span class="pre">cos_theta</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.cos_theta" title="Link to this definition">#</a></dt>
+<dd><p>Cosine of the zenith angle of the line</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.cost">
+<span class="sig-name descname"><span class="pre">cost</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.cost" title="Link to this definition">#</a></dt>
+<dd><p>Value of the minimized cost function. For the
+analytic fit this is the same as chi2</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.direction">
+<span class="sig-name descname"><span class="pre">direction</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.direction" title="Link to this definition">#</a></dt>
+<dd><p>Unit direction vector of the line, pointing
+towards +z</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.distance">
+<span class="sig-name descname"><span class="pre">distance</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.LineFit.distance" title="Link to this definition">#</a></dt>
+<dd><p>Distance of a point from the line (in the units of
+the coordinates)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.eval">
+<span class="sig-name descname"><span class="pre">eval</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">z</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.LineFit.eval" title="Link to this definition">#</a></dt>
+<dd><p>Evaluate the line at a given z, returns (x, y, z)</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.fit">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fit</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errs_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errs_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.LineFit.fit" title="Link to this definition">#</a></dt>
+<dd><p>Analytic, weighted least squares fit of a straight line
+to the given points. Returns None if there are less than
+2 points, or all points have the same z.</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>errs_x, errs_y<span class="classifier">errors on x and y for each point.</span></dt><dd><p>If None, LINEFIT_DEFAULT_ERR_XY
+will be used</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.fit_cleaned">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fit_cleaned</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ts</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cleaning</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errs_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errs_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.LineFit.fit_cleaned" title="Link to this definition">#</a></dt>
+<dd><p>Fit a straight line, using only hits within a cylinder
+around the line (LineFitCleaning). The first line is
+constructed through the first two hits with a time
+(ts not NaN), which are not necessarily one outer and
+one inner TOF hit, see fit_cleaned_event for that.</p>
+<p>Returns a CleanedLineFit, or None if there are less than
+2 hits with a time, or less than 2 hits are accepted.</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><p>ts             : hit times, NaN for tracker hits</p></li>
+<li><p>cleaning       : the cylinder radius etc.</p></li>
+<li><dl class="simple">
+<dt>errs_x, errs_y<span class="classifier">errors on x and y for each point.</span></dt><dd><p>If None, LINEFIT_DEFAULT_ERR_XY
+will be used</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.fit_cleaned_event">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fit_cleaned_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cleaning</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.LineFit.fit_cleaned_event" title="Link to this definition">#</a></dt>
+<dd><p>Fit a straight line to the TOF and tracker hits of an
+event, using only hits within a cylinder around the line.
+The first line is constructed through the first outer
+and the first inner TOF hit (in time).</p>
+<p>accepted of the result has the TOF hits first (in the
+order of event.tof.hits), followed by the tracker hits
+(in the order of event.tracker). Tracker hits without
+coordinates are never accepted.</p>
+<p>Returns None if the TOF paddle information has not been
+set for the event (event.tof_set_paddles or hydrate),
+there is no outer or no inner TOF hit with a time, or
+the fit fails. The TOF hits only have a time (event_t0)
+after event.tof_normalize_hit_times (with or without
+timing offsets).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.fit_cleaned_with_seed">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fit_cleaned_with_seed</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cleaning</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errs_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errs_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.LineFit.fit_cleaned_with_seed" title="Link to this definition">#</a></dt>
+<dd><p>Fit a straight line, using only hits within a cylinder
+around the line, see fit_cleaned. The first line is
+constructed through the two hits with the indices
+given by seed.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.fit_sum_of_distances">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">fit_sum_of_distances</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">xs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ys</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">zs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errs_x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">errs_y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.LineFit.fit_sum_of_distances" title="Link to this definition">#</a></dt>
+<dd><p>Fit a straight line by minimizing the sum of the normalized
+distances of the points from the line (as the python
+version line_fit), which is less sensitive to outliers.
+Returns None under the same conditions as fit.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.line3d_params">
+<span class="sig-name descname"><span class="pre">line3d_params</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.line3d_params" title="Link to this definition">#</a></dt>
+<dd><p>The parameters of the line in the form as expected
+by line3d (x_a, y_a, z_a, dx, dy, dz)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.ndof">
+<span class="sig-name descname"><span class="pre">ndof</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.ndof" title="Link to this definition">#</a></dt>
+<dd><p>2*npoints - 4</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.npoints">
+<span class="sig-name descname"><span class="pre">npoints</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.npoints" title="Link to this definition">#</a></dt>
+<dd><p>Number of points used in the fit</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.status">
+<span class="sig-name descname"><span class="pre">status</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.status" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.tx">
+<span class="sig-name descname"><span class="pre">tx</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.tx" title="Link to this definition">#</a></dt>
+<dd><p>Slope dx/dz</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.tx_err">
+<span class="sig-name descname"><span class="pre">tx_err</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.tx_err" title="Link to this definition">#</a></dt>
+<dd><p>Error on tx (from the analytic chi2 fit)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.ty">
+<span class="sig-name descname"><span class="pre">ty</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.ty" title="Link to this definition">#</a></dt>
+<dd><p>Slope dy/dz</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.ty_err">
+<span class="sig-name descname"><span class="pre">ty_err</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.ty_err" title="Link to this definition">#</a></dt>
+<dd><p>Error on ty (from the analytic chi2 fit)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.x0">
+<span class="sig-name descname"><span class="pre">x0</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.x0" title="Link to this definition">#</a></dt>
+<dd><p>Anchor point, x</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.x0_err">
+<span class="sig-name descname"><span class="pre">x0_err</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.x0_err" title="Link to this definition">#</a></dt>
+<dd><p>Error on x0 (from the analytic chi2 fit)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.y0">
+<span class="sig-name descname"><span class="pre">y0</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.y0" title="Link to this definition">#</a></dt>
+<dd><p>Anchor point, y</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.y0_err">
+<span class="sig-name descname"><span class="pre">y0_err</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.y0_err" title="Link to this definition">#</a></dt>
+<dd><p>Error on y0 (from the analytic chi2 fit)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFit.z0">
+<span class="sig-name descname"><span class="pre">z0</span></span><a class="headerlink" href="#gondola.reconstruction.LineFit.z0" title="Link to this definition">#</a></dt>
+<dd><p>Anchor point, z (fixed to the mean z of the hits)</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFitCost">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">LineFitCost</span></span><a class="headerlink" href="#gondola.reconstruction.LineFitCost" title="Link to this definition">#</a></dt>
+<dd><p>The cost function a LineFit minimizes</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFitCost.Chi2">
+<span class="sig-name descname"><span class="pre">Chi2</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">LineFitCost.Chi2</span></span><a class="headerlink" href="#gondola.reconstruction.LineFitCost.Chi2" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFitCost.SumOfDistances">
+<span class="sig-name descname"><span class="pre">SumOfDistances</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">LineFitCost.SumOfDistances</span></span><a class="headerlink" href="#gondola.reconstruction.LineFitCost.SumOfDistances" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFitCleaning">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">LineFitCleaning</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cylinder_radius</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_iterations</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">10</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cost</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Ellipsis</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">final_radius</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">shrink_factor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.5</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.LineFitCleaning" title="Link to this definition">#</a></dt>
+<dd><p>Settings for the hit cleaning of LineFit::fit_cleaned</p>
+<p>A hit is accepted if its distance from the line is at
+most the radius of a cylinder around the line.</p>
+<p>The radius of the cylinder starts at cylinder_radius. If
+final_radius is smaller, it shrinks after each fit by
+shrink_factor, down to final_radius, so that a wide
+cylinder collects the hits around a poor first line and a
+narrow one removes the hits which do not belong to the
+track once the line is better known.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFitCleaning.cost">
+<span class="sig-name descname"><span class="pre">cost</span></span><a class="headerlink" href="#gondola.reconstruction.LineFitCleaning.cost" title="Link to this definition">#</a></dt>
+<dd><p>The cost function for each fit</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFitCleaning.cylinder_radius">
+<span class="sig-name descname"><span class="pre">cylinder_radius</span></span><a class="headerlink" href="#gondola.reconstruction.LineFitCleaning.cylinder_radius" title="Link to this definition">#</a></dt>
+<dd><p>Only hits within a cylinder of this radius (in mm)
+around the line are used in the fit</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFitCleaning.final_radius">
+<span class="sig-name descname"><span class="pre">final_radius</span></span><a class="headerlink" href="#gondola.reconstruction.LineFitCleaning.final_radius" title="Link to this definition">#</a></dt>
+<dd><p>The radius (in mm) the cylinder shrinks to. If it is
+not smaller than cylinder_radius, the radius stays
+the same</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFitCleaning.max_iterations">
+<span class="sig-name descname"><span class="pre">max_iterations</span></span><a class="headerlink" href="#gondola.reconstruction.LineFitCleaning.max_iterations" title="Link to this definition">#</a></dt>
+<dd><p>Maximum number of fits. The iteration stops earlier
+once the final radius is reached and the set of
+accepted hits does not change anymore</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.LineFitCleaning.shrink_factor">
+<span class="sig-name descname"><span class="pre">shrink_factor</span></span><a class="headerlink" href="#gondola.reconstruction.LineFitCleaning.shrink_factor" title="Link to this definition">#</a></dt>
+<dd><p>After each fit, the radius is multiplied by this
+factor (but not below final_radius). A factor outside
+of (0, 1) goes to final_radius right away</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.reconstruction.CleanedLineFit">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">CleanedLineFit</span></span><a class="headerlink" href="#gondola.reconstruction.CleanedLineFit" title="Link to this definition">#</a></dt>
+<dd><p>The result of LineFit::fit_cleaned</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.CleanedLineFit.accepted">
+<span class="sig-name descname"><span class="pre">accepted</span></span><a class="headerlink" href="#gondola.reconstruction.CleanedLineFit.accepted" title="Link to this definition">#</a></dt>
+<dd><p>For each hit, if it is used in the fit</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.CleanedLineFit.converged">
+<span class="sig-name descname"><span class="pre">converged</span></span><a class="headerlink" href="#gondola.reconstruction.CleanedLineFit.converged" title="Link to this definition">#</a></dt>
+<dd><p>True if the final radius was reached and the set of
+accepted hits did not change anymore, False if
+max_iterations was reached or the last fit failed
+(then fit.status is FitStatus.FallbackPreviousIteration)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.CleanedLineFit.fit">
+<span class="sig-name descname"><span class="pre">fit</span></span><a class="headerlink" href="#gondola.reconstruction.CleanedLineFit.fit" title="Link to this definition">#</a></dt>
+<dd><p>The fit to the accepted hits of the last iteration</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.CleanedLineFit.iterations">
+<span class="sig-name descname"><span class="pre">iterations</span></span><a class="headerlink" href="#gondola.reconstruction.CleanedLineFit.iterations" title="Link to this definition">#</a></dt>
+<dd><p>Number of fits which have been performed</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.CleanedLineFit.radius">
+<span class="sig-name descname"><span class="pre">radius</span></span><a class="headerlink" href="#gondola.reconstruction.CleanedLineFit.radius" title="Link to this definition">#</a></dt>
+<dd><p>The radius of the cylinder (in mm) the accepted hits
+have been selected with</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.CleanedLineFit.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><a class="headerlink" href="#gondola.reconstruction.CleanedLineFit.seed" title="Link to this definition">#</a></dt>
+<dd><p>The indices of the two hits the first line was
+constructed through (for fit_cleaned_event: first the
+outer, then the inner TOF hit)</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.reconstruction.TofPaddleOverlaps">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">TofPaddleOverlaps</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paddles</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.TofPaddleOverlaps" title="Link to this definition">#</a></dt>
+<dd><p>Neighbouring TOF paddles of a panel overlap a little across
+their width (about 11 mm). If both paddles of such a pair are
+hit at the same time, the particle went through the overlap,
+which fixes its position across the paddles much better than
+the width of a single paddle (160 mm).</p>
+<p>The overlaps are found once from the paddle geometry and can
+then be used for all events, see TofEvent::merge_overlapping_hits.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.TofPaddleOverlaps.overlap">
+<span class="sig-name descname"><span class="pre">overlap</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.TofPaddleOverlaps.overlap" title="Link to this definition">#</a></dt>
+<dd><p>The overlap of the paddles a and b as (unit vector across
+the paddles, position of the middle of the overlap along
+it in mm, width of the overlap in mm), or None</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.TofPaddleOverlaps.pairs">
+<span class="sig-name descname"><span class="pre">pairs</span></span><a class="headerlink" href="#gondola.reconstruction.TofPaddleOverlaps.pairs" title="Link to this definition">#</a></dt>
+<dd><p>The overlapping pairs (paddle id a, paddle id b), a &lt; b</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.reconstruction.Searchlight">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">Searchlight</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">geometry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">settings</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.Searchlight" title="Link to this definition">#</a></dt>
+<dd><p>The searchlight reconstruction of the primary track</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.Searchlight.reconstruct">
+<span class="sig-name descname"><span class="pre">reconstruct</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triggered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.Searchlight.reconstruct" title="Link to this definition">#</a></dt>
+<dd><p>Reconstruct the primary of a TelemetryEvent. The TOF hit
+times have to be normalized (tof_normalize_hit_times), the
+tracker hits calibrated (energy in MeV).</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><p>event     : TelemetryEvent</p></li>
+<li><p>triggered : paddle ids of triggered paddles without a hit</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.Searchlight.reconstruct_hits">
+<span class="sig-name descname"><span class="pre">reconstruct_hits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">tof_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tof_t</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tof_edep</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tof_paddle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trk_pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trk_e</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">trk_strip</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">triggered</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">merge_overlaps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.Searchlight.reconstruct_hits" title="Link to this definition">#</a></dt>
+<dd><p>Reconstruct the primary from hits given as lists (mm, ns,
+MeV), e.g. for studies on cached events</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><p>tof_pos        : TOF hit positions (x, y, z)</p></li>
+<li><p>tof_t          : normalized TOF hit times</p></li>
+<li><p>tof_edep       : TOF edep</p></li>
+<li><p>tof_paddle     : TOF paddle ids</p></li>
+<li><p>trk_pos        : tracker hit positions (x, y, z)</p></li>
+<li><p>trk_e          : tracker hit energies</p></li>
+<li><dl class="simple">
+<dt>trk_strip<span class="classifier">strip ids of the tracker hits (for the</span></dt><dd><p>secondary tracks)</p>
+</dd>
+</dl>
+</li>
+<li><p>triggered      : paddle ids of triggered paddles without a hit</p></li>
+<li><p>merge_overlaps : merge TOF hits of overlapping paddles</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.Searchlight.settings">
+<span class="sig-name descname"><span class="pre">settings</span></span><a class="headerlink" href="#gondola.reconstruction.Searchlight.settings" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightGeometry">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">SearchlightGeometry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">paddles</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strips</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.SearchlightGeometry" title="Link to this definition">#</a></dt>
+<dd><p>The detector geometry for searchlight, built once from the
+database</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">SearchlightSettings</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings" title="Link to this definition">#</a></dt>
+<dd><p>Settings of searchlight</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.cleaning">
+<span class="sig-name descname"><span class="pre">cleaning</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.cleaning" title="Link to this definition">#</a></dt>
+<dd><p>Hit cleaning of all candidate fits</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.edep_min">
+<span class="sig-name descname"><span class="pre">edep_min</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.edep_min" title="Link to this definition">#</a></dt>
+<dd><p>TOF hits below this edep (MeV) are not primary-like, a
+seed hit below it is flagged</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.independent_vertex">
+<span class="sig-name descname"><span class="pre">independent_vertex</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.independent_vertex" title="Link to this definition">#</a></dt>
+<dd><p>For seeds which pass the flags: the vertex without the
+primary line, as an outer+vertex candidate if today's line has
+no primary-like tracker hits</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.phase_a">
+<span class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">phase_a</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.phase_a" title="Link to this definition">#</a></dt>
+<dd><p>The settings without the independent vertex, the secondary
+tracks and the timing (phase A), with their weights</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.trig_cleaning">
+<span class="sig-name descname"><span class="pre">trig_cleaning</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.trig_cleaning" title="Link to this definition">#</a></dt>
+<dd><p>Hit cleaning of the candidates through triggered paddles</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.trig_max_dist">
+<span class="sig-name descname"><span class="pre">trig_max_dist</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.trig_max_dist" title="Link to this definition">#</a></dt>
+<dd><p>Triggered paddles without a hit are used as candidates if
+they are closer than this to the best candidate (mm)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.trk_e_min">
+<span class="sig-name descname"><span class="pre">trk_e_min</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.trk_e_min" title="Link to this definition">#</a></dt>
+<dd><p>Tracker hits above this energy (MeV) are primary-like and
+seed candidates</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.use_timing">
+<span class="sig-name descname"><span class="pre">use_timing</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.use_timing" title="Link to this definition">#</a></dt>
+<dd><p>The timing score in the independent vertex</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.use_tracker">
+<span class="sig-name descname"><span class="pre">use_tracker</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.use_tracker" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.use_tracks">
+<span class="sig-name descname"><span class="pre">use_tracks</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.use_tracks" title="Link to this definition">#</a></dt>
+<dd><p>The RANSAC secondary track finder in the independent vertex</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.use_trigger">
+<span class="sig-name descname"><span class="pre">use_trigger</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.use_trigger" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.use_vertex">
+<span class="sig-name descname"><span class="pre">use_vertex</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.use_vertex" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.vertex_err">
+<span class="sig-name descname"><span class="pre">vertex_err</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.vertex_err" title="Link to this definition">#</a></dt>
+<dd><p>Error of the vertex as a fit point (mm)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightSettings.weights">
+<span class="sig-name descname"><span class="pre">weights</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightSettings.weights" title="Link to this definition">#</a></dt>
+<dd><p>Weights of the logistic regression over the candidate
+features. Empty: the most energy-weighted inliers win.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">SearchlightResult</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult" title="Link to this definition">#</a></dt>
+<dd><p>The result of searchlight for one event</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.accepted">
+<span class="sig-name descname"><span class="pre">accepted</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.accepted" title="Link to this definition">#</a></dt>
+<dd><p>Hits accepted in the fit of the chosen candidate (TOF
+hits first, then tracker hits; an extra point such as the
+vertex has the index of the number of hits)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.anchor">
+<span class="sig-name descname"><span class="pre">anchor</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.anchor" title="Link to this definition">#</a></dt>
+<dd><p>A point on the primary line (mm)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.candidate">
+<span class="sig-name descname"><span class="pre">candidate</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.candidate" title="Link to this definition">#</a></dt>
+<dd><p>The kind of the chosen candidate</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.candidates">
+<span class="sig-name descname"><span class="pre">candidates</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.candidates" title="Link to this definition">#</a></dt>
+<dd><p>All candidates as (kind, direction, probability, features,
+allowed), e.g. to retrain the weights (see
+gondola.reconstruction.searchlight_training). Allowed: the
+candidate took part in the selection.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.direction">
+<span class="sig-name descname"><span class="pre">direction</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.direction" title="Link to this definition">#</a></dt>
+<dd><p>Direction of the primary (unit vector, pointing inwards)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.flags">
+<span class="sig-name descname"><span class="pre">flags</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.flags" title="Link to this definition">#</a></dt>
+<dd><p>(outer seed hit flagged, inner seed hit flagged)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.found">
+<span class="sig-name descname"><span class="pre">found</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.found" title="Link to this definition">#</a></dt>
+<dd><p>True if a primary was reconstructed</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.independent_vertex">
+<span class="sig-name descname"><span class="pre">independent_vertex</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.independent_vertex" title="Link to this definition">#</a></dt>
+<dd><p>The vertex without the primary line (mm), for seeds which
+pass the flags; it is used for the candidates instead of the
+vertex</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.probability">
+<span class="sig-name descname"><span class="pre">probability</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.probability" title="Link to this definition">#</a></dt>
+<dd><p>Probability of the chosen candidate from the selection</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.seed" title="Link to this definition">#</a></dt>
+<dd><p>(outer, inner) seed hit: indices of the TOF hits</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.vertex">
+<span class="sig-name descname"><span class="pre">vertex</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.vertex" title="Link to this definition">#</a></dt>
+<dd><p>The vertex, the best estimate of the stopping point (mm)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightResult.vertex_quality">
+<span class="sig-name descname"><span class="pre">vertex_quality</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightResult.vertex_quality" title="Link to this definition">#</a></dt>
+<dd><p>Quality of the independent vertex: (TOF hits agreeing on the
+stopping time, compatible measurements, from tracks, number
+of secondary tracks)</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightCandidate">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.reconstruction.</span></span><span class="sig-name descname"><span class="pre">SearchlightCandidate</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightCandidate" title="Link to this definition">#</a></dt>
+<dd><p>The kind of a candidate line for the primary: through which
+two points its cleaned fit is seeded</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightCandidate.InnerTracker">
+<span class="sig-name descname"><span class="pre">InnerTracker</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SearchlightCandidate.InnerTracker</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightCandidate.InnerTracker" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightCandidate.InnerTrigger">
+<span class="sig-name descname"><span class="pre">InnerTrigger</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SearchlightCandidate.InnerTrigger</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightCandidate.InnerTrigger" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightCandidate.InnerVertex">
+<span class="sig-name descname"><span class="pre">InnerVertex</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SearchlightCandidate.InnerVertex</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightCandidate.InnerVertex" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightCandidate.OuterTracker">
+<span class="sig-name descname"><span class="pre">OuterTracker</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SearchlightCandidate.OuterTracker</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightCandidate.OuterTracker" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightCandidate.OuterTrigger">
+<span class="sig-name descname"><span class="pre">OuterTrigger</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SearchlightCandidate.OuterTrigger</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightCandidate.OuterTrigger" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightCandidate.OuterVertex">
+<span class="sig-name descname"><span class="pre">OuterVertex</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SearchlightCandidate.OuterVertex</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightCandidate.OuterVertex" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.reconstruction.SearchlightCandidate.Today">
+<span class="sig-name descname"><span class="pre">Today</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">SearchlightCandidate.Today</span></span><a class="headerlink" href="#gondola.reconstruction.SearchlightCandidate.Today" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
 
 </dd></dl>
@@ -498,6 +1226,15 @@ the event.</p>
 
 </dd></dl>
 
+<p class="rubric">Modules</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="gondola.reconstruction.searchlight_training.html#module-gondola.reconstruction.searchlight_training" title="gondola.reconstruction.searchlight_training"><code class="xref py py-obj docutils literal notranslate"><span class="pre">searchlight_training</span></code></a></p></td>
+<td><p>Training of the searchlight selection</p></td>
+</tr>
+</tbody>
+</table>
+</div>
 </section>
 
 
@@ -520,11 +1257,11 @@ the event.</p>
       </div>
     </a>
     <a class="right-next"
-       href="gondola.run.html"
+       href="gondola.reconstruction.searchlight_training.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">gondola.run</p>
+        <p class="prev-next-title">gondola.reconstruction.searchlight_training</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -548,9 +1285,114 @@ the event.</p>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.FitStatus"><code class="docutils literal notranslate"><span class="pre">FitStatus</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.FitStatus.Unknown"><code class="docutils literal notranslate"><span class="pre">FitStatus.Unknown</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.FitStatus.DidNotConverge"><code class="docutils literal notranslate"><span class="pre">FitStatus.DidNotConverge</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.FitStatus.FallbackPreviousIteration"><code class="docutils literal notranslate"><span class="pre">FitStatus.FallbackPreviousIteration</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.FitStatus.Success"><code class="docutils literal notranslate"><span class="pre">FitStatus.Success</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.FitStatus.Unknown"><code class="docutils literal notranslate"><span class="pre">FitStatus.Unknown</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.FitStatus.from_u8"><code class="docutils literal notranslate"><span class="pre">FitStatus.from_u8()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit"><code class="docutils literal notranslate"><span class="pre">LineFit</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.chi2"><code class="docutils literal notranslate"><span class="pre">LineFit.chi2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.cos_theta"><code class="docutils literal notranslate"><span class="pre">LineFit.cos_theta</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.cost"><code class="docutils literal notranslate"><span class="pre">LineFit.cost</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.direction"><code class="docutils literal notranslate"><span class="pre">LineFit.direction</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.distance"><code class="docutils literal notranslate"><span class="pre">LineFit.distance()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.eval"><code class="docutils literal notranslate"><span class="pre">LineFit.eval()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.fit"><code class="docutils literal notranslate"><span class="pre">LineFit.fit()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.fit_cleaned"><code class="docutils literal notranslate"><span class="pre">LineFit.fit_cleaned()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.fit_cleaned_event"><code class="docutils literal notranslate"><span class="pre">LineFit.fit_cleaned_event()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.fit_cleaned_with_seed"><code class="docutils literal notranslate"><span class="pre">LineFit.fit_cleaned_with_seed()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.fit_sum_of_distances"><code class="docutils literal notranslate"><span class="pre">LineFit.fit_sum_of_distances()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.line3d_params"><code class="docutils literal notranslate"><span class="pre">LineFit.line3d_params</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.ndof"><code class="docutils literal notranslate"><span class="pre">LineFit.ndof</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.npoints"><code class="docutils literal notranslate"><span class="pre">LineFit.npoints</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.status"><code class="docutils literal notranslate"><span class="pre">LineFit.status</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.tx"><code class="docutils literal notranslate"><span class="pre">LineFit.tx</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.tx_err"><code class="docutils literal notranslate"><span class="pre">LineFit.tx_err</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.ty"><code class="docutils literal notranslate"><span class="pre">LineFit.ty</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.ty_err"><code class="docutils literal notranslate"><span class="pre">LineFit.ty_err</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.x0"><code class="docutils literal notranslate"><span class="pre">LineFit.x0</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.x0_err"><code class="docutils literal notranslate"><span class="pre">LineFit.x0_err</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.y0"><code class="docutils literal notranslate"><span class="pre">LineFit.y0</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.y0_err"><code class="docutils literal notranslate"><span class="pre">LineFit.y0_err</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFit.z0"><code class="docutils literal notranslate"><span class="pre">LineFit.z0</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFitCost"><code class="docutils literal notranslate"><span class="pre">LineFitCost</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFitCost.Chi2"><code class="docutils literal notranslate"><span class="pre">LineFitCost.Chi2</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFitCost.SumOfDistances"><code class="docutils literal notranslate"><span class="pre">LineFitCost.SumOfDistances</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFitCleaning"><code class="docutils literal notranslate"><span class="pre">LineFitCleaning</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFitCleaning.cost"><code class="docutils literal notranslate"><span class="pre">LineFitCleaning.cost</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFitCleaning.cylinder_radius"><code class="docutils literal notranslate"><span class="pre">LineFitCleaning.cylinder_radius</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFitCleaning.final_radius"><code class="docutils literal notranslate"><span class="pre">LineFitCleaning.final_radius</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFitCleaning.max_iterations"><code class="docutils literal notranslate"><span class="pre">LineFitCleaning.max_iterations</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.LineFitCleaning.shrink_factor"><code class="docutils literal notranslate"><span class="pre">LineFitCleaning.shrink_factor</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.CleanedLineFit"><code class="docutils literal notranslate"><span class="pre">CleanedLineFit</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.CleanedLineFit.accepted"><code class="docutils literal notranslate"><span class="pre">CleanedLineFit.accepted</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.CleanedLineFit.converged"><code class="docutils literal notranslate"><span class="pre">CleanedLineFit.converged</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.CleanedLineFit.fit"><code class="docutils literal notranslate"><span class="pre">CleanedLineFit.fit</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.CleanedLineFit.iterations"><code class="docutils literal notranslate"><span class="pre">CleanedLineFit.iterations</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.CleanedLineFit.radius"><code class="docutils literal notranslate"><span class="pre">CleanedLineFit.radius</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.CleanedLineFit.seed"><code class="docutils literal notranslate"><span class="pre">CleanedLineFit.seed</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.TofPaddleOverlaps"><code class="docutils literal notranslate"><span class="pre">TofPaddleOverlaps</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.TofPaddleOverlaps.overlap"><code class="docutils literal notranslate"><span class="pre">TofPaddleOverlaps.overlap()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.TofPaddleOverlaps.pairs"><code class="docutils literal notranslate"><span class="pre">TofPaddleOverlaps.pairs</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.Searchlight"><code class="docutils literal notranslate"><span class="pre">Searchlight</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.Searchlight.reconstruct"><code class="docutils literal notranslate"><span class="pre">Searchlight.reconstruct()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.Searchlight.reconstruct_hits"><code class="docutils literal notranslate"><span class="pre">Searchlight.reconstruct_hits()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.Searchlight.settings"><code class="docutils literal notranslate"><span class="pre">Searchlight.settings</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightGeometry"><code class="docutils literal notranslate"><span class="pre">SearchlightGeometry</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.cleaning"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.cleaning</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.edep_min"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.edep_min</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.independent_vertex"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.independent_vertex</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.phase_a"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.phase_a()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.trig_cleaning"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.trig_cleaning</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.trig_max_dist"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.trig_max_dist</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.trk_e_min"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.trk_e_min</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.use_timing"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.use_timing</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.use_tracker"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.use_tracker</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.use_tracks"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.use_tracks</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.use_trigger"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.use_trigger</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.use_vertex"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.use_vertex</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.vertex_err"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.vertex_err</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightSettings.weights"><code class="docutils literal notranslate"><span class="pre">SearchlightSettings.weights</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult"><code class="docutils literal notranslate"><span class="pre">SearchlightResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.accepted"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.accepted</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.anchor"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.anchor</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.candidate"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.candidate</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.candidates"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.candidates</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.direction"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.direction</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.flags"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.flags</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.found"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.found</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.independent_vertex"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.independent_vertex</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.probability"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.probability</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.seed"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.seed</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.vertex"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.vertex</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightResult.vertex_quality"><code class="docutils literal notranslate"><span class="pre">SearchlightResult.vertex_quality</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightCandidate"><code class="docutils literal notranslate"><span class="pre">SearchlightCandidate</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightCandidate.InnerTracker"><code class="docutils literal notranslate"><span class="pre">SearchlightCandidate.InnerTracker</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightCandidate.InnerTrigger"><code class="docutils literal notranslate"><span class="pre">SearchlightCandidate.InnerTrigger</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightCandidate.InnerVertex"><code class="docutils literal notranslate"><span class="pre">SearchlightCandidate.InnerVertex</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightCandidate.OuterTracker"><code class="docutils literal notranslate"><span class="pre">SearchlightCandidate.OuterTracker</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightCandidate.OuterTrigger"><code class="docutils literal notranslate"><span class="pre">SearchlightCandidate.OuterTrigger</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightCandidate.OuterVertex"><code class="docutils literal notranslate"><span class="pre">SearchlightCandidate.OuterVertex</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.SearchlightCandidate.Today"><code class="docutils literal notranslate"><span class="pre">SearchlightCandidate.Today</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.reconstruction.line3d_2pts"><code class="docutils literal notranslate"><span class="pre">line3d_2pts()</span></code></a></li>

@@ -1,0 +1,29 @@
+<map id="/home/runner/work/gaps&#45;online&#45;software/gaps&#45;online&#45;software/gondola&#45;core/C++/src/tracker_strip_gain.cxx" name="/home/runner/work/gaps&#45;online&#45;software/gaps&#45;online&#45;software/gondola&#45;core/C++/src/tracker_strip_gain.cxx">
+<area shape="rect" id="Node000001" title=" " alt="" coords="127,5,326,89"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,145,72,170"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="156,92,72,140,69,136,154,87"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="97,145,221,170"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="203,91,175,135,171,132,198,88"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="245,145,347,170"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="256,88,284,132,279,135,251,91"/>
+<area shape="rect" id="Node000005" href="$tracker__strip__gain_8hpp.html" title=" " alt="" coords="371,137,538,177"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="315,87,403,129,401,134,312,92"/>
+<area shape="rect" id="Node000006" href="$gondola__typedefs_8hpp.html" title=" " alt="" coords="371,225,538,251"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="457,178,457,211,452,211,452,178"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="125,299,187,324"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="405,253,201,301,200,296,404,248"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="212,299,263,324"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="421,253,277,300,275,295,419,248"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="287,299,358,324"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="435,253,357,294,355,290,432,248"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="383,299,441,324"/>
+<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="450,252,428,288,424,286,445,250"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="465,299,532,324"/>
+<area shape="poly" id="edge10_Node000006_Node000011" title=" " alt="" coords="464,250,487,286,482,288,460,252"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="556,299,631,324"/>
+<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="478,248,560,290,557,295,476,253"/>
+<area shape="rect" id="Node000013" title=" " alt="" coords="655,299,742,324"/>
+<area shape="poly" id="edge12_Node000006_Node000013" title=" " alt="" coords="495,248,647,292,645,297,493,253"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="766,299,826,324"/>
+<area shape="poly" id="edge13_Node000006_Node000014" title=" " alt="" coords="520,248,753,296,752,301,519,253"/>
+</map>

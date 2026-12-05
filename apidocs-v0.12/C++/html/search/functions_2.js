@@ -9,7 +9,7 @@ var searchData=
   ['corrected_5frms_5fnowf_6',['corrected_rms_noWF',['../namespacegondola.html#a27dfd6071c53c5176b6bb8a6dd74a1a3',1,'gondola']]],
   ['count_5fpackets_7',['count_packets',['../structgondola_1_1TelemetryPacketReader.html#a4ac18e3e88c5c9d83901668b170b48c3',1,'gondola::TelemetryPacketReader']]],
   ['cpumonidata_8',['CPUMoniData',['../structCPUMoniData.html#ab8d928c85f13242c45c657c37e6de119',1,'CPUMoniData']]],
-  ['create_5fid_9',['create_id',['../structgondola_1_1TrackerStrip.html#af09ff3a37a5e787b592035cf77712230',1,'gondola::TrackerStrip::create_id() const -&gt; u32'],['../structgondola_1_1TrackerStrip.html#ae38a4fa9b10d4c96f7f3028b8cb60433',1,'gondola::TrackerStrip::create_id(u32 layer, u32 row, u32 module, u32 channel) -&gt; u32']]],
+  ['create_5fid_9',['create_id',['../structgondola_1_1TrackerStrip.html#af09ff3a37a5e787b592035cf77712230',1,'gondola::TrackerStrip::create_id() const -&gt; u32'],['../structgondola_1_1TrackerStrip.html#a0470afd9db83958c9011e2005588dbaf',1,'gondola::TrackerStrip::create_id(u32 layer, u32 row, u32 module, u32 channel) -&gt; u32']]],
   ['crreader_10',['crreader',['../structgondola_1_1CRReader.html#a7f8accecfe3c59fe8e2507f8a2ce4ba5',1,'gondola::CRReader::CRReader()'],['../structgondola_1_1CRReader.html#ab6099ef66f4d227ff4130819db00c114',1,'gondola::CRReader::CRReader(std::string pathname)'],['../structgondola_1_1CRReader.html#a6f419b6f567f7f9d65d4389c91c523b2',1,'gondola::CRReader::CRReader(const CRReader &amp;)=delete']]],
   ['crwriter_11',['CRWriter',['../structgondola_1_1CRWriter.html#a91b7dda052c79f22c25928e712182ba4',1,'gondola::CRWriter']]]
 ];

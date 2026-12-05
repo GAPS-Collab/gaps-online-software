@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>gondola.events &#8212; gondola 0.12.36 documentation</title>
+    <title>gondola.events &#8212; gondola 0.12.37 documentation</title>
   
   
   
@@ -37,14 +37,14 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=75c7c72ae941e8b558d8" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=75c7c72ae941e8b558d8" />
 
-    <script src="../_static/documentation_options.js?v=c6ddab3a"></script>
+    <script src="../_static/documentation_options.js?v=3bad947c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = '_autosummary/gondola.events';</script>
     <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="gondola.gondola_core" href="gondola.gondola_core.html" />
+    <link rel="next" title="gondola.geometry" href="gondola.geometry.html" />
     <link rel="prev" title="gondola.db" href="gondola.db.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -117,7 +117,7 @@
   
   
   
-    <p class="title logo__title">gondola 0.12.36 documentation</p>
+    <p class="title logo__title">gondola 0.12.37 documentation</p>
   
 </a></div>
     
@@ -278,6 +278,7 @@
 <li class="toctree-l1"><a class="reference internal" href="gondola.calibration.html">gondola.calibration</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.db.html">gondola.db</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">gondola.events</a></li>
+<li class="toctree-l1"><a class="reference internal" href="gondola.geometry.html">gondola.geometry</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.gondola_core.html">gondola.gondola_core</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="gondola.io.html">gondola.io</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="gondola.io.streamers.html">gondola.io.streamers</a></li>
@@ -285,7 +286,10 @@
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.monitoring.html">gondola.monitoring</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.packets.html">gondola.packets</a></li>
-<li class="toctree-l1"><a class="reference internal" href="gondola.reconstruction.html">gondola.reconstruction</a></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="gondola.reconstruction.html">gondola.reconstruction</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="gondola.reconstruction.searchlight_training.html">gondola.reconstruction.searchlight_training</a></li>
+</ul>
+</details></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.run.html">gondola.run</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.sim.html">gondola.sim</a></li>
 <li class="toctree-l1"><a class="reference internal" href="gondola.stats.html">gondola.stats</a></li>
@@ -539,19 +543,29 @@ is added</p>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gondola.events.TofHit.edep">
 <span class="sig-name descname"><span class="pre">edep</span></span><a class="headerlink" href="#gondola.events.TofHit.edep" title="Link to this definition">#</a></dt>
-<dd><p>Philip's energy deposition based on peak height</p>
+<dd><p>Deposited energy (MeV), the default: Birk's law with the
+attenuation model of the simulation's digitizer (see get_edep)</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="gondola.events.TofHit.edep_att">
-<span class="sig-name descname"><span class="pre">edep_att</span></span><a class="headerlink" href="#gondola.events.TofHit.edep_att" title="Link to this definition">#</a></dt>
-<dd><p>Elena's energy deposition based on peak height</p>
+<dt class="sig sig-object py" id="gondola.events.TofHit.edep_linear">
+<span class="sig-name descname"><span class="pre">edep_linear</span></span><a class="headerlink" href="#gondola.events.TofHit.edep_linear" title="Link to this definition">#</a></dt>
+<dd><p>Deposited energy (MeV), linear in the peaks, with Elena's
+attenuation correction</p>
 </dd></dl>
 
 <dl class="py attribute">
-<dt class="sig sig-object py" id="gondola.events.TofHit.edep_att_birk">
-<span class="sig-name descname"><span class="pre">edep_att_birk</span></span><a class="headerlink" href="#gondola.events.TofHit.edep_att_birk" title="Link to this definition">#</a></dt>
-<dd><p>The &quot;new&quot; thing following Birk's law</p>
+<dt class="sig sig-object py" id="gondola.events.TofHit.edep_linear_noatt">
+<span class="sig-name descname"><span class="pre">edep_linear_noatt</span></span><a class="headerlink" href="#gondola.events.TofHit.edep_linear_noatt" title="Link to this definition">#</a></dt>
+<dd><p>Deposited energy (MeV), linear in the peaks, without the
+attenuation correction (Philip's)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.TofHit.edep_noatt">
+<span class="sig-name descname"><span class="pre">edep_noatt</span></span><a class="headerlink" href="#gondola.events.TofHit.edep_noatt" title="Link to this definition">#</a></dt>
+<dd><p>Deposited energy (MeV) following Birk's law, without the
+attenuation correction</p>
 </dd></dl>
 
 <dl class="py attribute">
@@ -1212,6 +1226,13 @@ return the paddles which have at least a missing HG hit</p>
 <dd></dd></dl>
 
 <dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.TofEvent.hit_times_normalized">
+<span class="sig-name descname"><span class="pre">hit_times_normalized</span></span><a class="headerlink" href="#gondola.events.TofEvent.hit_times_normalized" title="Link to this definition">#</a></dt>
+<dd><p>True if the hit times have been normalized (and the
+timing offsets, if any, been applied)</p>
+</dd></dl>
+
+<dl class="py attribute">
 <dt class="sig sig-object py" id="gondola.events.TofEvent.hitmap">
 <span class="sig-name descname"><span class="pre">hitmap</span></span><a class="headerlink" href="#gondola.events.TofEvent.hitmap" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
@@ -1241,6 +1262,26 @@ on the RBs was busy</p>
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="gondola.events.TofEvent.merge_overlapping_hits">
+<span class="sig-name descname"><span class="pre">merge_overlapping_hits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">overlaps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Ellipsis</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.events.TofEvent.merge_overlapping_hits" title="Link to this definition">#</a></dt>
+<dd><p>Hits in two overlapping paddles at the same time come from
+a particle going through the overlap: move both hits across
+the paddles to the middle of the overlap. Needs the hit
+positions (set_paddles) and normalized hit times.</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><p>overlaps : TofPaddleOverlaps</p></li>
+<li><p>max_dt   : largest time difference of the two hits (ns)</p></li>
+</ul>
+</dd>
+<dt># Returns:</dt><dd><ul class="simple">
+<li><p>the number of merged pairs</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="gondola.events.TofEvent.move_hits">
 <span class="sig-name descname"><span class="pre">move_hits</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gondola.events.TofEvent.move_hits" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
@@ -1267,14 +1308,26 @@ on the RBs was busy</p>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="gondola.events.TofEvent.normalize_hit_times">
-<span class="sig-name descname"><span class="pre">normalize_hit_times</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gondola.events.TofEvent.normalize_hit_times" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">normalize_hit_times</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">offsets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.events.TofEvent.normalize_hit_times" title="Link to this definition">#</a></dt>
 <dd><p>Revisit all hit times and apply all event-wide 
 corrections (local, e.g. cable corrections) 
 and global (phase difference, timing offsets) 
 applied and then after, sort them by time.</p>
-<p>The order of functions calls needs to be 
-1) ev.set_timing_offsets 
-2) ev.normalize_hit_times</p>
+<p>The timing offsets can either be given here, or set
+before with ev.set_timing_offsets.</p>
+<p>This is only done once per event, further calls
+do nothing (see hit_times_normalized)</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>offsets<span class="classifier">a dict paddle id -&gt; timing offset. If</span></dt><dd><p>None, the offsets which have been set
+before (by default none) are used</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1353,6 +1406,9 @@ which absorb any systematic besides the phase &amp; cable length.</p>
 <p>This will NOT yet subtract these numbers. To 
 do so, the hit times have to be &quot;normalized&quot; by 
 calling ev.normalize_hit_times</p>
+<p>Hits of paddles which are not in offsets get an offset
+of 0. If the hit times have already been normalized,
+nothing is changed and an error is logged.</p>
 <dl class="simple">
 <dt># Arguments:</dt><dd><ul class="simple">
 <li><p>offsets : a hashmap paddle id -&gt; timing offset</p></li>
@@ -1390,6 +1446,13 @@ calling ev.normalize_hit_times</p>
 <dt class="sig sig-object py" id="gondola.events.TofEvent.timestamp48">
 <span class="sig-name descname"><span class="pre">timestamp48</span></span><a class="headerlink" href="#gondola.events.TofEvent.timestamp48" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.TofEvent.timing_offsets_applied">
+<span class="sig-name descname"><span class="pre">timing_offsets_applied</span></span><a class="headerlink" href="#gondola.events.TofEvent.timing_offsets_applied" title="Link to this definition">#</a></dt>
+<dd><p>True if the hit times have been normalized with any
+(non-zero) timing offset</p>
+</dd></dl>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="gondola.events.TofEvent.tof">
@@ -1552,11 +1615,45 @@ That this works, first hits need to be
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="gondola.events.TelemetryEvent.tof_merge_overlapping_hits">
+<span class="sig-name descname"><span class="pre">tof_merge_overlapping_hits</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">overlaps</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_dt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Ellipsis</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.events.TelemetryEvent.tof_merge_overlapping_hits" title="Link to this definition">#</a></dt>
+<dd><p>TOF hits in two overlapping paddles at the same time come
+from a particle going through the overlap: move both hits
+across the paddles to the middle of the overlap. Needs
+normalized hit times (tof_normalize_hit_times).</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><p>overlaps : TofPaddleOverlaps</p></li>
+<li><p>max_dt   : largest time difference of the two hits (ns)</p></li>
+</ul>
+</dd>
+<dt># Returns:</dt><dd><ul class="simple">
+<li><p>the number of merged pairs</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="gondola.events.TelemetryEvent.tof_normalize_hit_times">
-<span class="sig-name descname"><span class="pre">tof_normalize_hit_times</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#gondola.events.TelemetryEvent.tof_normalize_hit_times" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">tof_normalize_hit_times</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">offsets</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#gondola.events.TelemetryEvent.tof_normalize_hit_times" title="Link to this definition">#</a></dt>
 <dd><p>Normalize the hit times so that the first 
 hit is at 0. This includes application 
 of the phase correction</p>
+<p>This is only done once per event, further calls
+do nothing (see tof.hit_times_normalized)</p>
+<dl class="simple">
+<dt># Arguments:</dt><dd><ul class="simple">
+<li><dl class="simple">
+<dt>offsets<span class="classifier">a dict paddle id -&gt; timing offset. If</span></dt><dd><p>None, the offsets which have been set
+before with set_tof_timing_offsets (by
+default none) are used</p>
+</dd>
+</dl>
+</li>
+</ul>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1826,7 +1923,64 @@ be removed</p>
 <dl class="py class">
 <dt class="sig sig-object py" id="gondola.events.McHit">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">gondola.events.</span></span><span class="sig-name descname"><span class="pre">McHit</span></span><a class="headerlink" href="#gondola.events.McHit" title="Link to this definition">#</a></dt>
+<dd><dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.glob_time">
+<span class="sig-name descname"><span class="pre">glob_time</span></span><a class="headerlink" href="#gondola.events.McHit.glob_time" title="Link to this definition">#</a></dt>
 <dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.hw_id">
+<span class="sig-name descname"><span class="pre">hw_id</span></span><a class="headerlink" href="#gondola.events.McHit.hw_id" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.kin_E">
+<span class="sig-name descname"><span class="pre">kin_E</span></span><a class="headerlink" href="#gondola.events.McHit.kin_E" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.parent_id">
+<span class="sig-name descname"><span class="pre">parent_id</span></span><a class="headerlink" href="#gondola.events.McHit.parent_id" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.pdg">
+<span class="sig-name descname"><span class="pre">pdg</span></span><a class="headerlink" href="#gondola.events.McHit.pdg" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.pos">
+<span class="sig-name descname"><span class="pre">pos</span></span><a class="headerlink" href="#gondola.events.McHit.pos" title="Link to this definition">#</a></dt>
+<dd><p>Position of the step (x, y, z)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.process_type">
+<span class="sig-name descname"><span class="pre">process_type</span></span><a class="headerlink" href="#gondola.events.McHit.process_type" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.step_edep">
+<span class="sig-name descname"><span class="pre">step_edep</span></span><a class="headerlink" href="#gondola.events.McHit.step_edep" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.track_id">
+<span class="sig-name descname"><span class="pre">track_id</span></span><a class="headerlink" href="#gondola.events.McHit.track_id" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.vertex_pos">
+<span class="sig-name descname"><span class="pre">vertex_pos</span></span><a class="headerlink" href="#gondola.events.McHit.vertex_pos" title="Link to this definition">#</a></dt>
+<dd><p>Position where the track was created (x, y, z)</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="gondola.events.McHit.volume_id">
+<span class="sig-name descname"><span class="pre">volume_id</span></span><a class="headerlink" href="#gondola.events.McHit.volume_id" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
 
 <dl class="py function">
 <dt class="sig sig-object py" id="gondola.events.strip_id">
@@ -2207,11 +2361,11 @@ is the semantics behind it.</p>
       </div>
     </a>
     <a class="right-next"
-       href="gondola.gondola_core.html"
+       href="gondola.geometry.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">gondola.gondola_core</p>
+        <p class="prev-next-title">gondola.geometry</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -2253,8 +2407,9 @@ is the semantics behind it.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.coax_cbl_time"><code class="docutils literal notranslate"><span class="pre">TofHit.coax_cbl_time</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.distance"><code class="docutils literal notranslate"><span class="pre">TofHit.distance()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.edep"><code class="docutils literal notranslate"><span class="pre">TofHit.edep</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.edep_att"><code class="docutils literal notranslate"><span class="pre">TofHit.edep_att</span></code></a></li>
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.edep_att_birk"><code class="docutils literal notranslate"><span class="pre">TofHit.edep_att_birk</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.edep_linear"><code class="docutils literal notranslate"><span class="pre">TofHit.edep_linear</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.edep_linear_noatt"><code class="docutils literal notranslate"><span class="pre">TofHit.edep_linear_noatt</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.edep_noatt"><code class="docutils literal notranslate"><span class="pre">TofHit.edep_noatt</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.event_t0"><code class="docutils literal notranslate"><span class="pre">TofHit.event_t0</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.hart_cbl_time"><code class="docutils literal notranslate"><span class="pre">TofHit.hart_cbl_time</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofHit.obeys_causality"><code class="docutils literal notranslate"><span class="pre">TofHit.obeys_causality()</span></code></a></li>
@@ -2372,10 +2527,12 @@ is the semantics behind it.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.get_missing_paddles_hg"><code class="docutils literal notranslate"><span class="pre">TofEvent.get_missing_paddles_hg()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.get_triggered_paddles"><code class="docutils literal notranslate"><span class="pre">TofEvent.get_triggered_paddles()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.has_any_mangling"><code class="docutils literal notranslate"><span class="pre">TofEvent.has_any_mangling</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.hit_times_normalized"><code class="docutils literal notranslate"><span class="pre">TofEvent.hit_times_normalized</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.hitmap"><code class="docutils literal notranslate"><span class="pre">TofEvent.hitmap</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.hits"><code class="docutils literal notranslate"><span class="pre">TofEvent.hits</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.lightspeed_cleaning"><code class="docutils literal notranslate"><span class="pre">TofEvent.lightspeed_cleaning()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.lost_hits"><code class="docutils literal notranslate"><span class="pre">TofEvent.lost_hits</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.merge_overlapping_hits"><code class="docutils literal notranslate"><span class="pre">TofEvent.merge_overlapping_hits()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.move_hits"><code class="docutils literal notranslate"><span class="pre">TofEvent.move_hits()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.nhits"><code class="docutils literal notranslate"><span class="pre">TofEvent.nhits</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.nhits_cbe"><code class="docutils literal notranslate"><span class="pre">TofEvent.nhits_cbe</span></code></a></li>
@@ -2397,6 +2554,7 @@ is the semantics behind it.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.timestamp16"><code class="docutils literal notranslate"><span class="pre">TofEvent.timestamp16</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.timestamp32"><code class="docutils literal notranslate"><span class="pre">TofEvent.timestamp32</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.timestamp48"><code class="docutils literal notranslate"><span class="pre">TofEvent.timestamp48</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.timing_offsets_applied"><code class="docutils literal notranslate"><span class="pre">TofEvent.timing_offsets_applied</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.tof"><code class="docutils literal notranslate"><span class="pre">TofEvent.tof</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.trigger_hits"><code class="docutils literal notranslate"><span class="pre">TofEvent.trigger_hits</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TofEvent.trigger_sources"><code class="docutils literal notranslate"><span class="pre">TofEvent.trigger_sources</span></code></a></li>
@@ -2422,6 +2580,7 @@ is the semantics behind it.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TelemetryEvent.set_tof_timing_offsets"><code class="docutils literal notranslate"><span class="pre">TelemetryEvent.set_tof_timing_offsets()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TelemetryEvent.tof"><code class="docutils literal notranslate"><span class="pre">TelemetryEvent.tof</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TelemetryEvent.tof_lightspeed_cleaning"><code class="docutils literal notranslate"><span class="pre">TelemetryEvent.tof_lightspeed_cleaning()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TelemetryEvent.tof_merge_overlapping_hits"><code class="docutils literal notranslate"><span class="pre">TelemetryEvent.tof_merge_overlapping_hits()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TelemetryEvent.tof_normalize_hit_times"><code class="docutils literal notranslate"><span class="pre">TelemetryEvent.tof_normalize_hit_times()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TelemetryEvent.tof_remove_elena_hits"><code class="docutils literal notranslate"><span class="pre">TelemetryEvent.tof_remove_elena_hits()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.TelemetryEvent.tof_remove_non_causal_hits"><code class="docutils literal notranslate"><span class="pre">TelemetryEvent.tof_remove_non_causal_hits()</span></code></a></li>
@@ -2469,7 +2628,20 @@ is the semantics behind it.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McEvent.volid_edep_map"><code class="docutils literal notranslate"><span class="pre">McEvent.volid_edep_map</span></code></a></li>
 </ul>
 </li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit"><code class="docutils literal notranslate"><span class="pre">McHit</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit"><code class="docutils literal notranslate"><span class="pre">McHit</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.glob_time"><code class="docutils literal notranslate"><span class="pre">McHit.glob_time</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.hw_id"><code class="docutils literal notranslate"><span class="pre">McHit.hw_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.kin_E"><code class="docutils literal notranslate"><span class="pre">McHit.kin_E</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.parent_id"><code class="docutils literal notranslate"><span class="pre">McHit.parent_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.pdg"><code class="docutils literal notranslate"><span class="pre">McHit.pdg</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.pos"><code class="docutils literal notranslate"><span class="pre">McHit.pos</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.process_type"><code class="docutils literal notranslate"><span class="pre">McHit.process_type</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.step_edep"><code class="docutils literal notranslate"><span class="pre">McHit.step_edep</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.track_id"><code class="docutils literal notranslate"><span class="pre">McHit.track_id</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.vertex_pos"><code class="docutils literal notranslate"><span class="pre">McHit.vertex_pos</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.McHit.volume_id"><code class="docutils literal notranslate"><span class="pre">McHit.volume_id</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.strip_id"><code class="docutils literal notranslate"><span class="pre">strip_id()</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.EventQuality"><code class="docutils literal notranslate"><span class="pre">EventQuality</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#gondola.events.EventQuality.Diamond"><code class="docutils literal notranslate"><span class="pre">EventQuality.Diamond</span></code></a></li>
