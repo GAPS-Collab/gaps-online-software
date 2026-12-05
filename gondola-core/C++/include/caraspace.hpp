@@ -3,6 +3,7 @@
 #include <iostream>
 #include <fstream>
 #include <cmath>
+#include <array>
 
 #include <memory>
 #include "gondola_typedefs.hpp"
@@ -31,6 +32,157 @@ namespace gondola {
     TofPacket         = 10,
     TelemetryPacket   = 20,
     McTree            = 30,
+    CRFrameHeader     = 40,
+    CRFileSummary     = 50,
+  };
+  
+  /// GAPS specific - gaps data source. This can be data 
+  /// from various disks or telemetry 
+  enum class GapsDataSource : u8 {
+    /// default/unknown (usually fallback for issues)
+    Unknown           = 0,
+    /// In-flight general computer 
+    GCU               = 10,
+    /// In-flight tracker computer 
+    AUXGCU            = 20,
+    /// In-flight tof computer 
+    TOFCPU            = 30,
+    /// Data sent over starlink (in general all telemetry, but 
+    /// we only used starlink) 
+    TELEMETRY         = 40,
+  };
+
+  /// What kind of data is stored in a frame
+  enum class CRFrameType : u8 {
+    /// default/unknown (usually fallback for issues)
+    Unknown           = 0,
+    /// Information about the current run 
+    RunInfo           = 10,
+    /// special representation of .gdml geometry 
+    Geometry          = 20,
+    /// calibration data - either tracker, tof or both
+    Calibration       = 30,
+    /// Status - special information about detector status 
+    DetectorStatus    = 40,
+    /// monitoring data, this frame does not contain any 
+    /// physics events/packets 
+    Monitoring        = 50,
+    /// regular (good physics data) 
+    Physics           = 100,
+  };
+
+  /// The name under which the CRFrameHeader is stored in a frame
+  inline const std::string CRFRAMEHEADER_NAME  = "header";
+  /// The name under which the CRFileSummary is stored in the footer frame
+  inline const std::string CRFILESUMMARY_NAME  = "file_summary";
+  /// Marks the end of a file which has a footer
+  inline constexpr std::array<u8, 4> CRFILESUMMARY_MAGIC = {'C', 'R', 'F', 'S'};
+
+  /// Meta information about what a frame contains. 
+  /// Same as CRFrameHeader in the rust library.
+  ///
+  /// Layout (little endian): 
+  ///   HEAD (2) | version (1) | is_event (1) | run_id (2) | event_id (4) |
+  ///   frame_id (4) | frame_type (1) | n_sources (1) | sources (n_sources) | TAIL (2)
+  struct CRFrameHeader {
+    static constexpr u16 HEAD = 0xAAAA;
+    static constexpr u16 TAIL = 0x5555;
+    /// size without data sources, including HEAD and TAIL
+    static constexpr usize FIXED_SIZE = 18;
+
+    /// The version of this frame, needs to be compatible with 
+    /// CRReader/Writer 
+    u8                  version      = 0;
+    /// Does this frame contain (physics/calibration) event data?
+    bool                is_event     = false;
+    /// Run id (if applicable) 
+    u16                 run_id       = 0;
+    /// Event id (if applicable) 
+    u32                 event_id     = 0;
+    /// Frame id - increasing per frame, no frame id shall be missing
+    u32                 frame_id     = 0;
+    /// What kind of data is stored in this frame? 
+    CRFrameType         frame_type   = CRFrameType::Unknown;
+    /// What data sources does this frame contain? 
+    Vec<GapsDataSource> data_sources = {};
+
+    /// Append a data source. Each data source can only be 
+    /// present once, a source which is already there is 
+    /// not added again.
+    auto add_datasource(GapsDataSource source) -> void;
+    auto to_bytestream() const -> Vec<u8>;
+    static auto from_bytestream(const Vec<u8> &stream, usize &pos)
+      -> result::Result<CRFrameHeader, IOError>;
+    auto to_string() const -> std::string;
+  };
+
+  /// Meta information about a whole caraspace file, stored 
+  /// in the last frame of a file (the "footer").
+  /// Same as CRFileSummary in the rust library.
+  ///
+  /// Every file with a footer ends with the same 18 bytes:
+  ///
+  /// `magic (4) | footer_len (8) | TAIL (2) | CRFrameObject TAIL (2) | CRFrame TAIL (2)`
+  ///
+  /// so the footer can be found by reading the last 18 bytes
+  /// of a file and jumping back footer_len bytes.
+  struct CRFileSummary {
+    static constexpr u16 HEAD = 0xAAAA;
+    static constexpr u16 TAIL = 0x5555;
+    /// The last bytes of a file with a footer: magic, 
+    /// footer_len and three tails
+    static constexpr usize TRAILER_SIZE = 4 + 8 + 2 + 2 + 2;
+    /// Serialized size without data sources and gaps,
+    /// including HEAD and TAIL
+    static constexpr usize FIXED_SIZE   = 2 + 1 + 4 + 8 + 4 + 4 + 4 + 8 + 8 + 8 + 8 + 1 + 4 + 4 + 8 + 2;
+
+    /// The version of the summary
+    u8                  version       = 0;
+    /// Run id of the frames in this file
+    u32                 run_id        = 0;
+    /// Subrun id (number of the file within the run)
+    u64                 subrun        = 0;
+    /// Number of frames in this file, including empty
+    /// frames, but without the footer frame itself
+    u32                 n_frames      = 0;
+    /// Smallest event id in this file (only meaningful if n_frames > 0)
+    u32                 min_evid      = 0;
+    /// Largest event id in this file (only meaningful if n_frames > 0)
+    u32                 max_evid      = 0;
+    /// GCU time of the first frame with a timestamp (0 if there is none)
+    f64                 first_gcutime = 0;
+    /// GCU time of the last frame with a timestamp (0 if there is none)
+    f64                 last_gcutime  = 0;
+    /// GPS time of the first frame with a GPS timestamp (0 if there is none)
+    f64                 first_gpstime = 0;
+    /// GPS time of the last frame with a GPS timestamp (0 if there is none)
+    f64                 last_gpstime  = 0;
+    /// All data sources which appear in the frames of this file
+    Vec<GapsDataSource> data_sources  = {};
+    /// Clusters of missing event ids, filled by empty frames:
+    /// (first missing event id, number of missing ids)
+    Vec<std::pair<u32, u32>> missing_evid = {};
+    /// Size of the whole footer frame in bytes
+    u64                 footer_len    = 0;
+
+    /// The total number of missing event ids
+    auto n_missing() const -> u64;
+    /// The complete footer frame, ready to be appended 
+    /// to a file. footer_len is set to its size.
+    auto to_footer() const -> Vec<u8>;
+    /// Check the last bytes of a file for a footer. 
+    ///
+    /// # Arguments:
+    ///   * trailer : The last TRAILER_SIZE (or more) bytes of a file
+    ///
+    /// # Returns:
+    ///   The size of the footer frame, or None if the file 
+    ///   does not have a footer
+    static auto footer_len_from_trailer(const Vec<u8> &trailer) -> Option<u64>;
+    auto to_bytestream() const -> Vec<u8>;
+    static auto from_bytestream(const Vec<u8> &stream, usize &pos)
+      -> result::Result<CRFileSummary, IOError>;
+    auto to_string() const -> std::string;
   };
   
   typedef std::map<std::string, std::tuple<u64, CRFrameObjectType>> CRFrameIndex;
@@ -39,9 +191,9 @@ namespace gondola {
     static constexpr u16 HEAD = 0xAAAA;
     static constexpr u16 TAIL = 0x5555;
     
-    u8 version;
-    CRFrameObjectType ftype;
-    Vec<u8> payload;
+    u8 version              = 0;
+    CRFrameObjectType ftype = CRFrameObjectType::Unknown;
+    Vec<u8> payload         = {};
  
     auto to_bytestream() const -> Vec<u8>;
 
@@ -56,7 +208,10 @@ namespace gondola {
     static constexpr u16 HEAD = 0xAAAA;
     static constexpr u16 TAIL = 0x5555;
       
-    static auto from_bytestream(Vec<u8> stream, usize &pos) -> CRFrame;
+    /// Decode a frame from a bytestream. pos is set behind 
+    /// the TAIL of the frame.
+    static auto from_bytestream(const Vec<u8> &stream, usize &pos)
+      -> result::Result<CRFrame, IOError>;
     
     CRFrameIndex index;
     Vec<u8>      bytestorage = {};
@@ -75,6 +230,26 @@ namespace gondola {
     auto get_trackerhitseries(Option<std::string> name) const -> result::Result<Vec<TrkHit>,IOError>; 
     /// to write data on disk 
     auto to_bytestream()                 const -> Vec<u8>;
+
+    /// Is there an object with this name in the frame?
+    auto has(const std::string &name)    const -> bool;
+    /// Get the CRFrameObject with this name
+    auto get_fobject(const std::string &name) const -> result::Result<CRFrameObject, IOError>;
+    /// Remove the object with this name from the frame. 
+    /// Returns false if there is no such object
+    auto remove(const std::string &name) -> bool;
+    /// The CRFrameHeader of this frame, if it has one 
+    /// (stored under CRFRAMEHEADER_NAME)
+    auto get_header()                    const -> Option<CRFrameHeader>;
+    /// Store a CRFrameHeader in this frame. An existing 
+    /// header is replaced
+    auto put_header(const CRFrameHeader &header) -> void;
+    /// An empty frame only contains a CRFrameHeader. It 
+    /// stands for an event which is missing in the data
+    auto is_empty_event()                const -> bool;
+    /// Add a data source to the CRFrameHeader of this frame. 
+    /// Returns false if the frame does not have a header
+    auto add_datasource(GapsDataSource source) -> bool;
   };
 
   struct CRWriter {
@@ -145,6 +320,24 @@ namespace gondola {
     /// This has ONLY an effect if we are reading .bin files! 
     auto cache_telemetry_first() -> void;
 
+    /// The summaries from the footers of the files, in the 
+    /// same order as get_filenames (None for files without 
+    /// a footer, e.g. older files)
+    auto get_summaries()       const -> const Vec<Option<CRFileSummary>>&;
+    /// The summary of the file which is currently read
+    auto get_current_summary() const -> Option<CRFileSummary>;
+
+    /// Read the summary from the footer of a file 
+    ///
+    /// # Returns:
+    ///   * Ok(None)                        : the file does not have a footer
+    ///   * Ok(Some((summary, footer_pos))) : the summary and the position 
+    ///                                       where the footer starts
+    ///   * Err                             : the file has a footer, but it 
+    ///                                       is broken
+    static auto read_summary(const std::string &filename)
+      -> result::Result<Option<std::pair<CRFileSummary, u64>>, IOError>;
+
   private:  
     TofPaddleMap paddles_          ; 
     bool               exhausted_        ;
@@ -152,7 +345,14 @@ namespace gondola {
     Vec<std::string>   filenames_        ;
     std::ifstream      stream_file_      ;
     usize              fileindex_        ;
+    /// The summaries from the footers, see get_summaries
+    Vec<Option<CRFileSummary>> summaries_    ;
+    /// Where the footer starts in each file. Reading of a 
+    /// file stops there, so the footer is not returned as a frame
+    Vec<Option<u64>>   footer_starts_    ;
     auto               prime_next_file_() -> void;
+    /// Has the reader reached the footer of the current file?
+    auto               at_footer_()      -> bool;
     /// A "cheat". We can internally rewire CRReader 
     /// to use TelemetryPacketReader instead. This 
     /// will then emit frames with only TelemetryPackets

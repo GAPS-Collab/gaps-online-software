@@ -7,6 +7,8 @@
 #include <nanobind/stl/string.h>
 #include <nanobind/stl/vector.h>
 #include <nanobind/stl/shared_ptr.h>
+#include <nanobind/stl/optional.h>
+#include <nanobind/stl/pair.h>
 
 #include "version.h"
 #include "sd_legacy.hpp" 
@@ -158,7 +160,56 @@ nb::enum_<g::ProtocolVersion>(m, "ProtocolVersion")
   nb::enum_<g::CRFrameObjectType>(m, "CRFrameObjectType")
      .value("Unknown",         g::CRFrameObjectType::Unknown)
      .value("TofPacket",       g::CRFrameObjectType::TofPacket)
-     .value("TelemetryPacket", g::CRFrameObjectType::TelemetryPacket); 
+     .value("TelemetryPacket", g::CRFrameObjectType::TelemetryPacket)
+     .value("McTree",          g::CRFrameObjectType::McTree)
+     .value("CRFrameHeader",   g::CRFrameObjectType::CRFrameHeader)
+     .value("CRFileSummary",   g::CRFrameObjectType::CRFileSummary); 
+
+  nb::enum_<g::GapsDataSource>(m, "GapsDataSource")
+     .value("Unknown",   g::GapsDataSource::Unknown)
+     .value("GCU",       g::GapsDataSource::GCU)
+     .value("AUXGCU",    g::GapsDataSource::AUXGCU)
+     .value("TOFCPU",    g::GapsDataSource::TOFCPU)
+     .value("TELEMETRY", g::GapsDataSource::TELEMETRY);
+
+  nb::enum_<g::CRFrameType>(m, "CRFrameType")
+     .value("Unknown",        g::CRFrameType::Unknown)
+     .value("RunInfo",        g::CRFrameType::RunInfo)
+     .value("Geometry",       g::CRFrameType::Geometry)
+     .value("Calibration",    g::CRFrameType::Calibration)
+     .value("DetectorStatus", g::CRFrameType::DetectorStatus)
+     .value("Monitoring",     g::CRFrameType::Monitoring)
+     .value("Physics",        g::CRFrameType::Physics);
+
+  nb::class_<g::CRFrameHeader>(m, "CRFrameHeader")
+    .def(nb::init<>())
+    .def_rw("version"         , &g::CRFrameHeader::version)
+    .def_rw("is_event"        , &g::CRFrameHeader::is_event)
+    .def_rw("run_id"          , &g::CRFrameHeader::run_id)
+    .def_rw("event_id"        , &g::CRFrameHeader::event_id)
+    .def_rw("frame_id"        , &g::CRFrameHeader::frame_id)
+    .def_rw("frame_type"      , &g::CRFrameHeader::frame_type)
+    .def_ro("data_sources"    , &g::CRFrameHeader::data_sources)
+    .def("add_datasource"     , &g::CRFrameHeader::add_datasource)
+    .def("__repr__"           , &g::CRFrameHeader::to_string);
+
+  nb::class_<g::CRFileSummary>(m, "CRFileSummary")
+    .def(nb::init<>())
+    .def_ro("version"         , &g::CRFileSummary::version)
+    .def_ro("run_id"          , &g::CRFileSummary::run_id)
+    .def_ro("subrun"          , &g::CRFileSummary::subrun)
+    .def_ro("n_frames"        , &g::CRFileSummary::n_frames)
+    .def_ro("min_evid"        , &g::CRFileSummary::min_evid)
+    .def_ro("max_evid"        , &g::CRFileSummary::max_evid)
+    .def_ro("first_gcutime"   , &g::CRFileSummary::first_gcutime)
+    .def_ro("last_gcutime"    , &g::CRFileSummary::last_gcutime)
+    .def_ro("first_gpstime"   , &g::CRFileSummary::first_gpstime)
+    .def_ro("last_gpstime"    , &g::CRFileSummary::last_gpstime)
+    .def_ro("data_sources"    , &g::CRFileSummary::data_sources)
+    .def_ro("missing_evid"    , &g::CRFileSummary::missing_evid)
+    .def_ro("footer_len"      , &g::CRFileSummary::footer_len)
+    .def_prop_ro("n_missing"  , &g::CRFileSummary::n_missing)
+    .def("__repr__"           , &g::CRFileSummary::to_string);
 
   nb::class_<g::CRFrameObject>(m, "CRFrameObject")
      .def("to_bytestream", &g::CRFrameObject::to_bytestream); 
@@ -166,13 +217,31 @@ nb::enum_<g::ProtocolVersion>(m, "ProtocolVersion")
   nb::class_<g::CRReader>(m, "CRReader")
     .def(nb::init<std::string>())
     .def("get_next_frame", &g::CRReader::get_next_frame) 
-    .def_prop_ro("filenames", &g::CRReader::get_filenames);
+    .def_prop_ro("filenames", &g::CRReader::get_filenames)
+    // None for files without a footer
+    .def_prop_ro("summaries", [](const g::CRReader &self) {
+      Vec<std::optional<g::CRFileSummary>> summaries;
+      for (auto const &s : self.get_summaries()) {
+        summaries.push_back(s);
+      }
+      return summaries;
+    })
+    .def_prop_ro("current_summary", [](const g::CRReader &self) -> std::optional<g::CRFileSummary> {
+      return self.get_current_summary();
+    });
   
   nb::class_<g::CRFrame>(m, "CRFrame") 
     .def(nb::init<>())  
     .def("get_tofpacket", [](g::CRFrame &f, const std::string &name) {
       return f.get_tofpacket(name).unwrap();
     })
+    .def("has"             , &g::CRFrame::has)
+    .def_prop_ro("header"  , [](const g::CRFrame &f) -> std::optional<g::CRFrameHeader> {
+      return f.get_header();
+    })
+    .def("put_header"      , &g::CRFrame::put_header)
+    .def("add_datasource"  , &g::CRFrame::add_datasource)
+    .def_prop_ro("is_empty_event", &g::CRFrame::is_empty_event)
     .def("to_string", &g::CRFrame::to_string);
 
   // events  

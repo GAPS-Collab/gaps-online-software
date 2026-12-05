@@ -169,32 +169,41 @@ auto g::CRFrame::put_fobject(g::CRFrameObject const &fobj, std::string name) -> 
 
 //--------------------------------------------------
 
-auto g::CRFrame::from_bytestream(Vec<u8> stream, usize &pos)
-   -> g::CRFrame {
-  CRFrame frame;
-  // FIXME - error checking
+auto g::CRFrame::from_bytestream(const Vec<u8> &stream, usize &pos)
+   -> Result<g::CRFrame, g::IOError> {
+  using EK = g::IOError::ErrorKind;
+  if (stream.size() < pos + 2 + 8) {
+    return Err(g::IOError(EK::StreamTooShort, "CRFrame: stream too short"));
+  }
   u16 head  = g::parse_u16(stream, pos);
   if (head != CRFrame::HEAD) {
-    spdlog::error("CRFrame doesn't start with HEAD signature of {}!", CRFrame::HEAD);
-    return frame;
+    auto msg = std::format("CRFrame doesn't start with HEAD signature of {}!", CRFrame::HEAD);
+    spdlog::error(msg);
+    return Err(g::IOError(EK::WrongHeaderBytes, msg));
   }
+  // the size is the size of index + bytestorage
   u64 fr_size = g::parse_u64(stream, pos); 
-  pos += fr_size - 2; // count from the beginning
-  //std::cout << "fr size : " << fr_size << std::endl;
+  usize start = pos;
+  if (fr_size > stream.size() || stream.size() < start + fr_size + 2) {
+    return Err(g::IOError(EK::StreamTooShort, "CRFrame: stream too short for the frame size"));
+  }
+  pos = start + fr_size;
   u16 tail  = g::parse_u16(stream, pos);
   if (tail != CRFrame::TAIL) {
-    spdlog::error("CRFrame doesn't conclude with TAIL signature of {}!", CRFrame::TAIL);
-    return frame;
+    auto msg = std::format("CRFrame doesn't conclude with TAIL signature of {}!", CRFrame::TAIL);
+    spdlog::error(msg);
+    return Err(g::IOError(EK::WrongTailBytes, msg));
   }
-  // now go back and get the content
-  pos -= fr_size - 2; // wind back, accounting for tail
-  u64 size = g::parse_u64(stream, pos); // account for size
-  //std::cout << "size : " << size << std::endl;
-  frame.index       = parse_index(stream, pos);
-  Vec<u8> packet_bytestream(stream.begin()+ pos,
-                            stream.begin()+ pos + size)  ;
-  frame.bytestorage = packet_bytestream;
-  return frame;
+  // pos stays behind the TAIL, read the content from the start
+  CRFrame frame;
+  usize content_pos = start;
+  frame.index       = parse_index(stream, content_pos);
+  if (content_pos > start + fr_size) {
+    return Err(g::IOError(EK::StreamTooShort, "CRFrame: index is larger than the frame"));
+  }
+  frame.bytestorage = Vec<u8>(stream.begin() + content_pos,
+                              stream.begin() + start + fr_size);
+  return Ok(frame);
 }
 
 //--------------------------------------------------
@@ -232,6 +241,108 @@ auto g::CRFrame::to_bytestream() const -> Vec<u8> {
   auto tail    = g::to_le_bytes(TAIL);
   stream.insert(std::end(stream), tail.cbegin(), tail.cend());
   return stream;
+}
+
+//--------------------------------------------------
+
+auto g::CRFrame::has(const std::string &name) const -> bool {
+  return index.contains(name);
+}
+
+//--------------------------------------------------
+
+auto g::CRFrame::get_fobject(const std::string &name) const 
+  -> Result<g::CRFrameObject, g::IOError> {
+  if (!has(name)) {
+    auto msg = std::format("There is no object with name {} in this frame!", name);
+    return Err(g::IOError(g::IOError::ErrorKind::PacketNotFound, msg));
+  }
+  usize pos  = std::get<0>(index.at(name));
+  auto f_obj = g::CRFrameObject::from_bytestream(bytestorage, pos);
+  if (f_obj.ftype != std::get<1>(index.at(name))) {
+    auto msg = std::format("Unable to decode the object {} in this frame!", name);
+    return Err(g::IOError(g::IOError::ErrorKind::WrongPacketType, msg));
+  }
+  return Ok(f_obj);
+}
+
+//--------------------------------------------------
+
+auto g::CRFrame::remove(const std::string &name) -> bool {
+  if (!has(name)) {
+    spdlog::error("There is no object with name {} in this frame!", name);
+    return false;
+  }
+  Vec<std::pair<std::string, g::CRFrameObject>> keep;
+  for (auto const &[objname, value] : index) {
+    if (objname == name) {
+      continue;
+    }
+    auto f_obj = get_fobject(objname);
+    if (f_obj.is_err()) {
+      spdlog::error("Unable to read {} from this frame, it gets lost! {}", objname, f_obj.unwrap_err().reason);
+      continue;
+    }
+    keep.push_back(std::make_pair(objname, f_obj.unwrap()));
+  }
+  index.clear();
+  bytestorage.clear();
+  for (auto const &[objname, f_obj] : keep) {
+    put_fobject(f_obj, objname);
+  }
+  return true;
+}
+
+//--------------------------------------------------
+
+auto g::CRFrame::get_header() const -> Option<g::CRFrameHeader> {
+  if (!has(CRFRAMEHEADER_NAME)) {
+    return None;
+  }
+  auto f_obj = get_fobject(CRFRAMEHEADER_NAME);
+  if (f_obj.is_err() || f_obj.unwrap().ftype != g::CRFrameObjectType::CRFrameHeader) {
+    spdlog::error("Unable to decode the CRFrameHeader of this frame!");
+    return None;
+  }
+  usize pos   = 0;
+  auto header = g::CRFrameHeader::from_bytestream(f_obj.unwrap().payload, pos);
+  if (header.is_err()) {
+    spdlog::error("Unable to decode the CRFrameHeader of this frame! {}", header.unwrap_err().reason);
+    return None;
+  }
+  return Some(header.unwrap());
+}
+
+//--------------------------------------------------
+
+auto g::CRFrame::put_header(const g::CRFrameHeader &header) -> void {
+  if (has(CRFRAMEHEADER_NAME)) {
+    remove(CRFRAMEHEADER_NAME);
+  }
+  g::CRFrameObject f_obj;
+  f_obj.version = 0;
+  f_obj.ftype   = g::CRFrameObjectType::CRFrameHeader;
+  f_obj.payload = header.to_bytestream();
+  put_fobject(f_obj, CRFRAMEHEADER_NAME);
+}
+
+//--------------------------------------------------
+
+auto g::CRFrame::is_empty_event() const -> bool {
+  return index.size() == 1 && has(CRFRAMEHEADER_NAME);
+}
+
+//--------------------------------------------------
+
+auto g::CRFrame::add_datasource(g::GapsDataSource source) -> bool {
+  auto header = get_header();
+  if (header.is_none()) {
+    spdlog::error("This frame does not have a CRFrameHeader, can not add data source {}!", static_cast<u8>(source));
+    return false;
+  }
+  header.unwrap().add_datasource(source);
+  put_header(header.unwrap());
+  return true;
 }
 
 //--------------------------------------------------
@@ -390,6 +501,8 @@ auto g::CRReader::get_rbcalibrations(u8 n_rb) -> g::RBCalibrationMap {
 
 void g::CRReader::set_path(std::string pathname) {
   auto files = list_path_contents_sorted(pathname);
+  summaries_.clear();
+  footer_starts_.clear();
   if (files.size() == 0) {
     spdlog::warn("We did not see any files matching the filenames for L0!");
     spdlog::warn("Trying to look for telemetry ('.bin') files instead...");
@@ -402,6 +515,22 @@ void g::CRReader::set_path(std::string pathname) {
     } 
   }
   if (files.size() > 0 && !is_from_telemetry_) {
+    // read the footers first, before anything else. 
+    // A broken footer is an error.
+    for (auto const &fname : files) {
+      auto res = read_summary(fname);
+      if (res.is_err()) {
+        throw std::runtime_error(res.unwrap_err().reason);
+      }
+      auto summary = res.unwrap();
+      if (summary.is_some()) {
+        summaries_.push_back(Some(summary.value().first));
+        footer_starts_.push_back(Some(summary.value().second));
+      } else {
+        summaries_.push_back(None);
+        footer_starts_.push_back(None);
+      }
+    }
     filenames_   = files;
     exhausted_   = false;
     fileindex_   = 0;
@@ -451,8 +580,98 @@ auto g::CRReader::n_packets_read() const -> bool {
 
 //--------------------------------------------------
 
+auto g::CRReader::get_summaries() const -> const Vec<Option<g::CRFileSummary>>& {
+  return summaries_;
+}
+
+//--------------------------------------------------
+
+auto g::CRReader::get_current_summary() const -> Option<g::CRFileSummary> {
+  if (fileindex_ < summaries_.size()) {
+    return summaries_[fileindex_];
+  }
+  return None;
+}
+
+//--------------------------------------------------
+
+auto g::CRReader::read_summary(const std::string &filename)
+  -> Result<Option<std::pair<g::CRFileSummary, u64>>, g::IOError> {
+  auto broken = [&filename](std::string reason) {
+    auto msg = std::format("Broken footer in {}: {}", filename, reason);
+    spdlog::error(msg);
+    return g::IOError(g::IOError::ErrorKind::EventHeaderCorrupt, msg);
+  };
+  using SummaryPos = Option<std::pair<g::CRFileSummary, u64>>;
+  std::ifstream file(filename, std::ios::binary);
+  if (!file.is_open()) {
+    return Err(g::IOError(g::IOError::ErrorKind::PacketNotFound, std::format("Unable to open {}!", filename)));
+  }
+  file.seekg(0, file.end);
+  u64 file_len = static_cast<u64>(file.tellg());
+  if (file_len < g::CRFileSummary::TRAILER_SIZE) {
+    return Ok(SummaryPos(None));
+  }
+  Vec<u8> trailer(g::CRFileSummary::TRAILER_SIZE);
+  file.seekg(file_len - g::CRFileSummary::TRAILER_SIZE, file.beg);
+  file.read(reinterpret_cast<char*>(trailer.data()), trailer.size());
+  if (!std::equal(g::CRFILESUMMARY_MAGIC.begin(), g::CRFILESUMMARY_MAGIC.end(), trailer.begin())) {
+    // no footer, e.g. an older file
+    return Ok(SummaryPos(None));
+  }
+  // from here on, the file claims to have a footer
+  auto footer_len = g::CRFileSummary::footer_len_from_trailer(trailer);
+  if (footer_len.is_none()) {
+    return Err(broken("found the magic bytes, but the trailer is invalid"));
+  }
+  if (footer_len.value() > file_len) {
+    return Err(broken(std::format("footer size {} is larger than the file ({} bytes)", footer_len.value(), file_len)));
+  }
+  u64 footer_pos = file_len - footer_len.value();
+  Vec<u8> footer(footer_len.value());
+  file.seekg(footer_pos, file.beg);
+  file.read(reinterpret_cast<char*>(footer.data()), footer.size());
+  usize pos  = 0;
+  auto frame = g::CRFrame::from_bytestream(footer, pos);
+  if (frame.is_err()) {
+    return Err(broken(std::format("no valid frame at byte {}: {}", footer_pos, frame.unwrap_err().reason)));
+  }
+  if (pos != footer.size()) {
+    return Err(broken(std::format("the footer frame has {} bytes, expected {}", pos, footer.size())));
+  }
+  auto f_obj = frame.unwrap().get_fobject(g::CRFILESUMMARY_NAME);
+  if (f_obj.is_err() || f_obj.unwrap().ftype != g::CRFrameObjectType::CRFileSummary) {
+    return Err(broken(std::format("no {} in the footer frame", g::CRFILESUMMARY_NAME)));
+  }
+  usize spos   = 0;
+  auto summary = g::CRFileSummary::from_bytestream(f_obj.unwrap().payload, spos);
+  if (summary.is_err()) {
+    return Err(broken(std::format("unable to decode the {}: {}", g::CRFILESUMMARY_NAME, summary.unwrap_err().reason)));
+  }
+  if (summary.unwrap().footer_len != footer_len.value()) {
+    return Err(broken(std::format("footer size in summary ({}) and trailer ({}) differ", summary.unwrap().footer_len, footer_len.value())));
+  }
+  return Ok(SummaryPos(std::make_pair(summary.unwrap(), footer_pos)));
+}
+
+//--------------------------------------------------
+
+auto g::CRReader::at_footer_() -> bool {
+  if (fileindex_ >= footer_starts_.size() || footer_starts_[fileindex_].is_none()) {
+    return false;
+  }
+  auto cursor = stream_file_.tellg();
+  if (cursor < 0) {
+    // eof, handled by the read loop
+    return false;
+  }
+  return static_cast<u64>(cursor) >= footer_starts_[fileindex_].value();
+}
+
+//--------------------------------------------------
+
 auto g::CRReader::prime_next_file_() -> void {
-  if (fileindex_ > filenames_.size() - 2) { // -2 because -1 is the last index
+  if (fileindex_ + 1 < filenames_.size()) {
     fileindex_ += 1;
     // we simply open the next file
     stream_file_ = std::ifstream(filenames_[fileindex_], std::ios::binary);   
@@ -513,6 +732,11 @@ auto g::CRReader::get_next_frame() -> g::CRFrame {
   } else {
     while (true) { // the infite loop gets broken by the 
                    // throw in prima_next_file 
+      if (at_footer_()) {
+        // the footer is not a frame, go to the next file
+        prime_next_file_();
+        return get_next_frame();
+      }
       if (stream_file_.eof()) {
         //std::cout << "ex 1" << std::endl;
         prime_next_file_();
