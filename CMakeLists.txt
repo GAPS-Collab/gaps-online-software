@@ -7,9 +7,28 @@
 #==========================================
 
 cmake_minimum_required(VERSION 3.16 FATAL_ERROR)
-project(GAPS_ONLINE_SOFTWARE VERSION 0.12 LANGUAGES C CXX)
 
-message(STATUS "Running cmake for ${CMAKE_PROJECT_NAME} softwere version ${GAPS_ONLINE_SOFTWARE_VERSION}")
+# The version is maintained in the Cargo.toml of the rust library 
+# (the first "version = " line, which is the one of [package]).
+# The project version is MAJOR.MINOR only, since install paths and 
+# find_package(GapsOnlineSoftware 0.12 EXACT) depend on it. The 
+# full version goes into the generated gondola_version.hpp
+set(GONDOLA_CARGO_TOML ${CMAKE_CURRENT_SOURCE_DIR}/gondola-core/rust/gondola-core/Cargo.toml)
+file(STRINGS ${GONDOLA_CARGO_TOML} GONDOLA_CARGO_VERSION_LINE
+     REGEX "^version *= *\"[0-9]+\\.[0-9]+\\.[0-9]+\"" LIMIT_COUNT 1)
+if(NOT GONDOLA_CARGO_VERSION_LINE MATCHES "([0-9]+)\\.([0-9]+)\\.([0-9]+)")
+  message(FATAL_ERROR "Unable to read the version from ${GONDOLA_CARGO_TOML}!")
+endif()
+set(GONDOLA_VERSION_MAJOR ${CMAKE_MATCH_1})
+set(GONDOLA_VERSION_MINOR ${CMAKE_MATCH_2})
+set(GONDOLA_VERSION_PATCH ${CMAKE_MATCH_3})
+set(GONDOLA_VERSION "${GONDOLA_VERSION_MAJOR}.${GONDOLA_VERSION_MINOR}.${GONDOLA_VERSION_PATCH}")
+
+project(GAPS_ONLINE_SOFTWARE VERSION ${GONDOLA_VERSION_MAJOR}.${GONDOLA_VERSION_MINOR} LANGUAGES C CXX)
+# re-run cmake when the version in the Cargo.toml changes
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${GONDOLA_CARGO_TOML})
+
+message(STATUS "Running cmake for ${CMAKE_PROJECT_NAME} softwere version ${GAPS_ONLINE_SOFTWARE_VERSION} (${GONDOLA_VERSION})")
 message(STATUS "-- Current release A'U LEPE (Sailfish)")
 message(STATUS "-- Building software for ${CMAKE_SYSTEM_NAME}")
 if (APPLE)
