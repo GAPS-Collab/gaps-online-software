@@ -90,10 +90,9 @@ if (BUILD_SIM)
     message(STATUS "-- Found Geant4 include dir at ${Geant4_INCLUDE_DIRS}")
     message(STATUS "-- Will build geometry-builder")
     add_definitions( -DBUILD_SIM)
-    add_subdirectory(simulation)
   else()
     message(WARNING "Can not find Geant4 C++ package, or the package does not have its gdml component compiled! Simulation part requires Geant4 with GDML!")
-    set(BUILD_SIM CACHE BOOL "Build C++ simulation code. This requires an installation of geant4" OFF FORCE) 
+    set(BUILD_SIM OFF CACHE BOOL "Build C++ simulation code. This requires an installation of geant4" FORCE) 
   endif(${Geant4_gdml_FOUND})
 endif (BUILD_SIM)
 
@@ -104,6 +103,11 @@ set(INSTALL_BINARY_DIR   "${CMAKE_INSTALL_PREFIX}/bin" CACHE PATH      "installa
 set(INSTALL_PYTHON_DIR   "${CMAKE_INSTALL_PREFIX}/python" CACHE PATH   "installation directory for python code" FORCE)
 
 add_subdirectory(gondola-core)
+
+# after gondola-core, since the simulation links against it
+if (BUILD_SIM)
+  add_subdirectory(simulation)
+endif (BUILD_SIM)
 
 if (BUILD_CXX_EXAMPLES)
   add_subdirectory(examples)

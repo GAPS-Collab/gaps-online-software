@@ -60,6 +60,7 @@ if(BUILD_SIM)
   
   target_link_libraries(${GAPSSIM_LIBRARY_SHARED}
                         PUBLIC
+                           ${GONDOLA_LIBRARY_SHARED}
                            ${SQLite3_LIBRARIES}
                            ${Geant4_LIBRARIES}
   )
