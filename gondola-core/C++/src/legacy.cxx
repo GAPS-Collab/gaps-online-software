@@ -195,7 +195,8 @@ void RemoveSpikes(double wf[NCHN][1024], unsigned int tCell, int spikes[])
 ////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////
 // Default constructor
-GAPS::Waveform::Waveform(double *data, double *time, int chnl, int flag ) {
+GAPS::Waveform::Waveform(double *data, double *time, int chnl ) {
+  //GAPS::Waveform::Waveform(double *data, double *time, int chnl, int flag ) {
 
   ch = chnl;
   runno = 4;
@@ -204,7 +205,7 @@ GAPS::Waveform::Waveform(double *data, double *time, int chnl, int flag ) {
   InitializePointers();
 
   // Initialize some variables
-  InitializeVariables(ch);
+  InitializeVariables();
 
   // Now we copy the data to internal storage
   WaveData = new double[wf_size];
@@ -229,7 +230,7 @@ GAPS::Waveform::Waveform (int size)
 {
   ch = -99; runno = -9999;
   InitializePointers();
-  InitializeVariables(0);
+  InitializeVariables();
   wf_size = size;
   WaveData = new double[wf_size];
   WaveTime = new double[wf_size];
@@ -244,7 +245,7 @@ GAPS::Waveform::Waveform (int size)
 
 void GAPS::Waveform::SetTime(std::vector<double> times)
 {
-    for (uint j=0; j<wf_size; j++)
+    for (int j=0; j<wf_size; j++)
     { WaveTime[j] = times[j];}
 }
 
@@ -252,7 +253,7 @@ void GAPS::Waveform::SetTime(std::vector<double> times)
 
 void GAPS::Waveform::SetWave(std::vector<double> wave)
 {
-    for (uint j=0; j<wf_size; j++)
+    for (int j=0; j<wf_size; j++)
     { WaveData[j] = wave[j];}
 }
 
@@ -307,7 +308,7 @@ void GAPS::Waveform::InitializePointers() {
 
 ////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////
-void GAPS::Waveform::InitializeVariables(int no_acq) {
+void GAPS::Waveform::InitializeVariables(void) {
   
   // stuff related to the peaks
   max_num_peaks   = 15;  // Some relatively small value to start so that we
@@ -333,7 +334,6 @@ void GAPS::Waveform::InitializeVariables(int no_acq) {
 
   // Here's how we initialize our variables for now
   wf_size = 1000;
-  acq_ch = ch;
 
   dc2mv  = 1.0;
   offset = 0.0;
@@ -459,7 +459,7 @@ void GAPS::Waveform::CalcPedestalDynamic(void)
   double corr_cut = 1;
   const int offset = 5;
   // 2 GS/s spe
-  double spe[20];
+  double spe[20] = { 0.0 };
   //fill_n(spe, 20, -0.05);
   // cross-correlate with normalized single photoelectron trace
   double CrossCorr[wf_size-spe_lag];

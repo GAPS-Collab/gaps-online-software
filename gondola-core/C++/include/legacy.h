@@ -59,7 +59,8 @@ class Waveform {
 
 public:
 
-  Waveform (double *data, double *time, int chnl, int flag = 0);
+  //Waveform (double *data, double *time, int chnl, int flag = 0);
+  Waveform (double *data, double *time, int chnl);
   // Constructor 'flag' is set by default unless the waveform is
   // constructed with a call to the contrary.  Thus, the default
   // behavior is to provide immediate access to pulse positions,
@@ -185,7 +186,6 @@ private:
   float   pulse_start;
 
   // Converting from FADC data to mV, charge, etc...
-  int    acq_ch;
   double dc2mv;
   double offset;
   double bin_ns;
@@ -200,7 +200,7 @@ private:
 
   // MEMBER FUNCTIONS
   void    InitializePointers();
-  void    InitializeVariables(int no_acq);
+  void    InitializeVariables(void);
   void    Message(const char *s);           // Print out messages as needed
   // Stuff related to the peaks
   void    AllocatePeaks();
