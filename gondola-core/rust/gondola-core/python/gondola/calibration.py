@@ -99,10 +99,9 @@ def apply_energy_calibration_tof(edep, cc, temperature_paddle):
     mpv_reference  = t_avg*slope + y_int
     # temperature calibration formula:
     edep_corrected = edep*(mpv_reference/mpv_predicted)
-    # this coefficient of 1.22 is obtained by simulation 
-    # there is a difference if either the total energy 
-    # deposition is used or dE/dx
-    coefficient    = 1.22/cc["coefficient"]
+    # paddle normalisation: multiply by Grace's normalization_coeff,
+    # This was 1.22/cc["coefficient"], which divides by the coefficient. This was nor consistant with graces code
+    coefficient    = cc["coefficient"]
     return edep_corrected*coefficient
 
 

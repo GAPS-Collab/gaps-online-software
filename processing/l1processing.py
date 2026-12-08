@@ -106,17 +106,6 @@ def sat_corrected_peaks(h):
             peaks[i] = float(SAT_CORRECTOR.predict(ob)[0])
     return peaks
 
-def grace_energy_calibration(edep, cc, temperature_paddle):
-    # LOCAL: Grace's apply_constants.py (GAPS-Collab/analysis grace/python/edeps/final): temperature correction, then
-    # x normalization_coeff. Replaces go.calibration.apply_energy_calibration_tof, which multiplies by 1.22/coefficient
-    # and so inverts the inter-paddle normalisation (kept unchanged in gondola: fixing it there needs a gondola rebuild).
-    # CAVEAT: Grace fitted normalization_coeff on the official v26.08 energy edep_att_birk (end-normalised attenuation,
-    # the pre-5652fdcb036 Birks bug), ~1.9x the h.edep used here: on h.edep the paddles equalise (~4 % MIP spread) but the
-    # vertical MIP lands at ~0.62 MeV instead of 1.22 until the coefficients are refit on h.edep.
-    mpv_predicted = temperature_paddle*cc["slope"] + cc["y_intercept"]
-    mpv_reference = cc["T_avg"]*cc["slope"] + cc["y_intercept"]
-    return edep*(mpv_reference/mpv_predicted)*cc["coefficient"]
-
 #def get_refined_edep(paddle_num, edep, cc, temperature_paddle):
 #    """
 #    Fix the temperature dependent gain by 
@@ -201,7 +190,7 @@ def rust_to_cxx_bridge(event, tof_paddles, cc = None, all_paddle_temps = None):
                 pass # no temperature information -> keep the energy from 1)/2)
             else:
                 temp = (temp[0] + temp[1]) / 2
-                edep = grace_energy_calibration(edep, cc[h.paddle_id], temp) # LOCAL: was go.calibration.apply_energy_calibration_tof (1.22/coefficient bug)
+                edep = go.calibration.apply_energy_calibration_tof(edep, cc[h.paddle_id], temp)
         h_cxx.edep_corrected = edep
         cxx_hits.append(h_cxx)
     cxx_tof_event.hits = cxx_hits 
@@ -277,8 +266,7 @@ if __name__ == '__main__':
         # Grace's energy corrections
         ## the calibration constants are stored in a .csv file: 
         calibration_constants = {}
-        with open("/home/gaps/software/birks_paddle_calibrations.csv", newline="") as f: # LOCAL: was /home/gtytus/analysis/grace/python/edeps/final/paddle_calibrations.csv (GAPS-Collab/analysis grace/python/edeps/final/birks_law/birks_paddle_calibrations.csv)
-            reader = csv.DictReader(f)
+        with open("birks_paddle_calibrations_hedep.csv", newline="") as f: # changed this. This should be included in GOS so we dont have local paths hanging around           reader = csv.DictReader(f)
             for row in reader:
                 paddle = int(row["paddle"])
                 

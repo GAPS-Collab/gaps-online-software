@@ -24,7 +24,7 @@ V2_FEATURES = ["ob_tot725_A", "ob_rs550_A (NaN->0)", "ob_tot550_A", "ob_rs725_A 
 # training maximum of the end-A TOTs [ns] per version (frozen training , train_v2.prep); above it the linear leaves
 # extrapolate with nothing to check them against (v2_input_domain.py: 3.4 %of flight saturated ends)
 TOT_MAX = {"v2": {"ob_tot725_A": 56.28125, "ob_tot550_A": 61.125}}
-
+ 
 
 def features(h, names=FEATURES):
     return np.column_stack([TRANSFORMS[f][1](np.asarray(h[TRANSFORMS[f][0]], float)) for f in names])
@@ -50,3 +50,4 @@ class SatCorrector:
         #True where both end-A TOTs are within the training maximum of this version." 
         mx = TOT_MAX[self.path.parent.name]
         return np.all([np.asarray(h[TRANSFORMS[f][0]], float) <= m for f, m in mx.items()], axis=0)
+        
