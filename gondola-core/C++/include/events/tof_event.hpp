@@ -69,7 +69,13 @@ namespace gondola {
     /// A container holding the individual events from all RBs with 
     /// triggers in this event  
     Vec<RBEvent>      rb_events = {};
+    /// All hits of the event. This is the only place where
+    /// hits are kept once an event is complete, the RBEvents
+    /// only keep their waveforms (see move_hits)
     Vec<TofHit>       hits      = {};
+    /// Set by normalize_hit_times, further calls do nothing.
+    /// Not serialized.
+    bool              hit_times_normalized = false;
 
     TofEvent();
   
@@ -92,6 +98,7 @@ namespace gondola {
     /// This packet type was formerly known as TofEvent
     ///
     /// This will produce an event with rbevents & hits.
+    /// The hits are moved out of the rbevents (see move_hits).
     static auto from_bytestream_alt(const Vec<u8> &bytestream, u64 &pos)
       -> r::Result<TofEvent, IOError>;
   
@@ -111,25 +118,48 @@ namespace gondola {
 
     auto to_bytestream() const -> Vec<u8>;
 
-    #ifdef BUILD_CXX_DB
     /// set a TofPaddle, that is enrich every tofhit with information
     /// about the corresponding paddle
     auto set_paddlemap(const TofPaddleMap&) -> void;
-    #endif
     
     /// Ensure compatibility with older data, which 
     /// contained a different type of TofEvent
     static auto decode_depr_tofevent_size_header(u32 mask) -> std::tuple<usize,usize>; 
       
     static auto get_n_rbevents(u32 mask) -> u32;
-    /// Get all hits from all rb_events
+    /// Get all hits of the event. Hits which have not been 
+    /// moved out of the rb_events yet (see move_hits) are
+    /// included as well.
     auto get_hits() const -> Vec<TofHit>;
-    #ifdef BUILD_CXX_DB
-    /// normalize all the hit times, taking the global ch9 
-    /// phase into account
+
+    /// Move hits out of RBEvents and into the general 
+    /// hit vector (appended to hits).
+    ///
+    /// This should be done once an event is complete.
+    /// The RBEvents keep the associated waveforms, but 
+    /// the hits all move into a single vector
+    auto move_hits() -> void;
+
+    /// Remove any RBEvents from the event. 
+    ///
+    /// This will move the hits out of the 
+    /// RBEvents and put them in the hit vector.
+    auto strip_rbevents() -> void;
+    /// Apply all event-wide corrections to the hit times: cable
+    /// delays, the global ch9 phase and the paddle timing offsets.
+    /// After that, the hits are sorted by event_t0, and the first 
+    /// hit is set to 0. Needs set_paddlemap first.
+    ///
+    /// This is only done once per event (see 
+    /// hit_times_normalized), further calls do nothing.
+    /// Same as normalize_hit_times in the rust library.
+    ///
+    /// # Arguments
+    ///
+    ///   * offsets : paddle id -> timing offset (ns), paddles
+    ///               without an entry get 0
     auto normalize_hit_times(const TofPaddleTimingConstantMap &offsets) -> void;
     auto get_trigger_pids(const gondola::DsiJChnPaddleIdMap& lgmap) const -> Vec<u8>;
-    #endif 
 
     /// Check if th eassociated RBEvents have any of their
     /// mangling stati set

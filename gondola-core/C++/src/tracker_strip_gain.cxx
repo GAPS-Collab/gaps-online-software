@@ -1,4 +1,3 @@
-#ifdef BUILD_CXX_DB
 
 #include <format>
 #include "spdlog/spdlog.h"
@@ -59,4 +58,3 @@ namespace gondola {
   }
 }
 
-#endif

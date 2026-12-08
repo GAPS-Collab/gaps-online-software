@@ -105,7 +105,6 @@ namespace gondola {
     /// but has to be added after the fact
     void set_paddle_len(f32 paddle_len);
   
-    #if BUILD_CXX_DB
     auto set_paddle(const TofPaddle& paddle) -> void;
     auto get_phase_delay() const -> f32;
     auto get_cable_delay() const -> f32;
@@ -121,7 +120,6 @@ namespace gondola {
     auto get_edep_linear()       const -> f32;
     /// linear in the peaks, without the attenuation correction
     auto get_edep_linear_noatt() const -> f32;
-    #endif
   
     static auto from_bytestream(const Vec<u8> &bytestream, u64 &pos)
       -> r::Result<TofHit,IOError>;

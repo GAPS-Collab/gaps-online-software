@@ -33,6 +33,10 @@ class RunMeta(TOMLDataclass):
     runtime_h       : float = 0
     n_events        : int   = 0
     avg_rate        : float = 0
+    # the number of track triggers in the file 
+    n_track_trgs    : int   = 0 
+    # the number of gaps triggers in the file
+    n_gaps_trgs     : int   = 0
 
     def __repr__(self) -> str: 
         repr = '<RunMeta:' 
@@ -45,8 +49,8 @@ class RunMeta(TOMLDataclass):
         repr += f"\n  Start/Stop Event ID  : {self.start_event_id} / {self.stop_event_id}"
         repr += f"\n    -> NEvents {self.n_events}" 
         repr += f"\n    -> Missing {self.missing_evids}"
-        #repr += f"\n    -> Events with missing TOF packet"
-        #repr += f"\n         {self.missing_tofpack}"
+        repr += f"\n  Triggers:"
+        repr += f"\n    -> Tracks  {self.n_track_trgs}" 
+        repr += f"\n    -> GAPS    {self.n_gaps_trgs}"
         repr += f"\n  Average rate         : {float(self.avg_rate):.2}>"
         return repr        
-

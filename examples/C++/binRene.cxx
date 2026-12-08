@@ -1,8 +1,6 @@
 /*
  * Binary to illustrate how to read GAPS L0 file with the
  * caraspace library.
- * To use this example, the code has to be build with
- * BUILD_CARASPACE=ON
  * 
  * March 2025, gaps-online-sw V0.10
  * The API will not be stable until V1.0 and is thus 

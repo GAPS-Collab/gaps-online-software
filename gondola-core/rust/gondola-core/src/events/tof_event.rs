@@ -251,17 +251,15 @@ impl TofEvent {
   }
 
   /// Move hits out of RBEvents and in the general 
-  /// hitvector. 
+  /// hitvector (appended to hits). 
   ///
   /// This should be done once an event is complete.
   /// The RBEvents keep the associated waveforms, but 
   /// the hits all move into a single vector
   pub fn move_hits(&mut self) {
-    let mut all_hits = Vec::<TofHit>::with_capacity(5);
     for rbev in &mut self.rb_events {
-       all_hits.append(&mut rbev.hits);
+       self.hits.append(&mut rbev.hits);
     }
-    self.hits = all_hits;
   }
 
   /// Remove any RBEvents from the event. 
@@ -269,9 +267,7 @@ impl TofEvent {
   /// This will move the hits out of the 
   /// RBEvents and put them in the hit vector.
   pub fn strip_rbevents(&mut self) {
-    if self.hits.len() == 0 {
-      self.move_hits();
-    }
+    self.move_hits();
     self.rb_events.clear();
   }
 
@@ -1191,6 +1187,12 @@ impl Serialization for TofEvent {
           event.rb_events.push(RBEvent::from_bytestream(stream, pos)?);
         }
       }
+      // liftof moves the hits out of the RBEvents before writing 
+      // the event. If it did not, do it here, so that all hits 
+      // are in the hit vector
+      if event.hits.len() == 0 {
+        event.move_hits();
+      }
     }
 
     let tail = parse_u16(stream, pos);
@@ -1267,14 +1269,8 @@ impl Serialization for TofEvent {
     }
     //println!("{}",te);
     
-    // FIXME - this is slow, use Arc<> instead. However, then make 
-    // sure to copy them in case we get rid of the rb evvnts 
-    // (or does Arc take care of it) 
-    for rbev in &te.rb_events {
-      for h in &rbev.hits {
-        te.hits.push(*h);
-      }
-    }
+    // in the old format, the hits are only in the RBEvents
+    te.move_hits();
     let tail = parse_u16(stream, pos);
     if tail != Self::TAIL {
       error!("Decoding of TAIL failed! Got {} instead!", tail);
@@ -2066,7 +2062,9 @@ fn tofevent_move_hits() {
     assert_eq!(rb.hits.len(),0);
   }
   assert_eq!(n_hits_exp, event.hits.len());
-
+  // a second call must not lose the hits
+  event.move_hits();
+  assert_eq!(n_hits_exp, event.hits.len());
 }
 
 #[test]

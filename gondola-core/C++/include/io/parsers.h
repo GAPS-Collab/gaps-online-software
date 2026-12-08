@@ -25,6 +25,10 @@ namespace gondola {
   /// f32::to_le_bytes
   auto to_le_bytes(f32 number) -> Vec<u8>;
   
+  /// Reverse-parse a f64 a la rust's built in 
+  /// f64::to_le_bytes
+  auto to_le_bytes(f64 number) -> Vec<u8>;
+  
   /// Reverse-parse a i32 a la rust's built in 
   /// f32::to_le_bytes
   auto to_le_bytes(i32 number) -> Vec<u8>;

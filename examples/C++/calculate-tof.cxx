@@ -2,8 +2,6 @@
  * Example to illustrate how to read L0 binary files,
  * get TofPackets and calculate the time-of-flight 
  * for an example paddle combination
- * To use this example, the code has to be build with
- * BUILD_CARASPACE=ON and BUILD_CXXDB
  * 
  * March 2025, gaps-online-sw V0.10
  * The API will not be stable until V1.0 and is thus 

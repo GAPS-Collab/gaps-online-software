@@ -48,6 +48,7 @@ pub trait Serialization {
       panic!("Self::verify_fixed can be only used for structs with a fixed size! In case you are convinced, that your struct has indeed a fixed size, please implement trait Serialization::SIZE with the serialized size in bytes including 4 bytes for header and footer!");
     }
     if stream.len() < Self::SIZE {
+      debug!("Excpected {} bytes, but getting only {}", Self::SIZE, stream.len());
       return Err(SerializationError::StreamTooShort);
     }
     let head_pos = seek_marker(stream, Self::HEAD, *pos)?; 

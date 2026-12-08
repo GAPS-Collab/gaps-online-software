@@ -10,6 +10,9 @@
 #include <array>
 #include <sstream>
 #include <numbers>
+#include <algorithm>
+#include <bit>
+#include <iterator>
 
 #include "events.h"
 #include "io/parsers.h"
@@ -523,37 +526,56 @@ auto g::TofEvent::get_n_rbevents(u32 mask) -> u32 {
 
 /**********************************************************/
 
-#ifdef BUILD_CXX_DB
+/// IEEE 754 totalOrder, the same as f32::total_cmp in rust:
+/// -NaN < -inf < ... < -0 < +0 < ... < +inf < +NaN
+static auto total_cmp_less(f32 a, f32 b) -> bool {
+  auto key = [](f32 x) -> i32 {
+    i32 bits = std::bit_cast<i32>(x);
+    return bits ^ (i32)((u32)(bits >> 31) >> 1);
+  };
+  return key(a) < key(b);
+}
+
 auto g::TofEvent::normalize_hit_times(const g::TofPaddleTimingConstantMap &offsets) -> void {
-  if (rb_events.size() == 0) {
+  if (hits.size() == 0) {
+    return;
+  }
+  if (hit_times_normalized) {
     return;
   }
   auto PI = std::numbers::pi_v<f32>;
-  bool first_phase = false;
-  f32 phase0 = 0;
-  for (auto &rbev : rb_events) {
-    for (auto &h : rbev.hits) {
-      if (!first_phase) {
-        phase0 = h.phase;
-        first_phase = true;
-      }
-      auto t0 = h.get_t0_relative() + h.get_cable_delay();
-      auto phase_diff = h.phase - phase0;
-      while (phase_diff < - PI/2.0) {
-        phase_diff += 2.0*PI;
-      }
-      while (phase_diff > PI/2.0) {
-        phase_diff -= 2.0*PI;
-      }
-      auto t_shift = 50.0*phase_diff/(2.0*PI);
-      h.event_t0 = t0 + t_shift;
-      // paddles without a timing offset get 0
-      auto offset = offsets.find(h.paddle_id);
-      if (offset != offsets.end()) {
-        h.event_t0 -= offset->second;
-      }
+  f32 phase0 = hits[0].phase;
+  // add the corrections here 
+  // 1) cable delays 
+  // 2) phase
+  // 3) timing offsets (paddles without a timing offset get 0)
+  for (auto &h : hits) {
+    f32 t0 = h.get_t0_relative() + h.get_cable_delay();
+    f32 phase_diff = h.phase - phase0;
+    while (phase_diff < - PI/2.0f) {
+      phase_diff += 2.0f*PI;
     }
+    while (phase_diff > PI/2.0f) {
+      phase_diff -= 2.0f*PI;
+    }
+    f32 t_shift = 50.0f*phase_diff/(2.0f*PI);
+    f32 offset  = 0;
+    auto it     = offsets.find(h.paddle_id);
+    if (it != offsets.end()) {
+      offset = it->second;
+    }
+    h.event_t0 = t0 + t_shift - offset;
   }
+  // sort by time and start the first hit at 0. Stable, as
+  // sort_by in rust
+  std::stable_sort(hits.begin(), hits.end(), [](const TofHit &a, const TofHit &b) {
+    return total_cmp_less(a.event_t0, b.event_t0);
+  });
+  f32 t0_first_hit = hits[0].event_t0;
+  for (auto &h : hits) {
+    h.event_t0 -= t0_first_hit;
+  }
+  hit_times_normalized = true;
 }
 
 //------------------------------------------------------------------------
@@ -601,7 +623,6 @@ auto g::TofEvent::get_trigger_pids(const gondola::DsiJChnPaddleIdMap& lgmap) con
   }
   return trigger_pids;
 }
-#endif
 
 /**********************************************************/
 
@@ -758,15 +779,17 @@ g::TofEvent::TofEvent() {
 
 /**********************************************************/
 
-#ifdef BUILD_CXX_DB
 auto g::TofEvent::set_paddlemap(const g::TofPaddleMap& paddlemap) -> void {
+  for (auto &h : hits) {
+    h.set_paddle(paddlemap.at(h.paddle_id));
+  }
+  // hits which have not been moved out of the rb_events yet
   for (auto &ev : rb_events) {
     for (auto &h : ev.hits) {
       h.set_paddle(paddlemap.at(h.paddle_id));
     }
   }
 };
-#endif
 
   
 /**********************************************************/
@@ -862,6 +885,12 @@ auto g::TofEvent::from_bytestream(const Vec<u8> &stream, u64 &pos)
       event.rb_events.push_back(RBEvent::from_bytestream(stream, pos));
       n_rb_events -= 1;
     }
+    // liftof moves the hits out of the RBEvents before writing 
+    // the event. If it did not, do it here, so that all hits 
+    // are in the hit vector
+    if (event.hits.size() == 0) {
+      event.move_hits();
+    }
   }
   //std::cout << event.to_string() << std::endl;
   u16 tail = g::parse_u16(stream, pos);
@@ -940,16 +969,8 @@ auto g::TofEvent::from_bytestream_alt(const Vec<u8> &stream, u64 &pos)
     //  te.rb_events.push_back(next_rb_event_res.unwrap());
     //}
   }
-  // this is a little bit iffy. We are copying the events. This 
-  // tecnically would be better as a pointer, however, there is 
-  // a catch. In case of (ex) TofEventSummary, this would indeed 
-  // be hits, not a pointer to hits. Currently, the sacrifice to 
-  // have them both the same, seems to be this.
-  for (auto const &rbev : te.rb_events) {
-    for (auto const &h : rbev.hits) {
-      te.hits.push_back(h);
-    }
-  }
+  // in the old format, the hits are only in the RBEvents
+  te.move_hits();
   u16 tail = g::parse_u16(stream, pos);
   if (tail != TofEvent::TAIL) {
     auto message = std::format("Decoding of TAIL failed! Got {} instead!", tail);
@@ -1298,13 +1319,29 @@ bool g::TofEvent::passed_consistency_check() {
 /*************************************/
 
 auto g::TofEvent::get_hits() const -> Vec<g::TofHit> {
-  Vec<g::TofHit> hits;
-  for (auto &rb : rb_events) {
-    for (auto &h : rb.hits) {
-      hits.push_back(h);
-    }
+  Vec<g::TofHit> all_hits = hits;
+  for (auto const &rb : rb_events) {
+    all_hits.insert(all_hits.end(), rb.hits.begin(), rb.hits.end());
   }
-  return hits;
+  return all_hits;
+}
+
+/*************************************/
+
+auto g::TofEvent::move_hits() -> void {
+  for (auto &rb : rb_events) {
+    hits.insert(hits.end(),
+                std::make_move_iterator(rb.hits.begin()),
+                std::make_move_iterator(rb.hits.end()));
+    rb.hits.clear();
+  }
+}
+
+/*************************************/
+
+auto g::TofEvent::strip_rbevents() -> void {
+  move_hits();
+  rb_events.clear();
 }
 
 /*************************************/

@@ -10,7 +10,7 @@ import shutil
 
 
 # check gondola version
-GON_VERSION_REQUIRED = '0.12.36' 
+GON_VERSION_REQUIRED = '0.12.37' 
 if not go.version_at_least(GON_VERSION_REQUIRED):
     print(f'ERROR - got version {go.get_version()} but need version {GON_VERSION_REQUIRED}')
     raise ImportError("gondola needs to be at least version {GON_VERSION_REQUIRED}!")

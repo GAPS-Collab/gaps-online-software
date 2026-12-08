@@ -20,7 +20,6 @@ void g::TofHit::set_paddle_len(f32 length) {
 
 //-----------------------------------
 
-#ifdef BUILD_CXXDB
 auto g::TofHit::set_paddle(const g::TofPaddle& paddle) -> void {
   paddle_len    = paddle.length;
   coax_cbl_time = paddle.coax_cable_time; 
@@ -54,7 +53,6 @@ auto g::TofHit::get_cable_delay() const -> f32 {
 auto g::TofHit::get_t0()          const -> f32 {
   return get_t0_relative() + get_cable_delay() + get_phase_delay();
 }
-#endif
 
 //-----------------------------------
 
@@ -188,7 +186,6 @@ auto g::TofHit::get_edep_noatt() const -> f32 {
 
 //-----------------------------------
 
-#ifdef BUILD_CXXDB
 /// linear in the peaks, with Elena's attenuation correction
 /// (normalised at the paddle end, vertical muon peak at 0.97 MeV).
 /// Not the model of the simulation.
@@ -221,7 +218,6 @@ auto g::TofHit::get_edep() const -> f32 {
   f32 v = (get_peak_a()/att_a + get_peak_b()/att_b) / 2.0;
   return 1000.0 * v / (35260.0 - 21.0 * v);
 }
-#endif
 
 //-----------------------------------
 
@@ -342,9 +338,7 @@ auto g::TofHit::to_string() const -> std::string {
   repr += std::format("\n  >> Hi Slope   A | B  : {:.2f} {:.2f}",get_tot_slp_high_a(), get_tot_slp_high_b());  
   // -------------------
   
-  #ifdef BUILD_CXXDB
   repr += "\n  >> t0            : "     + std::to_string(get_t0()       );
-  #endif
   repr += ">";
   return repr;
 }

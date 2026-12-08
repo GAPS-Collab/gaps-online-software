@@ -7,9 +7,28 @@
 #==========================================
 
 cmake_minimum_required(VERSION 3.16 FATAL_ERROR)
-project(GAPS_ONLINE_SOFTWARE VERSION 0.12 LANGUAGES C CXX)
 
-message(STATUS "Running cmake for ${CMAKE_PROJECT_NAME} softwere version ${GAPS_ONLINE_SOFTWARE_VERSION}")
+# The version is maintained in the Cargo.toml of the rust library 
+# (the first "version = " line, which is the one of [package]).
+# The project version is MAJOR.MINOR only, since install paths and 
+# find_package(GapsOnlineSoftware 0.12 EXACT) depend on it. The 
+# full version goes into the generated gondola_version.hpp
+set(GONDOLA_CARGO_TOML ${CMAKE_CURRENT_SOURCE_DIR}/gondola-core/rust/gondola-core/Cargo.toml)
+file(STRINGS ${GONDOLA_CARGO_TOML} GONDOLA_CARGO_VERSION_LINE
+     REGEX "^version *= *\"[0-9]+\\.[0-9]+\\.[0-9]+\"" LIMIT_COUNT 1)
+if(NOT GONDOLA_CARGO_VERSION_LINE MATCHES "([0-9]+)\\.([0-9]+)\\.([0-9]+)")
+  message(FATAL_ERROR "Unable to read the version from ${GONDOLA_CARGO_TOML}!")
+endif()
+set(GONDOLA_VERSION_MAJOR ${CMAKE_MATCH_1})
+set(GONDOLA_VERSION_MINOR ${CMAKE_MATCH_2})
+set(GONDOLA_VERSION_PATCH ${CMAKE_MATCH_3})
+set(GONDOLA_VERSION "${GONDOLA_VERSION_MAJOR}.${GONDOLA_VERSION_MINOR}.${GONDOLA_VERSION_PATCH}")
+
+project(GAPS_ONLINE_SOFTWARE VERSION ${GONDOLA_VERSION_MAJOR}.${GONDOLA_VERSION_MINOR} LANGUAGES C CXX)
+# re-run cmake when the version in the Cargo.toml changes
+set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${GONDOLA_CARGO_TOML})
+
+message(STATUS "Running cmake for ${CMAKE_PROJECT_NAME} softwere version ${GAPS_ONLINE_SOFTWARE_VERSION} (${GONDOLA_VERSION})")
 message(STATUS "-- Current release A'U LEPE (Sailfish)")
 message(STATUS "-- Building software for ${CMAKE_SYSTEM_NAME}")
 if (APPLE)
@@ -47,7 +66,6 @@ endif()
 message(STATUS "Installing into ${CMAKE_INSTALL_PREFIX}")
 option(BUILD_CXX_BINDINGS "build C++ implementation of gondola-core" ON)
 option(BUILD_CXX_STATIC_LIB "build C++ implementation of gondola-core (static library - this is ONLY used for the gondola_cxx pybindings! and usually should be OFF)" OFF)
-option(BUILD_CXX_DB "Build C++ bindings with SQLITE3 to access GAPS DB. Requires SQlite3 installed" ON) 
 option(BUILD_CXX_EXAMPLES "build C++ examples to illustrate usage of the GondolaCore C++ library" OFF)
 option(BUILD_CXX_PERSONAL_ANALYSIS_CODE "builds personal analysis code in the analysis/ directory. This includes e.g. Jeff's TOF code. This might require the (CERN) ROOT library, so BUILD_CXX_WITH_ROOT needs to be switched on" OFF)
 # ROOT can be optionally used for the C++ bindings. This will allow to build the 
@@ -75,19 +93,11 @@ if(BUILD_CXX_WITH_ROOT)
   endif(ROOT_FOUND)
 endif(BUILD_CXX_WITH_ROOT)
 
-# check sqlite3 availability which is needed 
-# for C++ database support
-if(BUILD_CXX_DB)
-  find_package(SQLite3 REQUIRED)
-    if(SQLite3_FOUND)
-      message(STATUS "-- Found SQLite3 libary")
-      message(STATUS "-- -- Will use sqlite library ${SQLite3_LIBRARIES}")
-      add_definitions( -DBUILD_CXXDB)
-    else()
-      message(WARNING "Can not find sqlite3 installation! Disabling DB feature for C++ library")
-      set(BUILD_CXX_DB CACHE "Build C++ bindings with SQLITE3 to access GAPS DB. Requires SQlite3 installed" OFF FORCE) 
-  endif()
-endif()
+# sqlite3 is needed for the GAPS DB, which the C++ library
+# always uses
+find_package(SQLite3 REQUIRED)
+message(STATUS "-- Found SQLite3 libary")
+message(STATUS "-- -- Will use sqlite library ${SQLite3_LIBRARIES}")
 if (BUILD_SIM)
   find_package(Geant4 11 COMPONENTS gdml)
   if(${Geant4_gdml_FOUND})
@@ -99,10 +109,9 @@ if (BUILD_SIM)
     message(STATUS "-- Found Geant4 include dir at ${Geant4_INCLUDE_DIRS}")
     message(STATUS "-- Will build geometry-builder")
     add_definitions( -DBUILD_SIM)
-    add_subdirectory(simulation)
   else()
     message(WARNING "Can not find Geant4 C++ package, or the package does not have its gdml component compiled! Simulation part requires Geant4 with GDML!")
-    set(BUILD_SIM CACHE BOOL "Build C++ simulation code. This requires an installation of geant4" OFF FORCE) 
+    set(BUILD_SIM OFF CACHE BOOL "Build C++ simulation code. This requires an installation of geant4" FORCE) 
   endif(${Geant4_gdml_FOUND})
 endif (BUILD_SIM)
 
@@ -113,6 +122,11 @@ set(INSTALL_BINARY_DIR   "${CMAKE_INSTALL_PREFIX}/bin" CACHE PATH      "installa
 set(INSTALL_PYTHON_DIR   "${CMAKE_INSTALL_PREFIX}/python" CACHE PATH   "installation directory for python code" FORCE)
 
 add_subdirectory(gondola-core)
+
+# after gondola-core, since the simulation links against it
+if (BUILD_SIM)
+  add_subdirectory(simulation)
+endif (BUILD_SIM)
 
 if (BUILD_CXX_EXAMPLES)
   add_subdirectory(examples)

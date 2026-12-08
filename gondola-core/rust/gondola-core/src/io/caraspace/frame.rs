@@ -844,6 +844,56 @@ impl CRFrame {
   fn get_tracker_hitseries_py(&self, name : Option<String>) -> Vec<TrackerHit> {
     self.get_tracker_hitseries(TrackerHitSource::TrackerPacket, name).unwrap()
   }
+  
+  /// Add a CRFrameHeader to this frame (stored under "header"). 
+  /// An existing header is replaced.
+  #[pyo3(name="put_header")]
+  fn put_header_py(&mut self, header : CRFrameHeader) {
+    self.put_header(header);
+  }
+
+  /// Add a data source to the CRFrameHeader of this frame. 
+  /// Use this when adding packets of a new data source.
+  #[pyo3(name="add_datasource")]
+  fn add_datasource_py(&mut self, source : GapsDataSource) -> PyResult<()> {
+    match self.add_datasource(source) {
+      Ok(_)    => Ok(()),
+      Err(err) => Err(PyKeyError::new_err(format!("Can not add data source {}! {}", source, err)))
+    }
+  }
+
+  /// The CRFrameHeader of this frame, None if it does not have one
+  #[getter]
+  #[pyo3(name="header")]
+  fn get_header_py(&self) -> Option<CRFrameHeader> {
+    self.get_header()
+  }
+
+  /// True if this frame only contains a CRFrameHeader 
+  /// (an event which is missing in the data)
+  #[getter]
+  #[pyo3(name="is_empty_event")]
+  fn is_empty_event_py(&self) -> bool {
+    self.is_empty_event()
+  }
+
+  /// The GPS time of this frame. It is not stored in 
+  /// the frame itself, but used by the CRWriter for 
+  /// the file summary
+  #[getter]
+  fn get_gpstime(&self) -> Option<f64> {
+    self.gpstime
+  }
+
+  #[setter]
+  fn set_gpstime(&mut self, gpstime : Option<f64>) {
+    self.gpstime = gpstime;
+  }
+
+  #[pyo3(name = "clone")]
+  fn clone_py(&self) -> CRFrame {
+    self.clone()
+  }
 
 }
 
@@ -869,61 +919,70 @@ fn serialize_deserialize_crframe() {
     assert_eq!(test.bytestorage, frame.bytestorage);
     assert_eq!(test.get::<CRFrameHeader>("header").unwrap(), frame.get::<CRFrameHeader>("header").unwrap());
   }
-  
-  #[test]
-  fn crframe_put_header_replaces() {
-    let mut frame = CRFrame::new();
-    frame.put(TofPacket::new(), "TofPacket");
-    frame.put_header(header_for(1));
-    let size = frame.bytestorage.len();
-    frame.put_header(header_for(2));
-    // the old header is gone, not only hidden
-    assert_eq!(frame.bytestorage.len(), size);
-    assert_eq!(frame.index.len(), 2);
-    assert_eq!(frame.get_header().unwrap().event_id, 2);
-    // the other objects are unchanged
-    assert_eq!(frame.get::<TofPacket>("TofPacket").unwrap(), TofPacket::new());
-  }
+} 
 
-  #[test]
-  fn crframe_add_datasource() {
-    // an empty frame, which gets data later on
-    let mut frame = CRFrame::new();
-    frame.put_header(header_for(7));
-    assert!(frame.is_empty_event());
-    frame.put(TofPacket::new(), "TofPacket");
-    frame.add_datasource(GapsDataSource::TOFCPU).unwrap();
-    frame.add_datasource(GapsDataSource::TOFCPU).unwrap();
-    assert!(!frame.is_empty_event());
-    let header = frame.get_header().unwrap();
-    assert_eq!(header.event_id, 7);
-    assert_eq!(header.data_sources, vec![GapsDataSource::TOFCPU]);
-    // without header, there is nothing to add to
-    let mut no_header = CRFrame::new();
-    assert!(no_header.add_datasource(GapsDataSource::GCU).is_err());
-    assert!(!no_header.has(CRFRAMEHEADER_NAME));
-  }
-
-  #[test]
-  fn crframe_delete_keeps_everything_else() {
-    let mut frame       = CRFrame::new();
-    frame.put(TofPacket::new(), "TofPacket");
-    frame.put_header(header_for(3));
-    frame.timestamp        = Some(12.5);
-    frame.gpstime          = Some(30.5);
-    frame.do_trk_calib     = true;
-    frame.subtract_trk_cmn = true;
-    let new_frame = frame.delete("TofPacket").unwrap();
-    assert!(!new_frame.has("TofPacket"));
-    assert_eq!(new_frame.get_header().unwrap().event_id, 3);
-    assert_eq!((new_frame.timestamp, new_frame.gpstime), (Some(12.5), Some(30.5)));
-    assert!(new_frame.do_trk_calib && new_frame.subtract_trk_cmn);
-    assert!(Arc::ptr_eq(&new_frame.trk_masks, &frame.trk_masks));
-    assert!(Arc::ptr_eq(&new_frame.trk_ped,   &frame.trk_ped));
-    assert!(Arc::ptr_eq(&new_frame.trk_tf,    &frame.trk_tf));
-    assert!(Arc::ptr_eq(&new_frame.trk_cmn,   &frame.trk_cmn));
-    // the original frame is unchanged
-    assert!(frame.has("TofPacket"));
-    assert!(frame.delete("NotThere").is_err());
-  }
+// A little helper for the tests
+fn header_for(evid : u32) -> CRFrameHeader {
+  let mut h  = CRFrameHeader::new();
+  h.event_id = evid;
+  h
 }
+
+#[test]
+fn crframe_put_header_replaces() {
+  let mut frame = CRFrame::new();
+  frame.put(TofPacket::new(), "TofPacket");
+  frame.put_header(header_for(1));
+  let size = frame.bytestorage.len();
+  frame.put_header(header_for(2));
+  // the old header is gone, not only hidden
+  assert_eq!(frame.bytestorage.len(), size);
+  assert_eq!(frame.index.len(), 2);
+  assert_eq!(frame.get_header().unwrap().event_id, 2);
+  // the other objects are unchanged
+  assert_eq!(frame.get::<TofPacket>("TofPacket").unwrap(), TofPacket::new());
+}
+
+#[test]
+fn crframe_add_datasource() {
+  // an empty frame, which gets data later on
+  let mut frame = CRFrame::new();
+  frame.put_header(header_for(7));
+  assert!(frame.is_empty_event());
+  frame.put(TofPacket::new(), "TofPacket");
+  frame.add_datasource(GapsDataSource::TOFCPU).unwrap();
+  frame.add_datasource(GapsDataSource::TOFCPU).unwrap();
+  assert!(!frame.is_empty_event());
+  let header = frame.get_header().unwrap();
+  assert_eq!(header.event_id, 7);
+  assert_eq!(header.data_sources, vec![GapsDataSource::TOFCPU]);
+  // without header, there is nothing to add to
+  let mut no_header = CRFrame::new();
+  assert!(no_header.add_datasource(GapsDataSource::GCU).is_err());
+  assert!(!no_header.has(CRFRAMEHEADER_NAME));
+}
+
+#[test]
+fn crframe_delete_keeps_everything_else() {
+  let mut frame       = CRFrame::new();
+  frame.put(TofPacket::new(), "TofPacket");
+  frame.put_header(header_for(3));
+  frame.timestamp        = Some(12.5);
+  frame.gpstime          = Some(30.5);
+  frame.do_trk_calib     = true;
+  frame.subtract_trk_cmn = true;
+  let new_frame = frame.delete("TofPacket").unwrap();
+  assert!(!new_frame.has("TofPacket"));
+  assert_eq!(new_frame.get_header().unwrap().event_id, 3);
+  assert_eq!((new_frame.timestamp, new_frame.gpstime), (Some(12.5), Some(30.5)));
+  assert!(new_frame.do_trk_calib && new_frame.subtract_trk_cmn);
+  assert!(Arc::ptr_eq(&new_frame.trk_masks, &frame.trk_masks));
+  assert!(Arc::ptr_eq(&new_frame.trk_ped,   &frame.trk_ped));
+  assert!(Arc::ptr_eq(&new_frame.trk_tf,    &frame.trk_tf));
+  assert!(Arc::ptr_eq(&new_frame.trk_cmn,   &frame.trk_cmn));
+  // the original frame is unchanged
+  assert!(frame.has("TofPacket"));
+  assert!(frame.delete("NotThere").is_err());
+}
+
+

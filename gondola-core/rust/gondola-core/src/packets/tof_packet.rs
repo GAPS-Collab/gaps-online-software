@@ -145,11 +145,19 @@ impl TofPacket {
   ///   * Some(eventid ) - event id from packet for 
   ///     TofEvents
   pub fn get_event_id(&self) -> Option<u32> {
-    if self.packet_type != TofPacketType::TofEvent {
-      return None;
+    let mut pos : usize  = 6;
+    
+    match self.packet_type {
+      TofPacketType::TofEvent => {
+      } 
+      TofPacketType::RBWaveform => {
+        pos = 2;
+      }
+      _ => {
+        return None;
+      }
     }
     // the event id is at position 6 in the tofpacket bytestream 
-    let mut pos : usize  = 6;
     let event_id = parse_u32(&self.payload,&mut pos);
     Some(event_id)
   }

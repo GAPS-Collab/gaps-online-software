@@ -10,9 +10,7 @@
 #include "caraspace.hpp"
 #include "io/parsers.h"
 #include "io/telemetry_reader.hpp"
-#ifdef BUILD_CXX_DB
 #include "database.h"
-#endif 
 
 namespace g = gondola;
 
@@ -40,10 +38,8 @@ g::TelemetryPacketReader::TelemetryPacketReader() :
                                                     //n_packets_read_ (0),
                                                     filenames_      (Vec<std::string>()),
                                                     file_idx_       (0) {
-  #ifdef BUILD_CXX_DB
   SPDLOG_INFO("Will load tofpaddles from DB for this reader!");
   paddles = std::make_shared<g::TofPaddleMap>(g::get_tofpaddles());
-  #endif 
 };
 
 //--------------------------------------------------------------------------
@@ -135,9 +131,7 @@ auto g::TelemetryPacketReader::get_next_packet() -> g::TelemetryPacket {
   if (packet_cache_.size() > 0 && !in_caching_) { // packets have been cached, return those
     packet = packet_cache_.back();
     packet_cache_.pop_back();
-    #ifdef BUILD_CXX_DB 
     packet.paddles = paddles;
-    #endif 
     return packet;
   }
   while (true) { 
@@ -182,16 +176,12 @@ auto g::TelemetryPacketReader::get_next_packet() -> g::TelemetryPacket {
         auto packet = g::TelemetryPacket::from_bytestream(payload, pos);
         ++n_packs_read_;
         register_packet_type_(packet.header.ptype);
-        #ifdef BUILD_CXX_DB 
         packet.paddles = paddles;
-        #endif 
         return packet;
       }
     } 
   }
-  #ifdef BUILD_CXX_DB 
   packet.paddles = paddles;
-  #endif 
   return packet;
 }
 

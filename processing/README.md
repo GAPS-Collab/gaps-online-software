@@ -26,7 +26,7 @@ the event id.
 
 The first step "bootstrapl0" runs over all gcu disk data, and finds out start/stop times for the individual runs, which it writes in runXXXXX.meta.toml files.
 This is something like 
-`uv run bootstrapl0.py -o /data/stoessl/datasets/gaps/2025/flight/L0 -t /data1/nextcloud/cra_data/data/binaries_berkeley/gcu_2_gcupool  --bootstrap-only` 
+`uv run bootstrapl0.py -o <directory where L0 file structure should be created> -t <directory with the most complete set of combined data> --bootstrap-only` 
 
 ### The .toml files
 
@@ -41,7 +41,7 @@ create caraspace files which have 1 frame per expected event, containing a
 `CRFrameHeader`. For this, we need to re-use the existing directory structure, indicated 
 by the `--reuse-existing` flag.
 
-`uv run bootstrapl0.py -o /data/stoessl/datasets/gaps/2025/flight/L0   --create-skeleton --reuse-existing` 
+`uv run bootstrapl0.py -o <existing L0 directory structure>   --create-skeleton --reuse-existing` 
 
 ### third to n'th step - "hydration" (include more data sources). 
 

@@ -10,6 +10,7 @@ project(gondola_cxx VERSION 0.12 LANGUAGES C CXX)
 find_package(Python 3.11 COMPONENTS Interpreter Development.Module REQUIRED)
 
 find_package(GapsOnlineSoftware 0.12 EXACT REQUIRED)
+find_package(SQLite3 REQUIRED)
 
 find_package(ROOT 6.36.00)
 message(STATUS "Requested build using CERN's ROOT library") 
@@ -41,7 +42,7 @@ target_compile_definitions(${CXX_PYBINDINGS} PUBLIC BUILD_CXX_WITH_ROOT=1)
 target_include_directories(${CXX_PYBINDINGS} 
                              SYSTEM PUBLIC
                              $<BUILD_INTERFACE:${GONDOLA_PATH}//resources/extern/spdlog/include>
-                             $<$<BOOL:${BUILD_CXX_DB}>:${GONDOLA_PATH}/resources/extern/sqlite_orm/include/sqlite_orm>
+                             ${GONDOLA_PATH}/resources/extern/sqlite_orm/include/sqlite_orm
 )
 target_include_directories(${CXX_PYBINDINGS}
                              PUBLIC
@@ -53,7 +54,7 @@ target_include_directories(${CXX_PYBINDINGS}
 target_link_libraries(${CXX_PYBINDINGS}
                         PUBLIC
                           $<$<BOOL:${BUILD_CXX_WITH_ROOT}>:${ROOT_LIBRARY_SHARED}>
-                          $<$<BOOL:${BUILD_CXX_DB}>:${SQLite3_LIBRARIES}>
+                          ${SQLite3_LIBRARIES}
                           GapsOnlineSoftware::GondolaCoreStatic
                           ${ROOT_LIBRARIES}
 )

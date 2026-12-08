@@ -1,7 +1,6 @@
 // This file is part of gaps-online-software and published 
 // under the GPLv3 license
 
-#ifdef BUILD_CXX_DB
 
 #include <format>
 //#include <iostream>
@@ -90,4 +89,3 @@ auto g::get_trackerstripmasks_by_volumeid(std::string mask_name) -> TrkStripMask
   return mask_map;
 }
 
-#endif

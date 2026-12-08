@@ -1,8 +1,6 @@
 /**
  * Binary to illustrate how to use the gaps-online-sw 
  * database.
- * To use this example, the code has to be build with
- * BUILD_CXXDB=ON
  * 
  * March 2025, gaps-online-sw V0.10
  * The API will not be stable until V1.0 and is thus 

@@ -514,7 +514,7 @@ mod tests {
   #[test]
   fn crwriter_footer() {
     let dir    = tempfile::tempdir().unwrap();
-    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, Some(3), Some(String::from("231114_221320")), None);
+    let mut wr = CRWriter::new(dir.path().to_str().unwrap().to_string(), 42, Some(3), Some(String::from("231114_221320")), None, false);
     let fname  = wr.file_name.clone();
     for evid in 10..20u32 {
       let frame = match evid {
