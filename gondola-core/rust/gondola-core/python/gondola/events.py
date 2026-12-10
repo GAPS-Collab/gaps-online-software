@@ -1,6 +1,6 @@
 """
 Every possible event type in GAPS which is relevant for 
-"online" analysis 
+"online" analysis
 """
 
 from . import _gondola_core 
@@ -104,6 +104,7 @@ def load_sat_corrector():
 
 def _tofhit_sat_corrected_peaks(self):
     """
+    bdt verison
     # Returns:
         [peak_a, peak_b] in mV
     """
@@ -130,3 +131,32 @@ def _tofhit_sat_corrected_peaks(self):
 
 TofHit.sat_corrected_peaks = _tofhit_sat_corrected_peaks
 
+# Simple saturation correction (2025 linear fit):
+               'middle' : (7.86162, 1.15745 , 484.273),
+               'far'    : (3.0275 , 0.610848, 569.51 )}
+SIMPLE_W_OFFSET_NS = 1.07
+SIMPLE_RS_SCALE    = 1.18
+
+def _tofhit_simple_corrected_peaks(self):
+    """
+    simple version
+    # Returns:
+        [peak_a, peak_b] in mV
+    """
+    peaks = [self.peak_a, self.peak_b]
+    if max(peaks) < SAT_MV:
+        return peaks
+    x = (self.pos - self.paddle_len/2)/10   # cm from the paddle centre, positive away from A
+    for i, (a, b, x_ob) in enumerate((('a', 'b', x), ('b', 'a', -x))):
+        g  = lambda name, end : getattr(self, f'{name}_{end}')
+        width, rs = g('TOT_low', a) + SIMPLE_W_OFFSET_NS, SIMPLE_RS_SCALE*g('TOT_slp_low', a)
+        valid = g('peak', a) >= SAT_MV and abs(x_ob) < SAT_X_MAX_CM \
+                and g('charge', a) > 0 and g('charge', b) > 0 and g('peak', b) > 0 \
+                and g('TOT_low', a) > 0 and g('TOT_slp_low', a) > 0
+        if valid:
+            region = 'near' if x_ob < -30 else ('far' if x_ob > 30 else 'middle')
+            ws, rss, c = SIMPLE_2025[region]
+            peaks[i] = float(ws*width + rss*rs + c)
+    return peaks
+
+TofHit.simple_corrected_peaks = _tofhit_simple_corrected_peaks

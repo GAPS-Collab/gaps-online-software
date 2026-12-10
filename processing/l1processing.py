@@ -6,6 +6,7 @@ to a ROOT formt whcih is used with SimpleDet, the
 analysis code used in GAPS.
 """
 
+
 import sys
 import tqdm
 import gondola as go
@@ -59,52 +60,11 @@ except ImportError:
     import sys
     sys.exit(1)
 
-# saturated pulse corrector (sat_pulse_corrector/, model v2), enabled by --sat-correct
-SAT_CORRECTOR = None
+# saturated pulse corrector (gondola TofHit.sat_corrected_peaks, model v2), enabled by --sat-correct
 SAT_MV        = 740.0 # 
 SAT_X_MAX_CM  = 90.0  # the model is valid for |x| < 90 cm
 SAT_METHOD    = None  # (--sat-correct) or (--sat-correct-simple)
 
-
-SIMPLE_2025 = {'near'   : (12.2485, 1.01828 , 467.976),
-               'middle' : (7.86162, 1.15745 , 484.273),
-               'far'    : (3.0275 , 0.610848, 569.51 )}
-# we have to rescale these quantities a bit so that they better map to 550... These were fit at 500 mV
-SIMPLE_W_OFFSET_NS = 1.07
-SIMPLE_RS_SCALE    = 1.18
-
-def simple_corrected_peaks(h):
-    x     = (h.pos - h.paddle_len/2)/10 # cm from the paddle center, positive away from A
-    peaks = [h.peak_a, h.peak_b]
-    for i, (a, b, x_ob) in enumerate((('a', 'b', x), ('b', 'a', -x))):
-        g  = lambda name, end : getattr(h, f'{name}_{end}')
-        width, rs = g('TOT_low', a) + SIMPLE_W_OFFSET_NS, SIMPLE_RS_SCALE*g('TOT_slp_low', a)
-        valid = g('peak', a) >= SAT_MV and abs(x_ob) < SAT_X_MAX_CM \
-                and g('charge', a) > 0 and g('charge', b) > 0 and g('peak', b) > 0 \
-                and g('TOT_low', a) > 0 and g('TOT_slp_low', a) > 0
-        if valid:
-            region = 'near' if x_ob < -30 else ('far' if x_ob > 30 else 'middle')
-            ws, rss, c = SIMPLE_2025[region]
-            peaks[i] = float(ws*width + rss*rs + c)
-    return peaks
-
-def sat_corrected_peaks(h):
-    #applies correction to hits.
-    x     = (h.pos - h.paddle_len/2)/10 # cm from the paddle center, positive away from A
-    peaks = [h.peak_a, h.peak_b]
-    for i, (a, b, x_ob) in enumerate((('a', 'b', x), ('b', 'a', -x))):
-        g  = lambda name, end : getattr(h, f'{name}_{end}')
-        ob = {'ob_tot550_A' : g('TOT_low', a)     , 'ob_tot725_A' : g('TOT_high', a),
-              'ob_rs550_A'  : g('TOT_slp_low', a) , 'ob_rs725_A'  : g('TOT_slp_high', a),
-              'ob_pedrms_A' : g('baseline', a + '_rms'),
-              'ob_q_A'      : g('charge', a)      , 'ob_q_B'      : g('charge', b),
-              'x_ob'        : x_ob}
-        valid = g('peak', a) >= SAT_MV and abs(x_ob) < SAT_X_MAX_CM \
-                and ob['ob_q_A'] > 0 and ob['ob_q_B'] > 0 and g('peak', b) > 0 \
-                and SAT_CORRECTOR.tot_in_range(ob)
-        if valid:
-            peaks[i] = float(SAT_CORRECTOR.predict(ob)[0])
-    return peaks
 
 #def get_refined_edep(paddle_num, edep, cc, temperature_paddle):
 #    """
@@ -179,9 +139,10 @@ def rust_to_cxx_bridge(event, tof_paddles, cc = None, all_paddle_temps = None):
         # 1) this is the uncorrected energy
         edep = h.edep
         # 2) saturation correction
-        if SAT_METHOD is not None and max(h.peak_a, h.peak_b) >= SAT_MV: # LOCAL (simple): was SAT_CORRECTOR is not None
-            h_cxx.peak_a, h_cxx.peak_b = sat_corrected_peaks(h) if SAT_METHOD == 'bdt' else simple_corrected_peaks(h) # LOCAL (simple)
-            # same formula as h.edep, but with the corrected peaks
+        if SAT_METHOD is not None and max(h.peak_a, h.peak_b) >= SAT_MV:
+            # bdt: v2 corrector (gondola TofHit.sat_corrected_peaks); simple: 2025 linear fit (TofHit.simple_corrected_peaks)
+            h_cxx.peak_a, h_cxx.peak_b = h.sat_corrected_peaks() if SAT_METHOD == 'bdt' else h.simple_corrected_peaks()
+            # same formula as h.edep (C++ TofHit::get_edep), but with the corrected peaks
             edep = h_cxx.edep
         # 3) temperature/MIP calibration of the (sat-corrected) energy
         if cc is not None and h.paddle_id in cc:
@@ -237,7 +198,7 @@ if __name__ == '__main__':
                         help="Apply Grace's temperature-gain calibration",\
                         default=False)
     parser.add_argument('--sat-correct', action='store_true',\
-                        help="Replace the peaks of DRS4-saturated TOF hit ends with the prediction of the saturated pulse corrector (sat_pulse_corrector, v2) and recalculate the energy deposition",\
+                        help="Replace the peaks of DRS4-saturated TOF hit ends with the prediction of the saturated pulse corrector (gondola TofHit.sat_corrected_peaks, v2) and recalculate the energy deposition",\
                         default=False)
     parser.add_argument('--sat-correct-simple', action='store_true',\
                         help="LOCAL (simple): like --sat-correct, but with the 2025 linear fit (peak = a*Width + b*RiseSlope + c, near/middle/far) instead of the BDT",\
@@ -252,14 +213,12 @@ if __name__ == '__main__':
     #                    help='More verbose output')
     args = parser.parse_args()
     if args.sat_correct:
-        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'sat_pulse_corrector'))
-        from sat_corrector import SatCorrector
-        SAT_CORRECTOR = SatCorrector()
-        SAT_METHOD    = 'bdt'    # LOCAL (simple)
-    if args.sat_correct and args.sat_correct_simple: # LOCAL (simple)
-        parser.error("--sat-correct and --sat-correct-simple are exclusive") # LOCAL (simple)
-    if args.sat_correct_simple:  # LOCAL (simple)
-        SAT_METHOD    = 'simple' # LOCAL (simple)
+        go.events.load_sat_corrector()               # load the v2 model once (needs lightgbm)
+        SAT_METHOD    = 'bdt'    
+    if args.sat_correct and args.sat_correct_simple: # 
+        parser.error("--sat-correct and --sat-correct-simple are exclusive") # )
+    if args.sat_correct_simple:  # 
+        SAT_METHOD    = 'simple' #
     calibration_constants = None
     all_paddle_temps      = None
     if args.apply_energy_calib:
@@ -430,6 +389,9 @@ if __name__ == '__main__':
     print (f'--> Loaded TOF timing constants for  {len(tof_timing_offsets)} paddles from db!')
     is_caraspace = False
     print (f'--> Reading {args.input_dir}!')
+    if not (args.input_dir.is_dir() or args.input_dir.is_file()):
+        print (f'ERROR - input {args.input_dir} not found (neither a directory nor a file)!')
+        sys.exit(1)
     if args.input_dir.is_dir():
         files   = [k for k in sorted(args.input_dir.glob('*.bin'))]
         if not files:
@@ -437,7 +399,7 @@ if __name__ == '__main__':
             is_caraspace = True
     if args.input_dir.is_file():
         files   = [args.input_dir]
-        if args.input_dir.endswith('.gaps'):
+        if args.input_dir.suffix == '.gaps':
             is_caraspace = True
     print (f'--> Found {len(files)} telemetry files!')
 
