@@ -806,6 +806,15 @@ auto Crane::Calibration::CRawTof::fill_from_telemetry(gondola::TelemetryEvent* e
 
     //hits.t_shift     .push_back(0);
     hits.hindex      .push_back(-1); // hit index inside CEventRec
+    //added for tree raw
+    hits.tot_low_a     .push_back(h.get_tot_low_a());
+    hits.tot_low_b     .push_back(h.get_tot_low_b());
+    hits.tot_high_a    .push_back(h.get_tot_high_a());
+    hits.tot_high_b    .push_back(h.get_tot_high_b());
+    hits.tot_slp_low_a .push_back(h.get_tot_slp_low_a());
+    hits.tot_slp_low_b .push_back(h.get_tot_slp_low_b());
+    hits.tot_slp_high_a.push_back(h.get_tot_slp_high_a());
+    hits.tot_slp_high_b.push_back(h.get_tot_slp_high_b());
   }
   trg = CRawTrigger();
   trg.mtb_link_ids   = event->tof_event.get_rb_link_ids();
@@ -861,7 +870,8 @@ auto Crane::Calibration::CRawTofHits::pretty_print() const -> std::string {
   repr += std::format("\n Len x_0          : {}", x_0         .size()); 
   repr += std::format("\n Len t_0          : {}", t_0         .size()); 
   repr += std::format("\n Len t_shift      : {}", t_shift     .size()); 
-  repr += std::format("\n Len hindex       : {}", hindex      .size()); 
+  repr += std::format("\n Len hindex       : {}", hindex      .size());
+  repr += std::format("\n Len tot_low_a    : {}", tot_low_a   .size());
   repr += "\n  -- -- values --";
   repr += "\n  hit index  : ";
   for (auto const &h : hindex) { 

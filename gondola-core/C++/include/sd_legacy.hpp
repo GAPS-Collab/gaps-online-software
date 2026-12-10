@@ -92,8 +92,17 @@ namespace Crane {
 
         Vec<f32> t_shift     ;
         Vec<i32> hindex      ; // hit index inside CEventRec
+        // this needed to be added for tree raw
+        Vec<f32> tot_low_a     ;
+        Vec<f32> tot_low_b     ;
+        Vec<f32> tot_high_a    ;
+        Vec<f32> tot_high_b    ;
+        Vec<f32> tot_slp_low_a ;
+        Vec<f32> tot_slp_low_b ;
+        Vec<f32> tot_slp_high_a;
+        Vec<f32> tot_slp_high_b;
         auto pretty_print() const -> std::string;
-        ClassDef(CRawTofHits, 9);
+        ClassDef(CRawTofHits, 10);
     };
 
     class CRawTrigger : public TObject {

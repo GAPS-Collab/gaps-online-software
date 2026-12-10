@@ -68,6 +68,7 @@ import numpy as _np
 
 SAT_MV        = 740.0   # an end counts as saturated from this onboard peak on
 SAT_X_MAX_CM  = 90.0    # the model is valid for |x| < 90 cm from the paddle centre
+SAT_Y_MAX_MV  = 3000.0  # predictions are capped here: the bench truth (LG copy) saturates at 3101 mV
 SAT_MODEL_DIR = _Path(__file__).resolve().parent / 'resources' / 'sat_pulse_corrector' / 'v2'
 # training maximum of the end-A TOTs [ns]; above it the model extrapolates unchecked
 _SAT_TOT_MAX  = {'ob_tot725_A' : 56.28125, 'ob_tot550_A' : 61.125}
@@ -126,12 +127,13 @@ def _tofhit_sat_corrected_peaks(self):
                 and all(ob[k] <= m for k, m in _SAT_TOT_MAX.items())
         if valid:
             row = _np.array([[_SAT_TRANSFORMS[n][1](float(ob[_SAT_TRANSFORMS[n][0]])) for n in names]])
-            peaks[i] = float(_np.exp(booster.predict(row))[0])
+            peaks[i] = min(float(_np.exp(booster.predict(row))[0]), SAT_Y_MAX_MV)
     return peaks
 
 TofHit.sat_corrected_peaks = _tofhit_sat_corrected_peaks
 
 # Simple saturation correction (2025 linear fit):
+SIMPLE_2025 = {'near'   : (12.2485, 1.01828 , 467.976),
                'middle' : (7.86162, 1.15745 , 484.273),
                'far'    : (3.0275 , 0.610848, 569.51 )}
 SIMPLE_W_OFFSET_NS = 1.07

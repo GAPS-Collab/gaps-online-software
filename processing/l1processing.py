@@ -7,6 +7,7 @@ analysis code used in GAPS.
 """
 
 
+import os
 import sys
 import tqdm
 import gondola as go
@@ -135,6 +136,19 @@ def rust_to_cxx_bridge(event, tof_paddles, cc = None, all_paddle_temps = None):
         h_cxx.peak_b     = h.peak_b 
         h_cxx.paddle_len = h.paddle_len/10
         h_cxx.event_t0   = h.event_t0
+        # added TOT variables to tree raw
+        h_cxx.tot_low_a      = h.TOT_low_a
+        h_cxx.tot_low_b      = h.TOT_low_b
+        h_cxx.tot_high_a     = h.TOT_high_a
+        h_cxx.tot_high_b     = h.TOT_high_b
+        h_cxx.slp_low_a      = h.TOT_slp_low_a
+        h_cxx.slp_low_b      = h.TOT_slp_low_b
+        h_cxx.slp_high_a     = h.TOT_slp_high_a
+        h_cxx.slp_high_b     = h.TOT_slp_high_b
+        h_cxx.baseline_a     = h.baseline_a
+        h_cxx.baseline_a_rms = h.baseline_a_rms
+        h_cxx.baseline_b     = h.baseline_b
+        h_cxx.baseline_b_rms = h.baseline_b_rms
 
         # 1) this is the uncorrected energy
         edep = h.edep
@@ -209,6 +223,7 @@ if __name__ == '__main__':
                         default=None)
     
     
+
     #parser.add_argument('-v','--verbose', action='store_true',\
     #                    help='More verbose output')
     args = parser.parse_args()
@@ -225,7 +240,10 @@ if __name__ == '__main__':
         # Grace's energy corrections
         ## the calibration constants are stored in a .csv file: 
         calibration_constants = {}
-        with open("birks_paddle_calibrations_hedep.csv", newline="") as f: # changed this. This should be included in GOS so we dont have local paths hanging around           reader = csv.DictReader(f)
+        # Grace's constants transferred to h.edep (analysis refit_grace_hedep.py), shipped with the code
+        calib_csv = Path(__file__).resolve().parent / "birks_paddle_calibrations_hedep.csv"
+        with open(calib_csv, newline="") as f:
+            reader = csv.DictReader(f)
             for row in reader:
                 paddle = int(row["paddle"])
                 
@@ -369,7 +387,9 @@ if __name__ == '__main__':
     print (tracker_cali)
 
     # -- -- -- -- -- -- -- -- -- -- -- -- -- -- 
-
+    
+    # offsets calculated by Padrick
+    #tof_timing_offsets = go.db.TofPaddleTimingConstant.as_dict_by_name('MatrixJan3')
     # paddle offsets as calculated by Grace
     tof_timing_offsets = go.db.TofPaddleTimingConstant.as_dict_by_name('GraceV1.5')
     tof_paddles        = go.db.TofPaddle.all_as_dict()
@@ -385,6 +405,10 @@ if __name__ == '__main__':
         # temperatures from the database - this needs a version of the database whih 
         # is currently not shipped with the code
         all_paddle_temps = go.db.TofPaddleTemp.all_data()
+        if not all_paddle_temps:
+            print(f"ERROR - --apply-energy-calib needs paddle temperatures (TofPaddleTemp) in the database, "
+                  f"but {os.environ.get('GONDOLA_DB_URL', 'the gondola database')} has none!")
+            sys.exit(1)
 
     print (f'--> Loaded TOF timing constants for  {len(tof_timing_offsets)} paddles from db!')
     is_caraspace = False
@@ -497,7 +521,7 @@ if __name__ == '__main__':
                 #print (cxx_ev.tof.dsi_j_mask, "cxx dsi j mask")
                 #print (cxx_ev)
                 root_writer.add_event(cxx_ev_for_rec, cxx_ev_for_raw, pack_ptype, pack_gcutime, True, args.tracker_cut)
-                #nth_event += 1
+                nth_event += 1 # counts events for -n
                 #if nth_event % 500 == 0:
                 #    timedelta = time.time() - start_time
                 #    benchfile.write(f'\n {nth_event} {timedelta}')
