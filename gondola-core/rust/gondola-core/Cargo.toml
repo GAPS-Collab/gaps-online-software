@@ -34,8 +34,10 @@ database            = ["diesel"]
 tofcontrol          = ["tof-control"]
 # experimental features
 advanced-algorithms = ["smoothed_z_score"]
+# terminal viewer for Caraspace files
+shovel              = ["dep:crossterm", "dep:ratatui"]
 # build a python library 
-pybindings          = ["pyo3","pyo3-log","numpy", "serde-pickle", "polars", "pyo3-polars"]
+pybindings          = ["pyo3","pyo3-log","numpy", "serde-pickle", "polars", "pyo3-polars", "shovel"]
 # experimental, might go away. Attempt to include SimpleDet data
 root                = ["oxyroot", "root-io"]
 # extra features to access TOF components directly, e.g. MTB. THis 
@@ -47,6 +49,7 @@ default             = ["random", "database", "tof-liftof"]
 
 [dependencies.pyo3]
 version  = "0.26"
+#version  = "0.30"
 features = ["extension-module", "multiple-pymethods", "abi3-py311", "chrono"]
 optional = true
 
@@ -81,6 +84,8 @@ quickcheck = "1"
 
 [dependencies]
 #similar           = "2"
+crossterm         = { version = "0.28", optional = true }
+ratatui           = { version = "0.29", default-features = false, features = ["crossterm", "unstable-rendered-line-info"], optional = true }
 diffy             = "0.4"
 comfy-table       = "7.1"
 zmq               = "0.10"

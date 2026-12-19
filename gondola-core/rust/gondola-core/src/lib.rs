@@ -59,6 +59,8 @@ pub mod monitoring;
 pub mod stats;
 pub mod physics;
 pub mod geometry;
+#[cfg(feature="shovel")]
+pub mod shovel;
 #[cfg(feature="pybindings")]
 pub mod python;
 #[cfg(feature="database")]
@@ -634,6 +636,7 @@ pythonize_error!(GeometryError, PyGeometryError);
 #[pyo3(name = "gondola_core")]
 fn gondola_core_py<'_py>(m : &Bound<'_py, PyModule>) -> PyResult<()> { //: Python<'_>, m: &PyModule) -> PyResult<()> {
   pyo3_log::init();
+  m.add_function(wrap_pyfunction!(shovel::run_py, m)?)?;
   m.add_function(wrap_pyfunction!(get_version, m)?)?;
   m.add_function(wrap_pyfunction!(get_version_major, m)?)?;
   m.add_function(wrap_pyfunction!(get_version_minor, m)?)?;
