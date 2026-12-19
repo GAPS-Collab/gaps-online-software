@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-0.23.48/src/msgs/enums.rs`."><title>enums.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="rustls" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">rustls/msgs/</div>enums.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#![allow(clippy::upper_case_acronyms)]
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-0.23.49/src/msgs/enums.rs`."><title>enums.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="rustls" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">rustls/msgs/</div>enums.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="attr">#![allow(clippy::upper_case_acronyms)]
 <a href=#2 id=2 data-nosnippet>2</a>#![allow(non_camel_case_types)]
 <a href=#3 id=3 data-nosnippet>3</a></span><span class="kw">use </span><span class="kw">crate</span>::crypto::{KeyExchangeAlgorithm, hash};
 <a href=#4 id=4 data-nosnippet>4</a><span class="kw">use </span><span class="kw">crate</span>::msgs::codec::{Codec, Reader};
@@ -255,250 +255,300 @@
 <a href=#255 id=255 data-nosnippet>255</a>        MLKEM1024 =&gt; <span class="number">0x0202</span>,
 <a href=#256 id=256 data-nosnippet>256</a>        secp256r1MLKEM768 =&gt; <span class="number">0x11eb</span>,
 <a href=#257 id=257 data-nosnippet>257</a>        X25519MLKEM768 =&gt; <span class="number">0x11ec</span>,
-<a href=#258 id=258 data-nosnippet>258</a>    }
-<a href=#259 id=259 data-nosnippet>259</a>}
-<a href=#260 id=260 data-nosnippet>260</a>
-<a href=#261 id=261 data-nosnippet>261</a><span class="kw">impl </span>NamedGroup {
-<a href=#262 id=262 data-nosnippet>262</a>    <span class="doccomment">/// Return the key exchange algorithm associated with this `NamedGroup`
-<a href=#263 id=263 data-nosnippet>263</a>    </span><span class="kw">pub fn </span>key_exchange_algorithm(<span class="self">self</span>) -&gt; KeyExchangeAlgorithm {
-<a href=#264 id=264 data-nosnippet>264</a>        <span class="kw">match </span>u16::from(<span class="self">self</span>) {
-<a href=#265 id=265 data-nosnippet>265</a>            x <span class="kw">if </span>(<span class="number">0x100</span>..<span class="number">0x200</span>).contains(<span class="kw-2">&amp;</span>x) =&gt; KeyExchangeAlgorithm::DHE,
-<a href=#266 id=266 data-nosnippet>266</a>            <span class="kw">_ </span>=&gt; KeyExchangeAlgorithm::ECDHE,
-<a href=#267 id=267 data-nosnippet>267</a>        }
-<a href=#268 id=268 data-nosnippet>268</a>    }
-<a href=#269 id=269 data-nosnippet>269</a>}
-<a href=#270 id=270 data-nosnippet>270</a>
-<a href=#271 id=271 data-nosnippet>271</a><span class="macro">enum_builder!</span> {
-<a href=#272 id=272 data-nosnippet>272</a>    <span class="doccomment">/// The `ECPointFormat` TLS protocol enum.  Values in this enum are taken
-<a href=#273 id=273 data-nosnippet>273</a>    /// from the various RFCs covering TLS, and are listed by IANA.
-<a href=#274 id=274 data-nosnippet>274</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
-<a href=#275 id=275 data-nosnippet>275</a>    </span><span class="attr">#[repr(u8)]
-<a href=#276 id=276 data-nosnippet>276</a>    </span><span class="kw">pub enum </span>ECPointFormat {
-<a href=#277 id=277 data-nosnippet>277</a>        Uncompressed =&gt; <span class="number">0x00</span>,
-<a href=#278 id=278 data-nosnippet>278</a>        ANSIX962CompressedPrime =&gt; <span class="number">0x01</span>,
-<a href=#279 id=279 data-nosnippet>279</a>        ANSIX962CompressedChar2 =&gt; <span class="number">0x02</span>,
-<a href=#280 id=280 data-nosnippet>280</a>    }
-<a href=#281 id=281 data-nosnippet>281</a>}
-<a href=#282 id=282 data-nosnippet>282</a>
-<a href=#283 id=283 data-nosnippet>283</a><span class="macro">enum_builder!</span> {
-<a href=#284 id=284 data-nosnippet>284</a>    <span class="doccomment">/// The `HeartbeatMode` TLS protocol enum.  Values in this enum are taken
-<a href=#285 id=285 data-nosnippet>285</a>    /// from the various RFCs covering TLS, and are listed by IANA.
-<a href=#286 id=286 data-nosnippet>286</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
-<a href=#287 id=287 data-nosnippet>287</a>    </span><span class="attr">#[repr(u8)]
-<a href=#288 id=288 data-nosnippet>288</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">enum </span>HeartbeatMode {
-<a href=#289 id=289 data-nosnippet>289</a>        PeerAllowedToSend =&gt; <span class="number">0x01</span>,
-<a href=#290 id=290 data-nosnippet>290</a>        PeerNotAllowedToSend =&gt; <span class="number">0x02</span>,
-<a href=#291 id=291 data-nosnippet>291</a>    }
-<a href=#292 id=292 data-nosnippet>292</a>}
-<a href=#293 id=293 data-nosnippet>293</a>
-<a href=#294 id=294 data-nosnippet>294</a><span class="macro">enum_builder!</span> {
-<a href=#295 id=295 data-nosnippet>295</a>    <span class="doccomment">/// The `ECCurveType` TLS protocol enum.  Values in this enum are taken
-<a href=#296 id=296 data-nosnippet>296</a>    /// from the various RFCs covering TLS, and are listed by IANA.
-<a href=#297 id=297 data-nosnippet>297</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
-<a href=#298 id=298 data-nosnippet>298</a>    </span><span class="attr">#[repr(u8)]
-<a href=#299 id=299 data-nosnippet>299</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">enum </span>ECCurveType {
-<a href=#300 id=300 data-nosnippet>300</a>        ExplicitPrime =&gt; <span class="number">0x01</span>,
-<a href=#301 id=301 data-nosnippet>301</a>        ExplicitChar2 =&gt; <span class="number">0x02</span>,
-<a href=#302 id=302 data-nosnippet>302</a>        NamedCurve =&gt; <span class="number">0x03</span>,
-<a href=#303 id=303 data-nosnippet>303</a>    }
-<a href=#304 id=304 data-nosnippet>304</a>}
-<a href=#305 id=305 data-nosnippet>305</a>
-<a href=#306 id=306 data-nosnippet>306</a><span class="macro">enum_builder!</span> {
-<a href=#307 id=307 data-nosnippet>307</a>    <span class="doccomment">/// The `PskKeyExchangeMode` TLS protocol enum.  Values in this enum are taken
-<a href=#308 id=308 data-nosnippet>308</a>    /// from the various RFCs covering TLS, and are listed by IANA.
-<a href=#309 id=309 data-nosnippet>309</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
-<a href=#310 id=310 data-nosnippet>310</a>    </span><span class="attr">#[repr(u8)]
-<a href=#311 id=311 data-nosnippet>311</a>    </span><span class="kw">pub enum </span>PskKeyExchangeMode {
-<a href=#312 id=312 data-nosnippet>312</a>        PSK_KE =&gt; <span class="number">0x00</span>,
-<a href=#313 id=313 data-nosnippet>313</a>        PSK_DHE_KE =&gt; <span class="number">0x01</span>,
-<a href=#314 id=314 data-nosnippet>314</a>    }
-<a href=#315 id=315 data-nosnippet>315</a>}
-<a href=#316 id=316 data-nosnippet>316</a>
-<a href=#317 id=317 data-nosnippet>317</a><span class="macro">enum_builder!</span> {
-<a href=#318 id=318 data-nosnippet>318</a>    <span class="doccomment">/// The `KeyUpdateRequest` TLS protocol enum.  Values in this enum are taken
-<a href=#319 id=319 data-nosnippet>319</a>    /// from the various RFCs covering TLS, and are listed by IANA.
-<a href=#320 id=320 data-nosnippet>320</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
-<a href=#321 id=321 data-nosnippet>321</a>    </span><span class="attr">#[repr(u8)]
-<a href=#322 id=322 data-nosnippet>322</a>    </span><span class="kw">pub enum </span>KeyUpdateRequest {
-<a href=#323 id=323 data-nosnippet>323</a>        UpdateNotRequested =&gt; <span class="number">0x00</span>,
-<a href=#324 id=324 data-nosnippet>324</a>        UpdateRequested =&gt; <span class="number">0x01</span>,
-<a href=#325 id=325 data-nosnippet>325</a>    }
-<a href=#326 id=326 data-nosnippet>326</a>}
-<a href=#327 id=327 data-nosnippet>327</a>
-<a href=#328 id=328 data-nosnippet>328</a><span class="macro">enum_builder!</span> {
-<a href=#329 id=329 data-nosnippet>329</a>    <span class="doccomment">/// The `CertificateStatusType` TLS protocol enum.  Values in this enum are taken
-<a href=#330 id=330 data-nosnippet>330</a>    /// from the various RFCs covering TLS, and are listed by IANA.
-<a href=#331 id=331 data-nosnippet>331</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
-<a href=#332 id=332 data-nosnippet>332</a>    </span><span class="attr">#[repr(u8)]
-<a href=#333 id=333 data-nosnippet>333</a>    </span><span class="kw">pub enum </span>CertificateStatusType {
-<a href=#334 id=334 data-nosnippet>334</a>        OCSP =&gt; <span class="number">0x01</span>,
-<a href=#335 id=335 data-nosnippet>335</a>    }
-<a href=#336 id=336 data-nosnippet>336</a>}
-<a href=#337 id=337 data-nosnippet>337</a>
-<a href=#338 id=338 data-nosnippet>338</a><span class="macro">enum_builder!</span> {
-<a href=#339 id=339 data-nosnippet>339</a>    <span class="doccomment">/// The Key Encapsulation Mechanism (`Kem`) type for HPKE operations.
-<a href=#340 id=340 data-nosnippet>340</a>    /// Listed by IANA, as specified in [RFC 9180 Section 7.1]
-<a href=#341 id=341 data-nosnippet>341</a>    ///
-<a href=#342 id=342 data-nosnippet>342</a>    /// [RFC 9180 Section 7.1]: &lt;https://datatracker.ietf.org/doc/html/rfc9180#kemid-values&gt;
-<a href=#343 id=343 data-nosnippet>343</a>    </span><span class="attr">#[repr(u16)]
-<a href=#344 id=344 data-nosnippet>344</a>    </span><span class="kw">pub enum </span>HpkeKem {
-<a href=#345 id=345 data-nosnippet>345</a>        DHKEM_P256_HKDF_SHA256 =&gt; <span class="number">0x0010</span>,
-<a href=#346 id=346 data-nosnippet>346</a>        DHKEM_P384_HKDF_SHA384 =&gt; <span class="number">0x0011</span>,
-<a href=#347 id=347 data-nosnippet>347</a>        DHKEM_P521_HKDF_SHA512 =&gt; <span class="number">0x0012</span>,
-<a href=#348 id=348 data-nosnippet>348</a>        DHKEM_X25519_HKDF_SHA256 =&gt; <span class="number">0x0020</span>,
-<a href=#349 id=349 data-nosnippet>349</a>        DHKEM_X448_HKDF_SHA512 =&gt; <span class="number">0x0021</span>,
-<a href=#350 id=350 data-nosnippet>350</a>    }
-<a href=#351 id=351 data-nosnippet>351</a>}
-<a href=#352 id=352 data-nosnippet>352</a>
-<a href=#353 id=353 data-nosnippet>353</a><span class="macro">enum_builder!</span> {
-<a href=#354 id=354 data-nosnippet>354</a>    <span class="doccomment">/// The Key Derivation Function (`Kdf`) type for HPKE operations.
-<a href=#355 id=355 data-nosnippet>355</a>    /// Listed by IANA, as specified in [RFC 9180 Section 7.2]
-<a href=#356 id=356 data-nosnippet>356</a>    ///
-<a href=#357 id=357 data-nosnippet>357</a>    /// [RFC 9180 Section 7.2]: &lt;https://datatracker.ietf.org/doc/html/rfc9180#name-key-derivation-functions-kd&gt;
-<a href=#358 id=358 data-nosnippet>358</a>    </span><span class="attr">#[repr(u16)]
-<a href=#359 id=359 data-nosnippet>359</a>    #[derive(Default)]
-<a href=#360 id=360 data-nosnippet>360</a>    </span><span class="kw">pub enum </span>HpkeKdf {
-<a href=#361 id=361 data-nosnippet>361</a>        <span class="comment">// TODO(XXX): revisit the default configuration. This is just what Cloudflare ships right now.
-<a href=#362 id=362 data-nosnippet>362</a>        </span><span class="attr">#[default]
-<a href=#363 id=363 data-nosnippet>363</a>        </span>HKDF_SHA256 =&gt; <span class="number">0x0001</span>,
-<a href=#364 id=364 data-nosnippet>364</a>        HKDF_SHA384 =&gt; <span class="number">0x0002</span>,
-<a href=#365 id=365 data-nosnippet>365</a>        HKDF_SHA512 =&gt; <span class="number">0x0003</span>,
-<a href=#366 id=366 data-nosnippet>366</a>    }
-<a href=#367 id=367 data-nosnippet>367</a>}
-<a href=#368 id=368 data-nosnippet>368</a>
-<a href=#369 id=369 data-nosnippet>369</a><span class="macro">enum_builder!</span> {
-<a href=#370 id=370 data-nosnippet>370</a>    <span class="doccomment">/// The Authenticated Encryption with Associated Data (`Aead`) type for HPKE operations.
-<a href=#371 id=371 data-nosnippet>371</a>    /// Listed by IANA, as specified in [RFC 9180 Section 7.3]
-<a href=#372 id=372 data-nosnippet>372</a>    ///
-<a href=#373 id=373 data-nosnippet>373</a>    /// [RFC 9180 Section 7.3]: &lt;https://datatracker.ietf.org/doc/html/rfc9180#name-authenticated-encryption-wi&gt;
-<a href=#374 id=374 data-nosnippet>374</a>    </span><span class="attr">#[repr(u16)]
-<a href=#375 id=375 data-nosnippet>375</a>    #[derive(Default)]
-<a href=#376 id=376 data-nosnippet>376</a>    </span><span class="kw">pub enum </span>HpkeAead {
-<a href=#377 id=377 data-nosnippet>377</a>        <span class="comment">// TODO(XXX): revisit the default configuration. This is just what Cloudflare ships right now.
-<a href=#378 id=378 data-nosnippet>378</a>        </span><span class="attr">#[default]
-<a href=#379 id=379 data-nosnippet>379</a>        </span>AES_128_GCM =&gt; <span class="number">0x0001</span>,
-<a href=#380 id=380 data-nosnippet>380</a>        AES_256_GCM =&gt; <span class="number">0x0002</span>,
-<a href=#381 id=381 data-nosnippet>381</a>        CHACHA20_POLY_1305 =&gt; <span class="number">0x0003</span>,
-<a href=#382 id=382 data-nosnippet>382</a>        EXPORT_ONLY =&gt; <span class="number">0xFFFF</span>,
-<a href=#383 id=383 data-nosnippet>383</a>    }
-<a href=#384 id=384 data-nosnippet>384</a>}
-<a href=#385 id=385 data-nosnippet>385</a>
-<a href=#386 id=386 data-nosnippet>386</a><span class="kw">impl </span>HpkeAead {
-<a href=#387 id=387 data-nosnippet>387</a>    <span class="doccomment">/// Returns the length of the tag for the AEAD algorithm, or none if the AEAD is EXPORT_ONLY.
-<a href=#388 id=388 data-nosnippet>388</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>tag_len(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;usize&gt; {
-<a href=#389 id=389 data-nosnippet>389</a>        <span class="kw">match </span><span class="self">self </span>{
-<a href=#390 id=390 data-nosnippet>390</a>            <span class="comment">// See RFC 9180 Section 7.3, column `Nt`, the length in bytes of the authentication tag
-<a href=#391 id=391 data-nosnippet>391</a>            // for the algorithm.
-<a href=#392 id=392 data-nosnippet>392</a>            // https://www.rfc-editor.org/rfc/rfc9180.html#section-7.3
-<a href=#393 id=393 data-nosnippet>393</a>            </span><span class="self">Self</span>::AES_128_GCM | <span class="self">Self</span>::AES_256_GCM | <span class="self">Self</span>::CHACHA20_POLY_1305 =&gt; <span class="prelude-val">Some</span>(<span class="number">16</span>),
-<a href=#394 id=394 data-nosnippet>394</a>            <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#395 id=395 data-nosnippet>395</a>        }
+<a href=#258 id=258 data-nosnippet>258</a>        secp384r1MLKEM1024 =&gt; <span class="number">0x11ed</span>,
+<a href=#259 id=259 data-nosnippet>259</a>    }
+<a href=#260 id=260 data-nosnippet>260</a>}
+<a href=#261 id=261 data-nosnippet>261</a>
+<a href=#262 id=262 data-nosnippet>262</a><span class="kw">impl </span>NamedGroup {
+<a href=#263 id=263 data-nosnippet>263</a>    <span class="doccomment">/// Which named groups servers prefer for key exchange.
+<a href=#264 id=264 data-nosnippet>264</a>    ///
+<a href=#265 id=265 data-nosnippet>265</a>    /// Returns a rank as a `u8`, with lower values indicating higher preference.
+<a href=#266 id=266 data-nosnippet>266</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>rank(<span class="self">self</span>) -&gt; u8 {
+<a href=#267 id=267 data-nosnippet>267</a>        <span class="kw">use </span>NamedGroup::<span class="kw-2">*</span>;
+<a href=#268 id=268 data-nosnippet>268</a>        <span class="kw">match </span><span class="self">self </span>{
+<a href=#269 id=269 data-nosnippet>269</a>            <span class="comment">// Groups that include a post-quantum key exchange component are ranked lowest.
+<a href=#270 id=270 data-nosnippet>270</a>            </span>MLKEM512 | MLKEM768 | MLKEM1024 | secp256r1MLKEM768 | X25519MLKEM768
+<a href=#271 id=271 data-nosnippet>271</a>            | secp384r1MLKEM1024 =&gt; <span class="number">0</span>,
+<a href=#272 id=272 data-nosnippet>272</a>            <span class="comment">// Next, rank groups that don't include weakened elliptic curves.
+<a href=#273 id=273 data-nosnippet>273</a>            </span>secp384r1 | secp521r1 | X448 =&gt; <span class="number">1</span>,
+<a href=#274 id=274 data-nosnippet>274</a>            <span class="comment">// All other groups are ranked lowest.
+<a href=#275 id=275 data-nosnippet>275</a>            </span>secp256r1 | X25519 | FFDHE2048 | FFDHE3072 | FFDHE4096 | FFDHE6144 | FFDHE8192
+<a href=#276 id=276 data-nosnippet>276</a>            | Unknown(<span class="kw">_</span>) =&gt; <span class="number">2</span>,
+<a href=#277 id=277 data-nosnippet>277</a>        }
+<a href=#278 id=278 data-nosnippet>278</a>    }
+<a href=#279 id=279 data-nosnippet>279</a>
+<a href=#280 id=280 data-nosnippet>280</a>    <span class="doccomment">/// Whether this `NamedGroup` is believed to be secure against a quantum computer.
+<a href=#281 id=281 data-nosnippet>281</a>    </span><span class="kw">pub const fn </span>post_quantum_secure(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
+<a href=#282 id=282 data-nosnippet>282</a>        <span class="macro">matches!</span>(
+<a href=#283 id=283 data-nosnippet>283</a>            <span class="kw-2">*</span><span class="self">self</span>,
+<a href=#284 id=284 data-nosnippet>284</a>            <span class="self">Self</span>::MLKEM512
+<a href=#285 id=285 data-nosnippet>285</a>                | <span class="self">Self</span>::MLKEM768
+<a href=#286 id=286 data-nosnippet>286</a>                | <span class="self">Self</span>::MLKEM1024
+<a href=#287 id=287 data-nosnippet>287</a>                | <span class="self">Self</span>::secp256r1MLKEM768
+<a href=#288 id=288 data-nosnippet>288</a>                | <span class="self">Self</span>::X25519MLKEM768
+<a href=#289 id=289 data-nosnippet>289</a>        )
+<a href=#290 id=290 data-nosnippet>290</a>    }
+<a href=#291 id=291 data-nosnippet>291</a>
+<a href=#292 id=292 data-nosnippet>292</a>    <span class="doccomment">/// Return the key exchange algorithm associated with this `NamedGroup`
+<a href=#293 id=293 data-nosnippet>293</a>    </span><span class="kw">pub fn </span>key_exchange_algorithm(<span class="self">self</span>) -&gt; KeyExchangeAlgorithm {
+<a href=#294 id=294 data-nosnippet>294</a>        <span class="kw">match </span>u16::from(<span class="self">self</span>) {
+<a href=#295 id=295 data-nosnippet>295</a>            x <span class="kw">if </span>(<span class="number">0x100</span>..<span class="number">0x200</span>).contains(<span class="kw-2">&amp;</span>x) =&gt; KeyExchangeAlgorithm::DHE,
+<a href=#296 id=296 data-nosnippet>296</a>            <span class="kw">_ </span>=&gt; KeyExchangeAlgorithm::ECDHE,
+<a href=#297 id=297 data-nosnippet>297</a>        }
+<a href=#298 id=298 data-nosnippet>298</a>    }
+<a href=#299 id=299 data-nosnippet>299</a>}
+<a href=#300 id=300 data-nosnippet>300</a>
+<a href=#301 id=301 data-nosnippet>301</a><span class="macro">enum_builder!</span> {
+<a href=#302 id=302 data-nosnippet>302</a>    <span class="doccomment">/// The `ECPointFormat` TLS protocol enum.  Values in this enum are taken
+<a href=#303 id=303 data-nosnippet>303</a>    /// from the various RFCs covering TLS, and are listed by IANA.
+<a href=#304 id=304 data-nosnippet>304</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
+<a href=#305 id=305 data-nosnippet>305</a>    </span><span class="attr">#[repr(u8)]
+<a href=#306 id=306 data-nosnippet>306</a>    </span><span class="kw">pub enum </span>ECPointFormat {
+<a href=#307 id=307 data-nosnippet>307</a>        Uncompressed =&gt; <span class="number">0x00</span>,
+<a href=#308 id=308 data-nosnippet>308</a>        ANSIX962CompressedPrime =&gt; <span class="number">0x01</span>,
+<a href=#309 id=309 data-nosnippet>309</a>        ANSIX962CompressedChar2 =&gt; <span class="number">0x02</span>,
+<a href=#310 id=310 data-nosnippet>310</a>    }
+<a href=#311 id=311 data-nosnippet>311</a>}
+<a href=#312 id=312 data-nosnippet>312</a>
+<a href=#313 id=313 data-nosnippet>313</a><span class="macro">enum_builder!</span> {
+<a href=#314 id=314 data-nosnippet>314</a>    <span class="doccomment">/// The `HeartbeatMode` TLS protocol enum.  Values in this enum are taken
+<a href=#315 id=315 data-nosnippet>315</a>    /// from the various RFCs covering TLS, and are listed by IANA.
+<a href=#316 id=316 data-nosnippet>316</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
+<a href=#317 id=317 data-nosnippet>317</a>    </span><span class="attr">#[repr(u8)]
+<a href=#318 id=318 data-nosnippet>318</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">enum </span>HeartbeatMode {
+<a href=#319 id=319 data-nosnippet>319</a>        PeerAllowedToSend =&gt; <span class="number">0x01</span>,
+<a href=#320 id=320 data-nosnippet>320</a>        PeerNotAllowedToSend =&gt; <span class="number">0x02</span>,
+<a href=#321 id=321 data-nosnippet>321</a>    }
+<a href=#322 id=322 data-nosnippet>322</a>}
+<a href=#323 id=323 data-nosnippet>323</a>
+<a href=#324 id=324 data-nosnippet>324</a><span class="macro">enum_builder!</span> {
+<a href=#325 id=325 data-nosnippet>325</a>    <span class="doccomment">/// The `ECCurveType` TLS protocol enum.  Values in this enum are taken
+<a href=#326 id=326 data-nosnippet>326</a>    /// from the various RFCs covering TLS, and are listed by IANA.
+<a href=#327 id=327 data-nosnippet>327</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
+<a href=#328 id=328 data-nosnippet>328</a>    </span><span class="attr">#[repr(u8)]
+<a href=#329 id=329 data-nosnippet>329</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">enum </span>ECCurveType {
+<a href=#330 id=330 data-nosnippet>330</a>        ExplicitPrime =&gt; <span class="number">0x01</span>,
+<a href=#331 id=331 data-nosnippet>331</a>        ExplicitChar2 =&gt; <span class="number">0x02</span>,
+<a href=#332 id=332 data-nosnippet>332</a>        NamedCurve =&gt; <span class="number">0x03</span>,
+<a href=#333 id=333 data-nosnippet>333</a>    }
+<a href=#334 id=334 data-nosnippet>334</a>}
+<a href=#335 id=335 data-nosnippet>335</a>
+<a href=#336 id=336 data-nosnippet>336</a><span class="macro">enum_builder!</span> {
+<a href=#337 id=337 data-nosnippet>337</a>    <span class="doccomment">/// The `PskKeyExchangeMode` TLS protocol enum.  Values in this enum are taken
+<a href=#338 id=338 data-nosnippet>338</a>    /// from the various RFCs covering TLS, and are listed by IANA.
+<a href=#339 id=339 data-nosnippet>339</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
+<a href=#340 id=340 data-nosnippet>340</a>    </span><span class="attr">#[repr(u8)]
+<a href=#341 id=341 data-nosnippet>341</a>    </span><span class="kw">pub enum </span>PskKeyExchangeMode {
+<a href=#342 id=342 data-nosnippet>342</a>        PSK_KE =&gt; <span class="number">0x00</span>,
+<a href=#343 id=343 data-nosnippet>343</a>        PSK_DHE_KE =&gt; <span class="number">0x01</span>,
+<a href=#344 id=344 data-nosnippet>344</a>    }
+<a href=#345 id=345 data-nosnippet>345</a>}
+<a href=#346 id=346 data-nosnippet>346</a>
+<a href=#347 id=347 data-nosnippet>347</a><span class="macro">enum_builder!</span> {
+<a href=#348 id=348 data-nosnippet>348</a>    <span class="doccomment">/// The `KeyUpdateRequest` TLS protocol enum.  Values in this enum are taken
+<a href=#349 id=349 data-nosnippet>349</a>    /// from the various RFCs covering TLS, and are listed by IANA.
+<a href=#350 id=350 data-nosnippet>350</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
+<a href=#351 id=351 data-nosnippet>351</a>    </span><span class="attr">#[repr(u8)]
+<a href=#352 id=352 data-nosnippet>352</a>    </span><span class="kw">pub enum </span>KeyUpdateRequest {
+<a href=#353 id=353 data-nosnippet>353</a>        UpdateNotRequested =&gt; <span class="number">0x00</span>,
+<a href=#354 id=354 data-nosnippet>354</a>        UpdateRequested =&gt; <span class="number">0x01</span>,
+<a href=#355 id=355 data-nosnippet>355</a>    }
+<a href=#356 id=356 data-nosnippet>356</a>}
+<a href=#357 id=357 data-nosnippet>357</a>
+<a href=#358 id=358 data-nosnippet>358</a><span class="macro">enum_builder!</span> {
+<a href=#359 id=359 data-nosnippet>359</a>    <span class="doccomment">/// The `CertificateStatusType` TLS protocol enum.  Values in this enum are taken
+<a href=#360 id=360 data-nosnippet>360</a>    /// from the various RFCs covering TLS, and are listed by IANA.
+<a href=#361 id=361 data-nosnippet>361</a>    /// The `Unknown` item is used when processing unrecognised ordinals.
+<a href=#362 id=362 data-nosnippet>362</a>    </span><span class="attr">#[repr(u8)]
+<a href=#363 id=363 data-nosnippet>363</a>    </span><span class="kw">pub enum </span>CertificateStatusType {
+<a href=#364 id=364 data-nosnippet>364</a>        OCSP =&gt; <span class="number">0x01</span>,
+<a href=#365 id=365 data-nosnippet>365</a>    }
+<a href=#366 id=366 data-nosnippet>366</a>}
+<a href=#367 id=367 data-nosnippet>367</a>
+<a href=#368 id=368 data-nosnippet>368</a><span class="macro">enum_builder!</span> {
+<a href=#369 id=369 data-nosnippet>369</a>    <span class="doccomment">/// The Key Encapsulation Mechanism (`Kem`) type for HPKE operations.
+<a href=#370 id=370 data-nosnippet>370</a>    /// Listed by IANA, as specified in [RFC 9180 Section 7.1]
+<a href=#371 id=371 data-nosnippet>371</a>    ///
+<a href=#372 id=372 data-nosnippet>372</a>    /// [RFC 9180 Section 7.1]: &lt;https://datatracker.ietf.org/doc/html/rfc9180#kemid-values&gt;
+<a href=#373 id=373 data-nosnippet>373</a>    </span><span class="attr">#[repr(u16)]
+<a href=#374 id=374 data-nosnippet>374</a>    </span><span class="kw">pub enum </span>HpkeKem {
+<a href=#375 id=375 data-nosnippet>375</a>        DHKEM_P256_HKDF_SHA256 =&gt; <span class="number">0x0010</span>,
+<a href=#376 id=376 data-nosnippet>376</a>        DHKEM_P384_HKDF_SHA384 =&gt; <span class="number">0x0011</span>,
+<a href=#377 id=377 data-nosnippet>377</a>        DHKEM_P521_HKDF_SHA512 =&gt; <span class="number">0x0012</span>,
+<a href=#378 id=378 data-nosnippet>378</a>        DHKEM_X25519_HKDF_SHA256 =&gt; <span class="number">0x0020</span>,
+<a href=#379 id=379 data-nosnippet>379</a>        DHKEM_X448_HKDF_SHA512 =&gt; <span class="number">0x0021</span>,
+<a href=#380 id=380 data-nosnippet>380</a>    }
+<a href=#381 id=381 data-nosnippet>381</a>}
+<a href=#382 id=382 data-nosnippet>382</a>
+<a href=#383 id=383 data-nosnippet>383</a><span class="macro">enum_builder!</span> {
+<a href=#384 id=384 data-nosnippet>384</a>    <span class="doccomment">/// The Key Derivation Function (`Kdf`) type for HPKE operations.
+<a href=#385 id=385 data-nosnippet>385</a>    /// Listed by IANA, as specified in [RFC 9180 Section 7.2]
+<a href=#386 id=386 data-nosnippet>386</a>    ///
+<a href=#387 id=387 data-nosnippet>387</a>    /// [RFC 9180 Section 7.2]: &lt;https://datatracker.ietf.org/doc/html/rfc9180#name-key-derivation-functions-kd&gt;
+<a href=#388 id=388 data-nosnippet>388</a>    </span><span class="attr">#[repr(u16)]
+<a href=#389 id=389 data-nosnippet>389</a>    #[derive(Default)]
+<a href=#390 id=390 data-nosnippet>390</a>    </span><span class="kw">pub enum </span>HpkeKdf {
+<a href=#391 id=391 data-nosnippet>391</a>        <span class="comment">// TODO(XXX): revisit the default configuration. This is just what Cloudflare ships right now.
+<a href=#392 id=392 data-nosnippet>392</a>        </span><span class="attr">#[default]
+<a href=#393 id=393 data-nosnippet>393</a>        </span>HKDF_SHA256 =&gt; <span class="number">0x0001</span>,
+<a href=#394 id=394 data-nosnippet>394</a>        HKDF_SHA384 =&gt; <span class="number">0x0002</span>,
+<a href=#395 id=395 data-nosnippet>395</a>        HKDF_SHA512 =&gt; <span class="number">0x0003</span>,
 <a href=#396 id=396 data-nosnippet>396</a>    }
 <a href=#397 id=397 data-nosnippet>397</a>}
 <a href=#398 id=398 data-nosnippet>398</a>
 <a href=#399 id=399 data-nosnippet>399</a><span class="macro">enum_builder!</span> {
-<a href=#400 id=400 data-nosnippet>400</a>    <span class="doccomment">/// The Encrypted Client Hello protocol version (`EchVersion`).
-<a href=#401 id=401 data-nosnippet>401</a>    ///
-<a href=#402 id=402 data-nosnippet>402</a>    /// Specified in [draft-ietf-tls-esni Section 4].
-<a href=#403 id=403 data-nosnippet>403</a>    /// TODO(XXX): Update reference once RFC is published.
-<a href=#404 id=404 data-nosnippet>404</a>    ///
-<a href=#405 id=405 data-nosnippet>405</a>    /// [draft-ietf-tls-esni Section 4]: &lt;https://www.ietf.org/archive/id/draft-ietf-tls-esni-17.html#section-4&gt;
-<a href=#406 id=406 data-nosnippet>406</a>    </span><span class="attr">#[repr(u16)]
-<a href=#407 id=407 data-nosnippet>407</a>    </span><span class="kw">pub enum </span>EchVersion {
-<a href=#408 id=408 data-nosnippet>408</a>        V18 =&gt; <span class="number">0xfe0d</span>,
-<a href=#409 id=409 data-nosnippet>409</a>    }
-<a href=#410 id=410 data-nosnippet>410</a>}
-<a href=#411 id=411 data-nosnippet>411</a>
-<a href=#412 id=412 data-nosnippet>412</a><span class="attr">#[cfg(test)]
-<a href=#413 id=413 data-nosnippet>413</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">mod </span>tests {
-<a href=#414 id=414 data-nosnippet>414</a>    <span class="comment">// These tests are intended to provide coverage and
-<a href=#415 id=415 data-nosnippet>415</a>    // check panic-safety of relatively unused values.
-<a href=#416 id=416 data-nosnippet>416</a>
-<a href=#417 id=417 data-nosnippet>417</a>    </span><span class="kw">use </span>std::prelude::v1::<span class="kw-2">*</span>;
-<a href=#418 id=418 data-nosnippet>418</a>
-<a href=#419 id=419 data-nosnippet>419</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
-<a href=#420 id=420 data-nosnippet>420</a>
-<a href=#421 id=421 data-nosnippet>421</a>    <span class="attr">#[test]
-<a href=#422 id=422 data-nosnippet>422</a>    </span><span class="kw">fn </span>test_enums() {
-<a href=#423 id=423 data-nosnippet>423</a>        test_enum8::&lt;HashAlgorithm&gt;(HashAlgorithm::NONE, HashAlgorithm::SHA512);
-<a href=#424 id=424 data-nosnippet>424</a>        test_enum8::&lt;ClientCertificateType&gt;(
-<a href=#425 id=425 data-nosnippet>425</a>            ClientCertificateType::RSASign,
-<a href=#426 id=426 data-nosnippet>426</a>            ClientCertificateType::ECDSAFixedECDH,
-<a href=#427 id=427 data-nosnippet>427</a>        );
-<a href=#428 id=428 data-nosnippet>428</a>        test_enum8::&lt;Compression&gt;(Compression::Null, Compression::LSZ);
-<a href=#429 id=429 data-nosnippet>429</a>        test_enum8::&lt;AlertLevel&gt;(AlertLevel::Warning, AlertLevel::Fatal);
-<a href=#430 id=430 data-nosnippet>430</a>        test_enum8::&lt;HeartbeatMessageType&gt;(
-<a href=#431 id=431 data-nosnippet>431</a>            HeartbeatMessageType::Request,
-<a href=#432 id=432 data-nosnippet>432</a>            HeartbeatMessageType::Response,
-<a href=#433 id=433 data-nosnippet>433</a>        );
-<a href=#434 id=434 data-nosnippet>434</a>        test_enum16::&lt;ExtensionType&gt;(ExtensionType::ServerName, ExtensionType::RenegotiationInfo);
-<a href=#435 id=435 data-nosnippet>435</a>        test_enum8::&lt;ServerNameType&gt;(ServerNameType::HostName, ServerNameType::HostName);
-<a href=#436 id=436 data-nosnippet>436</a>        test_enum16::&lt;NamedCurve&gt;(
-<a href=#437 id=437 data-nosnippet>437</a>            NamedCurve::sect163k1,
-<a href=#438 id=438 data-nosnippet>438</a>            NamedCurve::arbitrary_explicit_char2_curves,
-<a href=#439 id=439 data-nosnippet>439</a>        );
-<a href=#440 id=440 data-nosnippet>440</a>        test_enum16::&lt;NamedGroup&gt;(NamedGroup::secp256r1, NamedGroup::FFDHE8192);
-<a href=#441 id=441 data-nosnippet>441</a>        test_enum8::&lt;ECPointFormat&gt;(
-<a href=#442 id=442 data-nosnippet>442</a>            ECPointFormat::Uncompressed,
-<a href=#443 id=443 data-nosnippet>443</a>            ECPointFormat::ANSIX962CompressedChar2,
-<a href=#444 id=444 data-nosnippet>444</a>        );
-<a href=#445 id=445 data-nosnippet>445</a>        test_enum8::&lt;HeartbeatMode&gt;(
-<a href=#446 id=446 data-nosnippet>446</a>            HeartbeatMode::PeerAllowedToSend,
-<a href=#447 id=447 data-nosnippet>447</a>            HeartbeatMode::PeerNotAllowedToSend,
-<a href=#448 id=448 data-nosnippet>448</a>        );
-<a href=#449 id=449 data-nosnippet>449</a>        test_enum8::&lt;ECCurveType&gt;(ECCurveType::ExplicitPrime, ECCurveType::NamedCurve);
-<a href=#450 id=450 data-nosnippet>450</a>        test_enum8::&lt;PskKeyExchangeMode&gt;(
-<a href=#451 id=451 data-nosnippet>451</a>            PskKeyExchangeMode::PSK_KE,
-<a href=#452 id=452 data-nosnippet>452</a>            PskKeyExchangeMode::PSK_DHE_KE,
-<a href=#453 id=453 data-nosnippet>453</a>        );
-<a href=#454 id=454 data-nosnippet>454</a>        test_enum8::&lt;KeyUpdateRequest&gt;(
-<a href=#455 id=455 data-nosnippet>455</a>            KeyUpdateRequest::UpdateNotRequested,
-<a href=#456 id=456 data-nosnippet>456</a>            KeyUpdateRequest::UpdateRequested,
+<a href=#400 id=400 data-nosnippet>400</a>    <span class="doccomment">/// The Authenticated Encryption with Associated Data (`Aead`) type for HPKE operations.
+<a href=#401 id=401 data-nosnippet>401</a>    /// Listed by IANA, as specified in [RFC 9180 Section 7.3]
+<a href=#402 id=402 data-nosnippet>402</a>    ///
+<a href=#403 id=403 data-nosnippet>403</a>    /// [RFC 9180 Section 7.3]: &lt;https://datatracker.ietf.org/doc/html/rfc9180#name-authenticated-encryption-wi&gt;
+<a href=#404 id=404 data-nosnippet>404</a>    </span><span class="attr">#[repr(u16)]
+<a href=#405 id=405 data-nosnippet>405</a>    #[derive(Default)]
+<a href=#406 id=406 data-nosnippet>406</a>    </span><span class="kw">pub enum </span>HpkeAead {
+<a href=#407 id=407 data-nosnippet>407</a>        <span class="comment">// TODO(XXX): revisit the default configuration. This is just what Cloudflare ships right now.
+<a href=#408 id=408 data-nosnippet>408</a>        </span><span class="attr">#[default]
+<a href=#409 id=409 data-nosnippet>409</a>        </span>AES_128_GCM =&gt; <span class="number">0x0001</span>,
+<a href=#410 id=410 data-nosnippet>410</a>        AES_256_GCM =&gt; <span class="number">0x0002</span>,
+<a href=#411 id=411 data-nosnippet>411</a>        CHACHA20_POLY_1305 =&gt; <span class="number">0x0003</span>,
+<a href=#412 id=412 data-nosnippet>412</a>        EXPORT_ONLY =&gt; <span class="number">0xFFFF</span>,
+<a href=#413 id=413 data-nosnippet>413</a>    }
+<a href=#414 id=414 data-nosnippet>414</a>}
+<a href=#415 id=415 data-nosnippet>415</a>
+<a href=#416 id=416 data-nosnippet>416</a><span class="kw">impl </span>HpkeAead {
+<a href=#417 id=417 data-nosnippet>417</a>    <span class="doccomment">/// Returns the length of the tag for the AEAD algorithm, or none if the AEAD is EXPORT_ONLY.
+<a href=#418 id=418 data-nosnippet>418</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>tag_len(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;usize&gt; {
+<a href=#419 id=419 data-nosnippet>419</a>        <span class="kw">match </span><span class="self">self </span>{
+<a href=#420 id=420 data-nosnippet>420</a>            <span class="comment">// See RFC 9180 Section 7.3, column `Nt`, the length in bytes of the authentication tag
+<a href=#421 id=421 data-nosnippet>421</a>            // for the algorithm.
+<a href=#422 id=422 data-nosnippet>422</a>            // https://www.rfc-editor.org/rfc/rfc9180.html#section-7.3
+<a href=#423 id=423 data-nosnippet>423</a>            </span><span class="self">Self</span>::AES_128_GCM | <span class="self">Self</span>::AES_256_GCM | <span class="self">Self</span>::CHACHA20_POLY_1305 =&gt; <span class="prelude-val">Some</span>(<span class="number">16</span>),
+<a href=#424 id=424 data-nosnippet>424</a>            <span class="kw">_ </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#425 id=425 data-nosnippet>425</a>        }
+<a href=#426 id=426 data-nosnippet>426</a>    }
+<a href=#427 id=427 data-nosnippet>427</a>}
+<a href=#428 id=428 data-nosnippet>428</a>
+<a href=#429 id=429 data-nosnippet>429</a><span class="macro">enum_builder!</span> {
+<a href=#430 id=430 data-nosnippet>430</a>    <span class="doccomment">/// The Encrypted Client Hello protocol version (`EchVersion`).
+<a href=#431 id=431 data-nosnippet>431</a>    ///
+<a href=#432 id=432 data-nosnippet>432</a>    /// Specified in [draft-ietf-tls-esni Section 4].
+<a href=#433 id=433 data-nosnippet>433</a>    /// TODO(XXX): Update reference once RFC is published.
+<a href=#434 id=434 data-nosnippet>434</a>    ///
+<a href=#435 id=435 data-nosnippet>435</a>    /// [draft-ietf-tls-esni Section 4]: &lt;https://www.ietf.org/archive/id/draft-ietf-tls-esni-17.html#section-4&gt;
+<a href=#436 id=436 data-nosnippet>436</a>    </span><span class="attr">#[repr(u16)]
+<a href=#437 id=437 data-nosnippet>437</a>    </span><span class="kw">pub enum </span>EchVersion {
+<a href=#438 id=438 data-nosnippet>438</a>        V18 =&gt; <span class="number">0xfe0d</span>,
+<a href=#439 id=439 data-nosnippet>439</a>    }
+<a href=#440 id=440 data-nosnippet>440</a>}
+<a href=#441 id=441 data-nosnippet>441</a>
+<a href=#442 id=442 data-nosnippet>442</a><span class="attr">#[cfg(test)]
+<a href=#443 id=443 data-nosnippet>443</a></span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">mod </span>tests {
+<a href=#444 id=444 data-nosnippet>444</a>    <span class="comment">// These tests are intended to provide coverage and
+<a href=#445 id=445 data-nosnippet>445</a>    // check panic-safety of relatively unused values.
+<a href=#446 id=446 data-nosnippet>446</a>
+<a href=#447 id=447 data-nosnippet>447</a>    </span><span class="kw">use </span>std::prelude::v1::<span class="kw-2">*</span>;
+<a href=#448 id=448 data-nosnippet>448</a>
+<a href=#449 id=449 data-nosnippet>449</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#450 id=450 data-nosnippet>450</a>
+<a href=#451 id=451 data-nosnippet>451</a>    <span class="attr">#[test]
+<a href=#452 id=452 data-nosnippet>452</a>    </span><span class="kw">fn </span>test_enums() {
+<a href=#453 id=453 data-nosnippet>453</a>        test_enum8::&lt;HashAlgorithm&gt;(HashAlgorithm::NONE, HashAlgorithm::SHA512);
+<a href=#454 id=454 data-nosnippet>454</a>        test_enum8::&lt;ClientCertificateType&gt;(
+<a href=#455 id=455 data-nosnippet>455</a>            ClientCertificateType::RSASign,
+<a href=#456 id=456 data-nosnippet>456</a>            ClientCertificateType::ECDSAFixedECDH,
 <a href=#457 id=457 data-nosnippet>457</a>        );
-<a href=#458 id=458 data-nosnippet>458</a>        test_enum8::&lt;CertificateStatusType&gt;(
-<a href=#459 id=459 data-nosnippet>459</a>            CertificateStatusType::OCSP,
-<a href=#460 id=460 data-nosnippet>460</a>            CertificateStatusType::OCSP,
-<a href=#461 id=461 data-nosnippet>461</a>        );
-<a href=#462 id=462 data-nosnippet>462</a>    }
-<a href=#463 id=463 data-nosnippet>463</a>
-<a href=#464 id=464 data-nosnippet>464</a>    <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>test_enum8&lt;T: <span class="kw">for</span>&lt;<span class="lifetime">'a</span>&gt; Codec&lt;<span class="lifetime">'a</span>&gt;&gt;(first: T, last: T) {
-<a href=#465 id=465 data-nosnippet>465</a>        <span class="kw">let </span>first_v = get8(<span class="kw-2">&amp;</span>first);
-<a href=#466 id=466 data-nosnippet>466</a>        <span class="kw">let </span>last_v = get8(<span class="kw-2">&amp;</span>last);
-<a href=#467 id=467 data-nosnippet>467</a>
-<a href=#468 id=468 data-nosnippet>468</a>        <span class="kw">for </span>val <span class="kw">in </span>first_v..last_v + <span class="number">1 </span>{
-<a href=#469 id=469 data-nosnippet>469</a>            <span class="kw">let </span><span class="kw-2">mut </span>buf = Vec::new();
-<a href=#470 id=470 data-nosnippet>470</a>            val.encode(<span class="kw-2">&amp;mut </span>buf);
-<a href=#471 id=471 data-nosnippet>471</a>            <span class="macro">assert_eq!</span>(buf.len(), <span class="number">1</span>);
-<a href=#472 id=472 data-nosnippet>472</a>
-<a href=#473 id=473 data-nosnippet>473</a>            <span class="kw">let </span>t = T::read_bytes(<span class="kw-2">&amp;</span>buf).unwrap();
-<a href=#474 id=474 data-nosnippet>474</a>            <span class="macro">assert_eq!</span>(val, get8(<span class="kw-2">&amp;</span>t));
-<a href=#475 id=475 data-nosnippet>475</a>        }
-<a href=#476 id=476 data-nosnippet>476</a>    }
-<a href=#477 id=477 data-nosnippet>477</a>
-<a href=#478 id=478 data-nosnippet>478</a>    <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>test_enum16&lt;T: <span class="kw">for</span>&lt;<span class="lifetime">'a</span>&gt; Codec&lt;<span class="lifetime">'a</span>&gt;&gt;(first: T, last: T) {
-<a href=#479 id=479 data-nosnippet>479</a>        <span class="kw">let </span>first_v = get16(<span class="kw-2">&amp;</span>first);
-<a href=#480 id=480 data-nosnippet>480</a>        <span class="kw">let </span>last_v = get16(<span class="kw-2">&amp;</span>last);
-<a href=#481 id=481 data-nosnippet>481</a>
-<a href=#482 id=482 data-nosnippet>482</a>        <span class="kw">for </span>val <span class="kw">in </span>first_v..last_v + <span class="number">1 </span>{
-<a href=#483 id=483 data-nosnippet>483</a>            <span class="kw">let </span><span class="kw-2">mut </span>buf = Vec::new();
-<a href=#484 id=484 data-nosnippet>484</a>            val.encode(<span class="kw-2">&amp;mut </span>buf);
-<a href=#485 id=485 data-nosnippet>485</a>            <span class="macro">assert_eq!</span>(buf.len(), <span class="number">2</span>);
-<a href=#486 id=486 data-nosnippet>486</a>
-<a href=#487 id=487 data-nosnippet>487</a>            <span class="kw">let </span>t = T::read_bytes(<span class="kw-2">&amp;</span>buf).unwrap();
-<a href=#488 id=488 data-nosnippet>488</a>            <span class="macro">assert_eq!</span>(val, get16(<span class="kw-2">&amp;</span>t));
-<a href=#489 id=489 data-nosnippet>489</a>        }
-<a href=#490 id=490 data-nosnippet>490</a>    }
-<a href=#491 id=491 data-nosnippet>491</a>
-<a href=#492 id=492 data-nosnippet>492</a>    <span class="kw">fn </span>get8&lt;T: <span class="kw">for</span>&lt;<span class="lifetime">'a</span>&gt; Codec&lt;<span class="lifetime">'a</span>&gt;&gt;(enum_value: <span class="kw-2">&amp;</span>T) -&gt; u8 {
-<a href=#493 id=493 data-nosnippet>493</a>        <span class="kw">let </span>enc = enum_value.get_encoding();
-<a href=#494 id=494 data-nosnippet>494</a>        <span class="macro">assert_eq!</span>(enc.len(), <span class="number">1</span>);
-<a href=#495 id=495 data-nosnippet>495</a>        enc[<span class="number">0</span>]
-<a href=#496 id=496 data-nosnippet>496</a>    }
-<a href=#497 id=497 data-nosnippet>497</a>
-<a href=#498 id=498 data-nosnippet>498</a>    <span class="kw">fn </span>get16&lt;T: <span class="kw">for</span>&lt;<span class="lifetime">'a</span>&gt; Codec&lt;<span class="lifetime">'a</span>&gt;&gt;(enum_value: <span class="kw-2">&amp;</span>T) -&gt; u16 {
-<a href=#499 id=499 data-nosnippet>499</a>        <span class="kw">let </span>enc = enum_value.get_encoding();
-<a href=#500 id=500 data-nosnippet>500</a>        <span class="macro">assert_eq!</span>(enc.len(), <span class="number">2</span>);
-<a href=#501 id=501 data-nosnippet>501</a>        (enc[<span class="number">0</span>] <span class="kw">as </span>u16 &gt;&gt; <span class="number">8</span>) | (enc[<span class="number">1</span>] <span class="kw">as </span>u16)
-<a href=#502 id=502 data-nosnippet>502</a>    }
-<a href=#503 id=503 data-nosnippet>503</a>}
+<a href=#458 id=458 data-nosnippet>458</a>        test_enum8::&lt;Compression&gt;(Compression::Null, Compression::LSZ);
+<a href=#459 id=459 data-nosnippet>459</a>        test_enum8::&lt;AlertLevel&gt;(AlertLevel::Warning, AlertLevel::Fatal);
+<a href=#460 id=460 data-nosnippet>460</a>        test_enum8::&lt;HeartbeatMessageType&gt;(
+<a href=#461 id=461 data-nosnippet>461</a>            HeartbeatMessageType::Request,
+<a href=#462 id=462 data-nosnippet>462</a>            HeartbeatMessageType::Response,
+<a href=#463 id=463 data-nosnippet>463</a>        );
+<a href=#464 id=464 data-nosnippet>464</a>        test_enum16::&lt;ExtensionType&gt;(ExtensionType::ServerName, ExtensionType::RenegotiationInfo);
+<a href=#465 id=465 data-nosnippet>465</a>        test_enum8::&lt;ServerNameType&gt;(ServerNameType::HostName, ServerNameType::HostName);
+<a href=#466 id=466 data-nosnippet>466</a>        test_enum16::&lt;NamedCurve&gt;(
+<a href=#467 id=467 data-nosnippet>467</a>            NamedCurve::sect163k1,
+<a href=#468 id=468 data-nosnippet>468</a>            NamedCurve::arbitrary_explicit_char2_curves,
+<a href=#469 id=469 data-nosnippet>469</a>        );
+<a href=#470 id=470 data-nosnippet>470</a>        test_enum16::&lt;NamedGroup&gt;(NamedGroup::secp256r1, NamedGroup::FFDHE8192);
+<a href=#471 id=471 data-nosnippet>471</a>        test_enum8::&lt;ECPointFormat&gt;(
+<a href=#472 id=472 data-nosnippet>472</a>            ECPointFormat::Uncompressed,
+<a href=#473 id=473 data-nosnippet>473</a>            ECPointFormat::ANSIX962CompressedChar2,
+<a href=#474 id=474 data-nosnippet>474</a>        );
+<a href=#475 id=475 data-nosnippet>475</a>        test_enum8::&lt;HeartbeatMode&gt;(
+<a href=#476 id=476 data-nosnippet>476</a>            HeartbeatMode::PeerAllowedToSend,
+<a href=#477 id=477 data-nosnippet>477</a>            HeartbeatMode::PeerNotAllowedToSend,
+<a href=#478 id=478 data-nosnippet>478</a>        );
+<a href=#479 id=479 data-nosnippet>479</a>        test_enum8::&lt;ECCurveType&gt;(ECCurveType::ExplicitPrime, ECCurveType::NamedCurve);
+<a href=#480 id=480 data-nosnippet>480</a>        test_enum8::&lt;PskKeyExchangeMode&gt;(
+<a href=#481 id=481 data-nosnippet>481</a>            PskKeyExchangeMode::PSK_KE,
+<a href=#482 id=482 data-nosnippet>482</a>            PskKeyExchangeMode::PSK_DHE_KE,
+<a href=#483 id=483 data-nosnippet>483</a>        );
+<a href=#484 id=484 data-nosnippet>484</a>        test_enum8::&lt;KeyUpdateRequest&gt;(
+<a href=#485 id=485 data-nosnippet>485</a>            KeyUpdateRequest::UpdateNotRequested,
+<a href=#486 id=486 data-nosnippet>486</a>            KeyUpdateRequest::UpdateRequested,
+<a href=#487 id=487 data-nosnippet>487</a>        );
+<a href=#488 id=488 data-nosnippet>488</a>        test_enum8::&lt;CertificateStatusType&gt;(
+<a href=#489 id=489 data-nosnippet>489</a>            CertificateStatusType::OCSP,
+<a href=#490 id=490 data-nosnippet>490</a>            CertificateStatusType::OCSP,
+<a href=#491 id=491 data-nosnippet>491</a>        );
+<a href=#492 id=492 data-nosnippet>492</a>    }
+<a href=#493 id=493 data-nosnippet>493</a>
+<a href=#494 id=494 data-nosnippet>494</a>    <span class="attr">#[test]
+<a href=#495 id=495 data-nosnippet>495</a>    </span><span class="kw">fn </span>test_is_post_quantum() {
+<a href=#496 id=496 data-nosnippet>496</a>        <span class="kw">for </span>group <span class="kw">in </span>[
+<a href=#497 id=497 data-nosnippet>497</a>            NamedGroup::MLKEM768,
+<a href=#498 id=498 data-nosnippet>498</a>            NamedGroup::X25519MLKEM768,
+<a href=#499 id=499 data-nosnippet>499</a>            NamedGroup::secp256r1MLKEM768,
+<a href=#500 id=500 data-nosnippet>500</a>        ] {
+<a href=#501 id=501 data-nosnippet>501</a>            <span class="macro">assert!</span>(group.post_quantum_secure(), <span class="string">"{group:?}"</span>);
+<a href=#502 id=502 data-nosnippet>502</a>        }
+<a href=#503 id=503 data-nosnippet>503</a>
+<a href=#504 id=504 data-nosnippet>504</a>        <span class="kw">for </span>group <span class="kw">in </span>[
+<a href=#505 id=505 data-nosnippet>505</a>            NamedGroup::X25519,
+<a href=#506 id=506 data-nosnippet>506</a>            NamedGroup::secp256r1,
+<a href=#507 id=507 data-nosnippet>507</a>            NamedGroup::FFDHE2048,
+<a href=#508 id=508 data-nosnippet>508</a>            NamedGroup::Unknown(<span class="number">0xfe00</span>),
+<a href=#509 id=509 data-nosnippet>509</a>        ] {
+<a href=#510 id=510 data-nosnippet>510</a>            <span class="macro">assert!</span>(!group.post_quantum_secure(), <span class="string">"{group:?}"</span>);
+<a href=#511 id=511 data-nosnippet>511</a>        }
+<a href=#512 id=512 data-nosnippet>512</a>    }
+<a href=#513 id=513 data-nosnippet>513</a>
+<a href=#514 id=514 data-nosnippet>514</a>    <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>test_enum8&lt;T: <span class="kw">for</span>&lt;<span class="lifetime">'a</span>&gt; Codec&lt;<span class="lifetime">'a</span>&gt;&gt;(first: T, last: T) {
+<a href=#515 id=515 data-nosnippet>515</a>        <span class="kw">let </span>first_v = get8(<span class="kw-2">&amp;</span>first);
+<a href=#516 id=516 data-nosnippet>516</a>        <span class="kw">let </span>last_v = get8(<span class="kw-2">&amp;</span>last);
+<a href=#517 id=517 data-nosnippet>517</a>
+<a href=#518 id=518 data-nosnippet>518</a>        <span class="kw">for </span>val <span class="kw">in </span>first_v..last_v + <span class="number">1 </span>{
+<a href=#519 id=519 data-nosnippet>519</a>            <span class="kw">let </span><span class="kw-2">mut </span>buf = Vec::new();
+<a href=#520 id=520 data-nosnippet>520</a>            val.encode(<span class="kw-2">&amp;mut </span>buf);
+<a href=#521 id=521 data-nosnippet>521</a>            <span class="macro">assert_eq!</span>(buf.len(), <span class="number">1</span>);
+<a href=#522 id=522 data-nosnippet>522</a>
+<a href=#523 id=523 data-nosnippet>523</a>            <span class="kw">let </span>t = T::read_bytes(<span class="kw-2">&amp;</span>buf).unwrap();
+<a href=#524 id=524 data-nosnippet>524</a>            <span class="macro">assert_eq!</span>(val, get8(<span class="kw-2">&amp;</span>t));
+<a href=#525 id=525 data-nosnippet>525</a>        }
+<a href=#526 id=526 data-nosnippet>526</a>    }
+<a href=#527 id=527 data-nosnippet>527</a>
+<a href=#528 id=528 data-nosnippet>528</a>    <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>test_enum16&lt;T: <span class="kw">for</span>&lt;<span class="lifetime">'a</span>&gt; Codec&lt;<span class="lifetime">'a</span>&gt;&gt;(first: T, last: T) {
+<a href=#529 id=529 data-nosnippet>529</a>        <span class="kw">let </span>first_v = get16(<span class="kw-2">&amp;</span>first);
+<a href=#530 id=530 data-nosnippet>530</a>        <span class="kw">let </span>last_v = get16(<span class="kw-2">&amp;</span>last);
+<a href=#531 id=531 data-nosnippet>531</a>
+<a href=#532 id=532 data-nosnippet>532</a>        <span class="kw">for </span>val <span class="kw">in </span>first_v..last_v + <span class="number">1 </span>{
+<a href=#533 id=533 data-nosnippet>533</a>            <span class="kw">let </span><span class="kw-2">mut </span>buf = Vec::new();
+<a href=#534 id=534 data-nosnippet>534</a>            val.encode(<span class="kw-2">&amp;mut </span>buf);
+<a href=#535 id=535 data-nosnippet>535</a>            <span class="macro">assert_eq!</span>(buf.len(), <span class="number">2</span>);
+<a href=#536 id=536 data-nosnippet>536</a>
+<a href=#537 id=537 data-nosnippet>537</a>            <span class="kw">let </span>t = T::read_bytes(<span class="kw-2">&amp;</span>buf).unwrap();
+<a href=#538 id=538 data-nosnippet>538</a>            <span class="macro">assert_eq!</span>(val, get16(<span class="kw-2">&amp;</span>t));
+<a href=#539 id=539 data-nosnippet>539</a>        }
+<a href=#540 id=540 data-nosnippet>540</a>    }
+<a href=#541 id=541 data-nosnippet>541</a>
+<a href=#542 id=542 data-nosnippet>542</a>    <span class="kw">fn </span>get8&lt;T: <span class="kw">for</span>&lt;<span class="lifetime">'a</span>&gt; Codec&lt;<span class="lifetime">'a</span>&gt;&gt;(enum_value: <span class="kw-2">&amp;</span>T) -&gt; u8 {
+<a href=#543 id=543 data-nosnippet>543</a>        <span class="kw">let </span>enc = enum_value.get_encoding();
+<a href=#544 id=544 data-nosnippet>544</a>        <span class="macro">assert_eq!</span>(enc.len(), <span class="number">1</span>);
+<a href=#545 id=545 data-nosnippet>545</a>        enc[<span class="number">0</span>]
+<a href=#546 id=546 data-nosnippet>546</a>    }
+<a href=#547 id=547 data-nosnippet>547</a>
+<a href=#548 id=548 data-nosnippet>548</a>    <span class="kw">fn </span>get16&lt;T: <span class="kw">for</span>&lt;<span class="lifetime">'a</span>&gt; Codec&lt;<span class="lifetime">'a</span>&gt;&gt;(enum_value: <span class="kw-2">&amp;</span>T) -&gt; u16 {
+<a href=#549 id=549 data-nosnippet>549</a>        <span class="kw">let </span>enc = enum_value.get_encoding();
+<a href=#550 id=550 data-nosnippet>550</a>        <span class="macro">assert_eq!</span>(enc.len(), <span class="number">2</span>);
+<a href=#551 id=551 data-nosnippet>551</a>        (enc[<span class="number">0</span>] <span class="kw">as </span>u16 &gt;&gt; <span class="number">8</span>) | (enc[<span class="number">1</span>] <span class="kw">as </span>u16)
+<a href=#552 id=552 data-nosnippet>552</a>    }
+<a href=#553 id=553 data-nosnippet>553</a>}
 </code></pre></div></section></main></body></html>

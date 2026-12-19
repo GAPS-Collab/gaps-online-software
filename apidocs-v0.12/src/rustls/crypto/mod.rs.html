@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-0.23.48/src/crypto/mod.rs`."><title>mod.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="rustls" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">rustls/crypto/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">use </span>alloc::boxed::Box;
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-0.23.49/src/crypto/mod.rs`."><title>mod.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="rustls" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">rustls/crypto/</div>mod.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">use </span>alloc::boxed::Box;
 <a href=#2 id=2 data-nosnippet>2</a><span class="kw">use </span>alloc::vec::Vec;
 <a href=#3 id=3 data-nosnippet>3</a><span class="kw">use </span>core::fmt::Debug;
 <a href=#4 id=4 data-nosnippet>4</a>
@@ -196,8 +196,8 @@
 <a href=#196 id=196 data-nosnippet>196</a>    <span class="doccomment">/// List of supported key exchange groups, in preference order -- the
 <a href=#197 id=197 data-nosnippet>197</a>    /// first element is the highest priority.
 <a href=#198 id=198 data-nosnippet>198</a>    ///
-<a href=#199 id=199 data-nosnippet>199</a>    /// The first element in this list is the _default key share algorithm_,
-<a href=#200 id=200 data-nosnippet>200</a>    /// and in TLS1.3 a key share for it is sent in the client hello.
+<a href=#199 id=199 data-nosnippet>199</a>    /// In TLS1.3, a client sends key shares for the groups chosen from this list by
+<a href=#200 id=200 data-nosnippet>200</a>    /// [`ClientConfig::kx_selector`][crate::client::ClientConfig::kx_selector].
 <a href=#201 id=201 data-nosnippet>201</a>    ///
 <a href=#202 id=202 data-nosnippet>202</a>    /// The `SupportedKxGroup` type carries both configuration and implementation.
 <a href=#203 id=203 data-nosnippet>203</a>    </span><span class="kw">pub </span>kx_groups: Vec&lt;<span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw">dyn </span>SupportedKxGroup&gt;,
@@ -550,238 +550,245 @@
 <a href=#550 id=550 data-nosnippet>550</a>    ///    This optimization is permitted and described in
 <a href=#551 id=551 data-nosnippet>551</a>    ///    &lt;https://www.ietf.org/archive/id/draft-ietf-tls-hybrid-design-11.html#section-3.2&gt;
 <a href=#552 id=552 data-nosnippet>552</a>    ///
-<a href=#553 id=553 data-nosnippet>553</a>    /// Both of these only happen if the classical algorithm appears separately in
-<a href=#554 id=554 data-nosnippet>554</a>    /// the client's [`CryptoProvider::kx_groups`], and if the hybrid algorithm appears
-<a href=#555 id=555 data-nosnippet>555</a>    /// first in that list.
-<a href=#556 id=556 data-nosnippet>556</a>    ///
-<a href=#557 id=557 data-nosnippet>557</a>    /// # How it works
-<a href=#558 id=558 data-nosnippet>558</a>    /// This function is only called by rustls for clients.  It is called when
-<a href=#559 id=559 data-nosnippet>559</a>    /// constructing the initial `ClientHello`.  rustls follows these steps:
-<a href=#560 id=560 data-nosnippet>560</a>    ///
-<a href=#561 id=561 data-nosnippet>561</a>    /// 1. If the return value is `None`, nothing further happens.
-<a href=#562 id=562 data-nosnippet>562</a>    /// 2. If the given [`NamedGroup`] does not appear in
-<a href=#563 id=563 data-nosnippet>563</a>    ///    [`CryptoProvider::kx_groups`], nothing further happens.
-<a href=#564 id=564 data-nosnippet>564</a>    /// 3. The given key share is added to the `ClientHello`, after the hybrid entry.
-<a href=#565 id=565 data-nosnippet>565</a>    ///
-<a href=#566 id=566 data-nosnippet>566</a>    /// Then, one of three things may happen when the server replies to the `ClientHello`:
-<a href=#567 id=567 data-nosnippet>567</a>    ///
-<a href=#568 id=568 data-nosnippet>568</a>    /// 1. The server sends a `HelloRetryRequest`.  Everything is thrown away and
-<a href=#569 id=569 data-nosnippet>569</a>    ///    we start again.
-<a href=#570 id=570 data-nosnippet>570</a>    /// 2. The server agrees to our hybrid key exchange: rustls calls
-<a href=#571 id=571 data-nosnippet>571</a>    ///    [`ActiveKeyExchange::complete()`] consuming `self`.
-<a href=#572 id=572 data-nosnippet>572</a>    /// 3. The server agrees to our classical key exchange: rustls calls
-<a href=#573 id=573 data-nosnippet>573</a>    ///    [`ActiveKeyExchange::complete_hybrid_component()`] which
-<a href=#574 id=574 data-nosnippet>574</a>    ///    discards the hybrid key data, and completes just the classical key exchange.
-<a href=#575 id=575 data-nosnippet>575</a>    </span><span class="kw">fn </span>hybrid_component(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;(NamedGroup, <span class="kw-2">&amp;</span>[u8])&gt; {
-<a href=#576 id=576 data-nosnippet>576</a>        <span class="prelude-val">None
-<a href=#577 id=577 data-nosnippet>577</a>    </span>}
-<a href=#578 id=578 data-nosnippet>578</a>
-<a href=#579 id=579 data-nosnippet>579</a>    <span class="doccomment">/// Completes the classical component of the key exchange, given the peer's public key.
-<a href=#580 id=580 data-nosnippet>580</a>    ///
-<a href=#581 id=581 data-nosnippet>581</a>    /// This is only called if `hybrid_component` returns `Some(_)`.
-<a href=#582 id=582 data-nosnippet>582</a>    ///
-<a href=#583 id=583 data-nosnippet>583</a>    /// This method must return an error if `peer_pub_key` is invalid: either
-<a href=#584 id=584 data-nosnippet>584</a>    /// mis-encoded, or an invalid public key (such as, but not limited to, being
-<a href=#585 id=585 data-nosnippet>585</a>    /// in a small order subgroup).
-<a href=#586 id=586 data-nosnippet>586</a>    ///
-<a href=#587 id=587 data-nosnippet>587</a>    /// The shared secret is returned as a [`SharedSecret`] which can be constructed
-<a href=#588 id=588 data-nosnippet>588</a>    /// from a `&amp;[u8]`.
+<a href=#553 id=553 data-nosnippet>553</a>    /// Both of these only happen if
+<a href=#554 id=554 data-nosnippet>554</a>    /// [`ClientConfig::kx_selector`][crate::client::ClientConfig::kx_selector] selects both
+<a href=#555 id=555 data-nosnippet>555</a>    /// the hybrid group and its classical component group, and the hybrid group comes first in
+<a href=#556 id=556 data-nosnippet>556</a>    /// [`CryptoProvider::kx_groups`].
+<a href=#557 id=557 data-nosnippet>557</a>    ///
+<a href=#558 id=558 data-nosnippet>558</a>    /// # How it works
+<a href=#559 id=559 data-nosnippet>559</a>    /// This function is only called by rustls for clients.  It is called when
+<a href=#560 id=560 data-nosnippet>560</a>    /// constructing the initial `ClientHello`, for each group chosen by
+<a href=#561 id=561 data-nosnippet>561</a>    /// [`ClientConfig::kx_selector`][crate::client::ClientConfig::kx_selector], in the order
+<a href=#562 id=562 data-nosnippet>562</a>    /// of [`CryptoProvider::kx_groups`].  rustls follows these steps:
+<a href=#563 id=563 data-nosnippet>563</a>    ///
+<a href=#564 id=564 data-nosnippet>564</a>    /// 1. If the return value is `None`, nothing further happens.
+<a href=#565 id=565 data-nosnippet>565</a>    /// 2. If the given [`NamedGroup`] is not usable with TLS1.3, was not also chosen by the
+<a href=#566 id=566 data-nosnippet>566</a>    ///    selector, or already has a key share, nothing further happens.
+<a href=#567 id=567 data-nosnippet>567</a>    /// 3. Otherwise, the given key share is also added to the `ClientHello`, instead of
+<a href=#568 id=568 data-nosnippet>568</a>    ///    starting a separate key exchange for the component group.
+<a href=#569 id=569 data-nosnippet>569</a>    ///
+<a href=#570 id=570 data-nosnippet>570</a>    /// The key shares are sent in the order of [`CryptoProvider::kx_groups`].
+<a href=#571 id=571 data-nosnippet>571</a>    ///
+<a href=#572 id=572 data-nosnippet>572</a>    /// Then, one of three things may happen when the server replies to the `ClientHello`:
+<a href=#573 id=573 data-nosnippet>573</a>    ///
+<a href=#574 id=574 data-nosnippet>574</a>    /// 1. The server sends a `HelloRetryRequest`.  If it names a group, the key exchanges
+<a href=#575 id=575 data-nosnippet>575</a>    ///    are discarded and the next `ClientHello` has a key share for only that group.
+<a href=#576 id=576 data-nosnippet>576</a>    ///    Otherwise, the same key shares are offered again in the next `ClientHello`.
+<a href=#577 id=577 data-nosnippet>577</a>    /// 2. The server agrees to our hybrid key exchange: rustls calls
+<a href=#578 id=578 data-nosnippet>578</a>    ///    [`ActiveKeyExchange::complete()`] consuming `self`.
+<a href=#579 id=579 data-nosnippet>579</a>    /// 3. The server agrees to our classical key exchange: rustls calls
+<a href=#580 id=580 data-nosnippet>580</a>    ///    [`ActiveKeyExchange::complete_hybrid_component()`] which
+<a href=#581 id=581 data-nosnippet>581</a>    ///    discards the hybrid key data, and completes just the classical key exchange.
+<a href=#582 id=582 data-nosnippet>582</a>    </span><span class="kw">fn </span>hybrid_component(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;(NamedGroup, <span class="kw-2">&amp;</span>[u8])&gt; {
+<a href=#583 id=583 data-nosnippet>583</a>        <span class="prelude-val">None
+<a href=#584 id=584 data-nosnippet>584</a>    </span>}
+<a href=#585 id=585 data-nosnippet>585</a>
+<a href=#586 id=586 data-nosnippet>586</a>    <span class="doccomment">/// Completes the classical component of the key exchange, given the peer's public key.
+<a href=#587 id=587 data-nosnippet>587</a>    ///
+<a href=#588 id=588 data-nosnippet>588</a>    /// This is only called if `hybrid_component` returns `Some(_)`.
 <a href=#589 id=589 data-nosnippet>589</a>    ///
-<a href=#590 id=590 data-nosnippet>590</a>    /// See the documentation on [`Self::hybrid_component()`] for explanation.
-<a href=#591 id=591 data-nosnippet>591</a>    </span><span class="kw">fn </span>complete_hybrid_component(
-<a href=#592 id=592 data-nosnippet>592</a>        <span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;,
-<a href=#593 id=593 data-nosnippet>593</a>        _peer_pub_key: <span class="kw-2">&amp;</span>[u8],
-<a href=#594 id=594 data-nosnippet>594</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;SharedSecret, Error&gt; {
-<a href=#595 id=595 data-nosnippet>595</a>        <span class="macro">unreachable!</span>(<span class="string">"only called if `hybrid_component()` implemented"</span>)
-<a href=#596 id=596 data-nosnippet>596</a>    }
-<a href=#597 id=597 data-nosnippet>597</a>
-<a href=#598 id=598 data-nosnippet>598</a>    <span class="doccomment">/// Return the public key being used.
-<a href=#599 id=599 data-nosnippet>599</a>    ///
-<a href=#600 id=600 data-nosnippet>600</a>    /// For ECDHE, the encoding required is defined in
-<a href=#601 id=601 data-nosnippet>601</a>    /// [RFC8446 section 4.2.8.2](https://www.rfc-editor.org/rfc/rfc8446#section-4.2.8.2).
-<a href=#602 id=602 data-nosnippet>602</a>    ///
-<a href=#603 id=603 data-nosnippet>603</a>    /// For FFDHE, the encoding required is defined in
-<a href=#604 id=604 data-nosnippet>604</a>    /// [RFC8446 section 4.2.8.1](https://www.rfc-editor.org/rfc/rfc8446#section-4.2.8.1).
-<a href=#605 id=605 data-nosnippet>605</a>    </span><span class="kw">fn </span>pub_key(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>[u8];
-<a href=#606 id=606 data-nosnippet>606</a>
-<a href=#607 id=607 data-nosnippet>607</a>    <span class="doccomment">/// FFDHE group the `ActiveKeyExchange` is operating in.
-<a href=#608 id=608 data-nosnippet>608</a>    ///
-<a href=#609 id=609 data-nosnippet>609</a>    /// Return `None` if this group is not a FFDHE one.
-<a href=#610 id=610 data-nosnippet>610</a>    ///
-<a href=#611 id=611 data-nosnippet>611</a>    /// The default implementation calls `FfdheGroup::from_named_group`: this function
-<a href=#612 id=612 data-nosnippet>612</a>    /// is extremely linker-unfriendly so it is recommended all key exchange implementers
-<a href=#613 id=613 data-nosnippet>613</a>    /// provide this function.
-<a href=#614 id=614 data-nosnippet>614</a>    ///
-<a href=#615 id=615 data-nosnippet>615</a>    /// `rustls::ffdhe_groups` contains suitable values to return from this,
-<a href=#616 id=616 data-nosnippet>616</a>    /// for example [`rustls::ffdhe_groups::FFDHE2048`][crate::ffdhe_groups::FFDHE2048].
-<a href=#617 id=617 data-nosnippet>617</a>    </span><span class="kw">fn </span>ffdhe_group(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;FfdheGroup&lt;<span class="lifetime">'static</span>&gt;&gt; {
-<a href=#618 id=618 data-nosnippet>618</a>        <span class="attr">#[allow(deprecated)]
-<a href=#619 id=619 data-nosnippet>619</a>        </span>FfdheGroup::from_named_group(<span class="self">self</span>.group())
-<a href=#620 id=620 data-nosnippet>620</a>    }
-<a href=#621 id=621 data-nosnippet>621</a>
-<a href=#622 id=622 data-nosnippet>622</a>    <span class="doccomment">/// Return the group being used.
-<a href=#623 id=623 data-nosnippet>623</a>    </span><span class="kw">fn </span>group(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; NamedGroup;
-<a href=#624 id=624 data-nosnippet>624</a>}
-<a href=#625 id=625 data-nosnippet>625</a>
-<a href=#626 id=626 data-nosnippet>626</a><span class="doccomment">/// The result from [`SupportedKxGroup::start_and_complete()`].
-<a href=#627 id=627 data-nosnippet>627</a></span><span class="kw">pub struct </span>CompletedKeyExchange {
-<a href=#628 id=628 data-nosnippet>628</a>    <span class="doccomment">/// Which group was used.
-<a href=#629 id=629 data-nosnippet>629</a>    </span><span class="kw">pub </span>group: NamedGroup,
-<a href=#630 id=630 data-nosnippet>630</a>
-<a href=#631 id=631 data-nosnippet>631</a>    <span class="doccomment">/// Our key share (sometimes a public key).
-<a href=#632 id=632 data-nosnippet>632</a>    </span><span class="kw">pub </span>pub_key: Vec&lt;u8&gt;,
-<a href=#633 id=633 data-nosnippet>633</a>
-<a href=#634 id=634 data-nosnippet>634</a>    <span class="doccomment">/// The computed shared secret.
-<a href=#635 id=635 data-nosnippet>635</a>    </span><span class="kw">pub </span>secret: SharedSecret,
-<a href=#636 id=636 data-nosnippet>636</a>}
+<a href=#590 id=590 data-nosnippet>590</a>    /// This method must return an error if `peer_pub_key` is invalid: either
+<a href=#591 id=591 data-nosnippet>591</a>    /// mis-encoded, or an invalid public key (such as, but not limited to, being
+<a href=#592 id=592 data-nosnippet>592</a>    /// in a small order subgroup).
+<a href=#593 id=593 data-nosnippet>593</a>    ///
+<a href=#594 id=594 data-nosnippet>594</a>    /// The shared secret is returned as a [`SharedSecret`] which can be constructed
+<a href=#595 id=595 data-nosnippet>595</a>    /// from a `&amp;[u8]`.
+<a href=#596 id=596 data-nosnippet>596</a>    ///
+<a href=#597 id=597 data-nosnippet>597</a>    /// See the documentation on [`Self::hybrid_component()`] for explanation.
+<a href=#598 id=598 data-nosnippet>598</a>    </span><span class="kw">fn </span>complete_hybrid_component(
+<a href=#599 id=599 data-nosnippet>599</a>        <span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;,
+<a href=#600 id=600 data-nosnippet>600</a>        _peer_pub_key: <span class="kw-2">&amp;</span>[u8],
+<a href=#601 id=601 data-nosnippet>601</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;SharedSecret, Error&gt; {
+<a href=#602 id=602 data-nosnippet>602</a>        <span class="macro">unreachable!</span>(<span class="string">"only called if `hybrid_component()` implemented"</span>)
+<a href=#603 id=603 data-nosnippet>603</a>    }
+<a href=#604 id=604 data-nosnippet>604</a>
+<a href=#605 id=605 data-nosnippet>605</a>    <span class="doccomment">/// Return the public key being used.
+<a href=#606 id=606 data-nosnippet>606</a>    ///
+<a href=#607 id=607 data-nosnippet>607</a>    /// For ECDHE, the encoding required is defined in
+<a href=#608 id=608 data-nosnippet>608</a>    /// [RFC8446 section 4.2.8.2](https://www.rfc-editor.org/rfc/rfc8446#section-4.2.8.2).
+<a href=#609 id=609 data-nosnippet>609</a>    ///
+<a href=#610 id=610 data-nosnippet>610</a>    /// For FFDHE, the encoding required is defined in
+<a href=#611 id=611 data-nosnippet>611</a>    /// [RFC8446 section 4.2.8.1](https://www.rfc-editor.org/rfc/rfc8446#section-4.2.8.1).
+<a href=#612 id=612 data-nosnippet>612</a>    </span><span class="kw">fn </span>pub_key(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>[u8];
+<a href=#613 id=613 data-nosnippet>613</a>
+<a href=#614 id=614 data-nosnippet>614</a>    <span class="doccomment">/// FFDHE group the `ActiveKeyExchange` is operating in.
+<a href=#615 id=615 data-nosnippet>615</a>    ///
+<a href=#616 id=616 data-nosnippet>616</a>    /// Return `None` if this group is not a FFDHE one.
+<a href=#617 id=617 data-nosnippet>617</a>    ///
+<a href=#618 id=618 data-nosnippet>618</a>    /// The default implementation calls `FfdheGroup::from_named_group`: this function
+<a href=#619 id=619 data-nosnippet>619</a>    /// is extremely linker-unfriendly so it is recommended all key exchange implementers
+<a href=#620 id=620 data-nosnippet>620</a>    /// provide this function.
+<a href=#621 id=621 data-nosnippet>621</a>    ///
+<a href=#622 id=622 data-nosnippet>622</a>    /// `rustls::ffdhe_groups` contains suitable values to return from this,
+<a href=#623 id=623 data-nosnippet>623</a>    /// for example [`rustls::ffdhe_groups::FFDHE2048`][crate::ffdhe_groups::FFDHE2048].
+<a href=#624 id=624 data-nosnippet>624</a>    </span><span class="kw">fn </span>ffdhe_group(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;FfdheGroup&lt;<span class="lifetime">'static</span>&gt;&gt; {
+<a href=#625 id=625 data-nosnippet>625</a>        <span class="attr">#[allow(deprecated)]
+<a href=#626 id=626 data-nosnippet>626</a>        </span>FfdheGroup::from_named_group(<span class="self">self</span>.group())
+<a href=#627 id=627 data-nosnippet>627</a>    }
+<a href=#628 id=628 data-nosnippet>628</a>
+<a href=#629 id=629 data-nosnippet>629</a>    <span class="doccomment">/// Return the group being used.
+<a href=#630 id=630 data-nosnippet>630</a>    </span><span class="kw">fn </span>group(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; NamedGroup;
+<a href=#631 id=631 data-nosnippet>631</a>}
+<a href=#632 id=632 data-nosnippet>632</a>
+<a href=#633 id=633 data-nosnippet>633</a><span class="doccomment">/// The result from [`SupportedKxGroup::start_and_complete()`].
+<a href=#634 id=634 data-nosnippet>634</a></span><span class="kw">pub struct </span>CompletedKeyExchange {
+<a href=#635 id=635 data-nosnippet>635</a>    <span class="doccomment">/// Which group was used.
+<a href=#636 id=636 data-nosnippet>636</a>    </span><span class="kw">pub </span>group: NamedGroup,
 <a href=#637 id=637 data-nosnippet>637</a>
-<a href=#638 id=638 data-nosnippet>638</a><span class="doccomment">/// The result from [`ActiveKeyExchange::complete`] or [`ActiveKeyExchange::complete_hybrid_component`].
-<a href=#639 id=639 data-nosnippet>639</a></span><span class="kw">pub struct </span>SharedSecret {
-<a href=#640 id=640 data-nosnippet>640</a>    buf: Vec&lt;u8&gt;,
-<a href=#641 id=641 data-nosnippet>641</a>    offset: usize,
-<a href=#642 id=642 data-nosnippet>642</a>}
-<a href=#643 id=643 data-nosnippet>643</a>
-<a href=#644 id=644 data-nosnippet>644</a><span class="kw">impl </span>SharedSecret {
-<a href=#645 id=645 data-nosnippet>645</a>    <span class="doccomment">/// Returns the shared secret as a slice of bytes.
-<a href=#646 id=646 data-nosnippet>646</a>    </span><span class="kw">pub fn </span>secret_bytes(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>[u8] {
-<a href=#647 id=647 data-nosnippet>647</a>        <span class="kw-2">&amp;</span><span class="self">self</span>.buf[<span class="self">self</span>.offset..]
-<a href=#648 id=648 data-nosnippet>648</a>    }
-<a href=#649 id=649 data-nosnippet>649</a>
-<a href=#650 id=650 data-nosnippet>650</a>    <span class="doccomment">/// Removes leading zeros from `secret_bytes()` by adjusting the `offset`.
-<a href=#651 id=651 data-nosnippet>651</a>    ///
-<a href=#652 id=652 data-nosnippet>652</a>    /// This function does not re-allocate.
-<a href=#653 id=653 data-nosnippet>653</a>    </span><span class="kw">fn </span>strip_leading_zeros(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
-<a href=#654 id=654 data-nosnippet>654</a>        <span class="kw">let </span>start = <span class="self">self
-<a href=#655 id=655 data-nosnippet>655</a>            </span>.secret_bytes()
-<a href=#656 id=656 data-nosnippet>656</a>            .iter()
-<a href=#657 id=657 data-nosnippet>657</a>            .enumerate()
-<a href=#658 id=658 data-nosnippet>658</a>            .find(|(_i, x)| <span class="kw-2">**</span>x != <span class="number">0</span>)
-<a href=#659 id=659 data-nosnippet>659</a>            .map(|(i, _x)| i)
-<a href=#660 id=660 data-nosnippet>660</a>            .unwrap_or(<span class="self">self</span>.secret_bytes().len());
-<a href=#661 id=661 data-nosnippet>661</a>        <span class="self">self</span>.offset += start;
-<a href=#662 id=662 data-nosnippet>662</a>    }
-<a href=#663 id=663 data-nosnippet>663</a>}
-<a href=#664 id=664 data-nosnippet>664</a>
-<a href=#665 id=665 data-nosnippet>665</a><span class="kw">impl </span>Drop <span class="kw">for </span>SharedSecret {
-<a href=#666 id=666 data-nosnippet>666</a>    <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
-<a href=#667 id=667 data-nosnippet>667</a>        <span class="self">self</span>.buf.zeroize();
-<a href=#668 id=668 data-nosnippet>668</a>    }
-<a href=#669 id=669 data-nosnippet>669</a>}
-<a href=#670 id=670 data-nosnippet>670</a>
-<a href=#671 id=671 data-nosnippet>671</a><span class="kw">impl </span>From&lt;<span class="kw-2">&amp;</span>[u8]&gt; <span class="kw">for </span>SharedSecret {
-<a href=#672 id=672 data-nosnippet>672</a>    <span class="kw">fn </span>from(source: <span class="kw-2">&amp;</span>[u8]) -&gt; <span class="self">Self </span>{
-<a href=#673 id=673 data-nosnippet>673</a>        <span class="self">Self </span>{
-<a href=#674 id=674 data-nosnippet>674</a>            buf: source.to_vec(),
-<a href=#675 id=675 data-nosnippet>675</a>            offset: <span class="number">0</span>,
-<a href=#676 id=676 data-nosnippet>676</a>        }
-<a href=#677 id=677 data-nosnippet>677</a>    }
-<a href=#678 id=678 data-nosnippet>678</a>}
-<a href=#679 id=679 data-nosnippet>679</a>
-<a href=#680 id=680 data-nosnippet>680</a><span class="kw">impl </span>From&lt;Vec&lt;u8&gt;&gt; <span class="kw">for </span>SharedSecret {
-<a href=#681 id=681 data-nosnippet>681</a>    <span class="kw">fn </span>from(buf: Vec&lt;u8&gt;) -&gt; <span class="self">Self </span>{
-<a href=#682 id=682 data-nosnippet>682</a>        <span class="self">Self </span>{ buf, offset: <span class="number">0 </span>}
-<a href=#683 id=683 data-nosnippet>683</a>    }
-<a href=#684 id=684 data-nosnippet>684</a>}
-<a href=#685 id=685 data-nosnippet>685</a>
-<a href=#686 id=686 data-nosnippet>686</a><span class="doccomment">/// This function returns a [`CryptoProvider`] that uses
-<a href=#687 id=687 data-nosnippet>687</a>/// FIPS140-3-approved cryptography.
-<a href=#688 id=688 data-nosnippet>688</a>///
-<a href=#689 id=689 data-nosnippet>689</a>/// Using this function expresses in your code that you require
-<a href=#690 id=690 data-nosnippet>690</a>/// FIPS-approved cryptography, and will not compile if you make
-<a href=#691 id=691 data-nosnippet>691</a>/// a mistake with cargo features.
-<a href=#692 id=692 data-nosnippet>692</a>///
-<a href=#693 id=693 data-nosnippet>693</a>/// See our [FIPS documentation](crate::manual::_06_fips) for
-<a href=#694 id=694 data-nosnippet>694</a>/// more detail.
+<a href=#638 id=638 data-nosnippet>638</a>    <span class="doccomment">/// Our key share (sometimes a public key).
+<a href=#639 id=639 data-nosnippet>639</a>    </span><span class="kw">pub </span>pub_key: Vec&lt;u8&gt;,
+<a href=#640 id=640 data-nosnippet>640</a>
+<a href=#641 id=641 data-nosnippet>641</a>    <span class="doccomment">/// The computed shared secret.
+<a href=#642 id=642 data-nosnippet>642</a>    </span><span class="kw">pub </span>secret: SharedSecret,
+<a href=#643 id=643 data-nosnippet>643</a>}
+<a href=#644 id=644 data-nosnippet>644</a>
+<a href=#645 id=645 data-nosnippet>645</a><span class="doccomment">/// The result from [`ActiveKeyExchange::complete`] or [`ActiveKeyExchange::complete_hybrid_component`].
+<a href=#646 id=646 data-nosnippet>646</a></span><span class="kw">pub struct </span>SharedSecret {
+<a href=#647 id=647 data-nosnippet>647</a>    buf: Vec&lt;u8&gt;,
+<a href=#648 id=648 data-nosnippet>648</a>    offset: usize,
+<a href=#649 id=649 data-nosnippet>649</a>}
+<a href=#650 id=650 data-nosnippet>650</a>
+<a href=#651 id=651 data-nosnippet>651</a><span class="kw">impl </span>SharedSecret {
+<a href=#652 id=652 data-nosnippet>652</a>    <span class="doccomment">/// Returns the shared secret as a slice of bytes.
+<a href=#653 id=653 data-nosnippet>653</a>    </span><span class="kw">pub fn </span>secret_bytes(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="kw-2">&amp;</span>[u8] {
+<a href=#654 id=654 data-nosnippet>654</a>        <span class="kw-2">&amp;</span><span class="self">self</span>.buf[<span class="self">self</span>.offset..]
+<a href=#655 id=655 data-nosnippet>655</a>    }
+<a href=#656 id=656 data-nosnippet>656</a>
+<a href=#657 id=657 data-nosnippet>657</a>    <span class="doccomment">/// Removes leading zeros from `secret_bytes()` by adjusting the `offset`.
+<a href=#658 id=658 data-nosnippet>658</a>    ///
+<a href=#659 id=659 data-nosnippet>659</a>    /// This function does not re-allocate.
+<a href=#660 id=660 data-nosnippet>660</a>    </span><span class="kw">fn </span>strip_leading_zeros(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+<a href=#661 id=661 data-nosnippet>661</a>        <span class="kw">let </span>start = <span class="self">self
+<a href=#662 id=662 data-nosnippet>662</a>            </span>.secret_bytes()
+<a href=#663 id=663 data-nosnippet>663</a>            .iter()
+<a href=#664 id=664 data-nosnippet>664</a>            .enumerate()
+<a href=#665 id=665 data-nosnippet>665</a>            .find(|(_i, x)| <span class="kw-2">**</span>x != <span class="number">0</span>)
+<a href=#666 id=666 data-nosnippet>666</a>            .map(|(i, _x)| i)
+<a href=#667 id=667 data-nosnippet>667</a>            .unwrap_or(<span class="self">self</span>.secret_bytes().len());
+<a href=#668 id=668 data-nosnippet>668</a>        <span class="self">self</span>.offset += start;
+<a href=#669 id=669 data-nosnippet>669</a>    }
+<a href=#670 id=670 data-nosnippet>670</a>}
+<a href=#671 id=671 data-nosnippet>671</a>
+<a href=#672 id=672 data-nosnippet>672</a><span class="kw">impl </span>Drop <span class="kw">for </span>SharedSecret {
+<a href=#673 id=673 data-nosnippet>673</a>    <span class="kw">fn </span>drop(<span class="kw-2">&amp;mut </span><span class="self">self</span>) {
+<a href=#674 id=674 data-nosnippet>674</a>        <span class="self">self</span>.buf.zeroize();
+<a href=#675 id=675 data-nosnippet>675</a>    }
+<a href=#676 id=676 data-nosnippet>676</a>}
+<a href=#677 id=677 data-nosnippet>677</a>
+<a href=#678 id=678 data-nosnippet>678</a><span class="kw">impl </span>From&lt;<span class="kw-2">&amp;</span>[u8]&gt; <span class="kw">for </span>SharedSecret {
+<a href=#679 id=679 data-nosnippet>679</a>    <span class="kw">fn </span>from(source: <span class="kw-2">&amp;</span>[u8]) -&gt; <span class="self">Self </span>{
+<a href=#680 id=680 data-nosnippet>680</a>        <span class="self">Self </span>{
+<a href=#681 id=681 data-nosnippet>681</a>            buf: source.to_vec(),
+<a href=#682 id=682 data-nosnippet>682</a>            offset: <span class="number">0</span>,
+<a href=#683 id=683 data-nosnippet>683</a>        }
+<a href=#684 id=684 data-nosnippet>684</a>    }
+<a href=#685 id=685 data-nosnippet>685</a>}
+<a href=#686 id=686 data-nosnippet>686</a>
+<a href=#687 id=687 data-nosnippet>687</a><span class="kw">impl </span>From&lt;Vec&lt;u8&gt;&gt; <span class="kw">for </span>SharedSecret {
+<a href=#688 id=688 data-nosnippet>688</a>    <span class="kw">fn </span>from(buf: Vec&lt;u8&gt;) -&gt; <span class="self">Self </span>{
+<a href=#689 id=689 data-nosnippet>689</a>        <span class="self">Self </span>{ buf, offset: <span class="number">0 </span>}
+<a href=#690 id=690 data-nosnippet>690</a>    }
+<a href=#691 id=691 data-nosnippet>691</a>}
+<a href=#692 id=692 data-nosnippet>692</a>
+<a href=#693 id=693 data-nosnippet>693</a><span class="doccomment">/// This function returns a [`CryptoProvider`] that uses
+<a href=#694 id=694 data-nosnippet>694</a>/// FIPS140-3-approved cryptography.
 <a href=#695 id=695 data-nosnippet>695</a>///
-<a href=#696 id=696 data-nosnippet>696</a>/// Install this as the process-default provider, like:
-<a href=#697 id=697 data-nosnippet>697</a>///
-<a href=#698 id=698 data-nosnippet>698</a>/// ```rust
-<a href=#699 id=699 data-nosnippet>699</a>/// # #[cfg(feature = "fips")] {
-<a href=#700 id=700 data-nosnippet>700</a>/// rustls::crypto::default_fips_provider().install_default()
-<a href=#701 id=701 data-nosnippet>701</a>///     .expect("default provider already set elsewhere");
-<a href=#702 id=702 data-nosnippet>702</a>/// # }
-<a href=#703 id=703 data-nosnippet>703</a>/// ```
+<a href=#696 id=696 data-nosnippet>696</a>/// Using this function expresses in your code that you require
+<a href=#697 id=697 data-nosnippet>697</a>/// FIPS-approved cryptography, and will not compile if you make
+<a href=#698 id=698 data-nosnippet>698</a>/// a mistake with cargo features.
+<a href=#699 id=699 data-nosnippet>699</a>///
+<a href=#700 id=700 data-nosnippet>700</a>/// See our [FIPS documentation](crate::manual::_06_fips) for
+<a href=#701 id=701 data-nosnippet>701</a>/// more detail.
+<a href=#702 id=702 data-nosnippet>702</a>///
+<a href=#703 id=703 data-nosnippet>703</a>/// Install this as the process-default provider, like:
 <a href=#704 id=704 data-nosnippet>704</a>///
-<a href=#705 id=705 data-nosnippet>705</a>/// You can also use this explicitly, like:
-<a href=#706 id=706 data-nosnippet>706</a>///
-<a href=#707 id=707 data-nosnippet>707</a>/// ```rust
-<a href=#708 id=708 data-nosnippet>708</a>/// # #[cfg(feature = "fips")] {
-<a href=#709 id=709 data-nosnippet>709</a>/// # let root_store = rustls::RootCertStore::empty();
-<a href=#710 id=710 data-nosnippet>710</a>/// let config = rustls::ClientConfig::builder_with_provider(
-<a href=#711 id=711 data-nosnippet>711</a>///         rustls::crypto::default_fips_provider().into()
-<a href=#712 id=712 data-nosnippet>712</a>///     )
-<a href=#713 id=713 data-nosnippet>713</a>///     .with_safe_default_protocol_versions()
-<a href=#714 id=714 data-nosnippet>714</a>///     .unwrap()
-<a href=#715 id=715 data-nosnippet>715</a>///     .with_root_certificates(root_store)
-<a href=#716 id=716 data-nosnippet>716</a>///     .with_no_client_auth();
-<a href=#717 id=717 data-nosnippet>717</a>/// # }
-<a href=#718 id=718 data-nosnippet>718</a>/// ```
-<a href=#719 id=719 data-nosnippet>719</a></span><span class="attr">#[cfg(all(feature = <span class="string">"aws_lc_rs"</span>, any(feature = <span class="string">"fips"</span>, rustls_docsrs)))]
-<a href=#720 id=720 data-nosnippet>720</a>#[cfg_attr(rustls_docsrs, doc(cfg(feature = <span class="string">"fips"</span>)))]
-<a href=#721 id=721 data-nosnippet>721</a></span><span class="kw">pub fn </span>default_fips_provider() -&gt; CryptoProvider {
-<a href=#722 id=722 data-nosnippet>722</a>    aws_lc_rs::default_provider()
-<a href=#723 id=723 data-nosnippet>723</a>}
-<a href=#724 id=724 data-nosnippet>724</a>
-<a href=#725 id=725 data-nosnippet>725</a><span class="kw">mod </span>static_default {
-<a href=#726 id=726 data-nosnippet>726</a>    <span class="attr">#[cfg(not(feature = <span class="string">"std"</span>))]
-<a href=#727 id=727 data-nosnippet>727</a>    </span><span class="kw">use </span>alloc::boxed::Box;
-<a href=#728 id=728 data-nosnippet>728</a>    <span class="attr">#[cfg(feature = <span class="string">"std"</span>)]
-<a href=#729 id=729 data-nosnippet>729</a>    </span><span class="kw">use </span>std::sync::OnceLock;
-<a href=#730 id=730 data-nosnippet>730</a>
-<a href=#731 id=731 data-nosnippet>731</a>    <span class="attr">#[cfg(not(feature = <span class="string">"std"</span>))]
-<a href=#732 id=732 data-nosnippet>732</a>    </span><span class="kw">use </span>once_cell::race::OnceBox;
-<a href=#733 id=733 data-nosnippet>733</a>
-<a href=#734 id=734 data-nosnippet>734</a>    <span class="kw">use </span><span class="kw">super</span>::CryptoProvider;
-<a href=#735 id=735 data-nosnippet>735</a>    <span class="kw">use </span><span class="kw">crate</span>::sync::Arc;
-<a href=#736 id=736 data-nosnippet>736</a>
-<a href=#737 id=737 data-nosnippet>737</a>    <span class="attr">#[cfg(feature = <span class="string">"std"</span>)]
-<a href=#738 id=738 data-nosnippet>738</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>install_default(
-<a href=#739 id=739 data-nosnippet>739</a>        default_provider: CryptoProvider,
-<a href=#740 id=740 data-nosnippet>740</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), Arc&lt;CryptoProvider&gt;&gt; {
-<a href=#741 id=741 data-nosnippet>741</a>        PROCESS_DEFAULT_PROVIDER.set(Arc::new(default_provider))
-<a href=#742 id=742 data-nosnippet>742</a>    }
+<a href=#705 id=705 data-nosnippet>705</a>/// ```rust
+<a href=#706 id=706 data-nosnippet>706</a>/// # #[cfg(feature = "fips")] {
+<a href=#707 id=707 data-nosnippet>707</a>/// rustls::crypto::default_fips_provider().install_default()
+<a href=#708 id=708 data-nosnippet>708</a>///     .expect("default provider already set elsewhere");
+<a href=#709 id=709 data-nosnippet>709</a>/// # }
+<a href=#710 id=710 data-nosnippet>710</a>/// ```
+<a href=#711 id=711 data-nosnippet>711</a>///
+<a href=#712 id=712 data-nosnippet>712</a>/// You can also use this explicitly, like:
+<a href=#713 id=713 data-nosnippet>713</a>///
+<a href=#714 id=714 data-nosnippet>714</a>/// ```rust
+<a href=#715 id=715 data-nosnippet>715</a>/// # #[cfg(feature = "fips")] {
+<a href=#716 id=716 data-nosnippet>716</a>/// # let root_store = rustls::RootCertStore::empty();
+<a href=#717 id=717 data-nosnippet>717</a>/// let config = rustls::ClientConfig::builder_with_provider(
+<a href=#718 id=718 data-nosnippet>718</a>///         rustls::crypto::default_fips_provider().into()
+<a href=#719 id=719 data-nosnippet>719</a>///     )
+<a href=#720 id=720 data-nosnippet>720</a>///     .with_safe_default_protocol_versions()
+<a href=#721 id=721 data-nosnippet>721</a>///     .unwrap()
+<a href=#722 id=722 data-nosnippet>722</a>///     .with_root_certificates(root_store)
+<a href=#723 id=723 data-nosnippet>723</a>///     .with_no_client_auth();
+<a href=#724 id=724 data-nosnippet>724</a>/// # }
+<a href=#725 id=725 data-nosnippet>725</a>/// ```
+<a href=#726 id=726 data-nosnippet>726</a></span><span class="attr">#[cfg(all(feature = <span class="string">"aws_lc_rs"</span>, any(feature = <span class="string">"fips"</span>, rustls_docsrs)))]
+<a href=#727 id=727 data-nosnippet>727</a>#[cfg_attr(rustls_docsrs, doc(cfg(feature = <span class="string">"fips"</span>)))]
+<a href=#728 id=728 data-nosnippet>728</a></span><span class="kw">pub fn </span>default_fips_provider() -&gt; CryptoProvider {
+<a href=#729 id=729 data-nosnippet>729</a>    aws_lc_rs::default_provider()
+<a href=#730 id=730 data-nosnippet>730</a>}
+<a href=#731 id=731 data-nosnippet>731</a>
+<a href=#732 id=732 data-nosnippet>732</a><span class="kw">mod </span>static_default {
+<a href=#733 id=733 data-nosnippet>733</a>    <span class="attr">#[cfg(not(feature = <span class="string">"std"</span>))]
+<a href=#734 id=734 data-nosnippet>734</a>    </span><span class="kw">use </span>alloc::boxed::Box;
+<a href=#735 id=735 data-nosnippet>735</a>    <span class="attr">#[cfg(feature = <span class="string">"std"</span>)]
+<a href=#736 id=736 data-nosnippet>736</a>    </span><span class="kw">use </span>std::sync::OnceLock;
+<a href=#737 id=737 data-nosnippet>737</a>
+<a href=#738 id=738 data-nosnippet>738</a>    <span class="attr">#[cfg(not(feature = <span class="string">"std"</span>))]
+<a href=#739 id=739 data-nosnippet>739</a>    </span><span class="kw">use </span>once_cell::race::OnceBox;
+<a href=#740 id=740 data-nosnippet>740</a>
+<a href=#741 id=741 data-nosnippet>741</a>    <span class="kw">use </span><span class="kw">super</span>::CryptoProvider;
+<a href=#742 id=742 data-nosnippet>742</a>    <span class="kw">use </span><span class="kw">crate</span>::sync::Arc;
 <a href=#743 id=743 data-nosnippet>743</a>
-<a href=#744 id=744 data-nosnippet>744</a>    <span class="attr">#[cfg(not(feature = <span class="string">"std"</span>))]
+<a href=#744 id=744 data-nosnippet>744</a>    <span class="attr">#[cfg(feature = <span class="string">"std"</span>)]
 <a href=#745 id=745 data-nosnippet>745</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>install_default(
 <a href=#746 id=746 data-nosnippet>746</a>        default_provider: CryptoProvider,
 <a href=#747 id=747 data-nosnippet>747</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), Arc&lt;CryptoProvider&gt;&gt; {
-<a href=#748 id=748 data-nosnippet>748</a>        PROCESS_DEFAULT_PROVIDER
-<a href=#749 id=749 data-nosnippet>749</a>            .set(Box::new(Arc::new(default_provider)))
-<a href=#750 id=750 data-nosnippet>750</a>            .map_err(|e| <span class="kw-2">*</span>e)
-<a href=#751 id=751 data-nosnippet>751</a>    }
-<a href=#752 id=752 data-nosnippet>752</a>
-<a href=#753 id=753 data-nosnippet>753</a>    <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>get_default() -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'static </span>Arc&lt;CryptoProvider&gt;&gt; {
-<a href=#754 id=754 data-nosnippet>754</a>        PROCESS_DEFAULT_PROVIDER.get()
-<a href=#755 id=755 data-nosnippet>755</a>    }
-<a href=#756 id=756 data-nosnippet>756</a>
-<a href=#757 id=757 data-nosnippet>757</a>    <span class="attr">#[cfg(feature = <span class="string">"std"</span>)]
-<a href=#758 id=758 data-nosnippet>758</a>    </span><span class="kw">static </span>PROCESS_DEFAULT_PROVIDER: OnceLock&lt;Arc&lt;CryptoProvider&gt;&gt; = OnceLock::new();
-<a href=#759 id=759 data-nosnippet>759</a>    <span class="attr">#[cfg(not(feature = <span class="string">"std"</span>))]
-<a href=#760 id=760 data-nosnippet>760</a>    </span><span class="kw">static </span>PROCESS_DEFAULT_PROVIDER: OnceBox&lt;Arc&lt;CryptoProvider&gt;&gt; = OnceBox::new();
-<a href=#761 id=761 data-nosnippet>761</a>}
-<a href=#762 id=762 data-nosnippet>762</a>
-<a href=#763 id=763 data-nosnippet>763</a><span class="attr">#[cfg(test)]
-<a href=#764 id=764 data-nosnippet>764</a></span><span class="kw">mod </span>tests {
-<a href=#765 id=765 data-nosnippet>765</a>    <span class="kw">use </span>std::vec;
-<a href=#766 id=766 data-nosnippet>766</a>
-<a href=#767 id=767 data-nosnippet>767</a>    <span class="kw">use </span><span class="kw">super</span>::SharedSecret;
-<a href=#768 id=768 data-nosnippet>768</a>
-<a href=#769 id=769 data-nosnippet>769</a>    <span class="attr">#[test]
-<a href=#770 id=770 data-nosnippet>770</a>    </span><span class="kw">fn </span>test_shared_secret_strip_leading_zeros() {
-<a href=#771 id=771 data-nosnippet>771</a>        <span class="kw">let </span>test_cases = [
-<a href=#772 id=772 data-nosnippet>772</a>            (<span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">1</span>], <span class="macro">vec!</span>[<span class="number">1</span>]),
-<a href=#773 id=773 data-nosnippet>773</a>            (<span class="macro">vec!</span>[<span class="number">1</span>], <span class="macro">vec!</span>[<span class="number">1</span>]),
-<a href=#774 id=774 data-nosnippet>774</a>            (<span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">0</span>, <span class="number">2</span>], <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">0</span>, <span class="number">2</span>]),
-<a href=#775 id=775 data-nosnippet>775</a>            (<span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>], <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>]),
-<a href=#776 id=776 data-nosnippet>776</a>            (<span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>], <span class="macro">vec!</span>[]),
-<a href=#777 id=777 data-nosnippet>777</a>            (<span class="macro">vec!</span>[], <span class="macro">vec!</span>[]),
-<a href=#778 id=778 data-nosnippet>778</a>        ];
-<a href=#779 id=779 data-nosnippet>779</a>        <span class="kw">for </span>(buf, expected) <span class="kw">in </span>test_cases {
-<a href=#780 id=780 data-nosnippet>780</a>            <span class="kw">let </span><span class="kw-2">mut </span>secret = SharedSecret::from(<span class="kw-2">&amp;</span>buf[..]);
-<a href=#781 id=781 data-nosnippet>781</a>            <span class="macro">assert_eq!</span>(secret.secret_bytes(), buf);
-<a href=#782 id=782 data-nosnippet>782</a>            secret.strip_leading_zeros();
-<a href=#783 id=783 data-nosnippet>783</a>            <span class="macro">assert_eq!</span>(secret.secret_bytes(), expected);
-<a href=#784 id=784 data-nosnippet>784</a>        }
-<a href=#785 id=785 data-nosnippet>785</a>    }
-<a href=#786 id=786 data-nosnippet>786</a>}
+<a href=#748 id=748 data-nosnippet>748</a>        PROCESS_DEFAULT_PROVIDER.set(Arc::new(default_provider))
+<a href=#749 id=749 data-nosnippet>749</a>    }
+<a href=#750 id=750 data-nosnippet>750</a>
+<a href=#751 id=751 data-nosnippet>751</a>    <span class="attr">#[cfg(not(feature = <span class="string">"std"</span>))]
+<a href=#752 id=752 data-nosnippet>752</a>    </span><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>install_default(
+<a href=#753 id=753 data-nosnippet>753</a>        default_provider: CryptoProvider,
+<a href=#754 id=754 data-nosnippet>754</a>    ) -&gt; <span class="prelude-ty">Result</span>&lt;(), Arc&lt;CryptoProvider&gt;&gt; {
+<a href=#755 id=755 data-nosnippet>755</a>        PROCESS_DEFAULT_PROVIDER
+<a href=#756 id=756 data-nosnippet>756</a>            .set(Box::new(Arc::new(default_provider)))
+<a href=#757 id=757 data-nosnippet>757</a>            .map_err(|e| <span class="kw-2">*</span>e)
+<a href=#758 id=758 data-nosnippet>758</a>    }
+<a href=#759 id=759 data-nosnippet>759</a>
+<a href=#760 id=760 data-nosnippet>760</a>    <span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">fn </span>get_default() -&gt; <span class="prelude-ty">Option</span>&lt;<span class="kw-2">&amp;</span><span class="lifetime">'static </span>Arc&lt;CryptoProvider&gt;&gt; {
+<a href=#761 id=761 data-nosnippet>761</a>        PROCESS_DEFAULT_PROVIDER.get()
+<a href=#762 id=762 data-nosnippet>762</a>    }
+<a href=#763 id=763 data-nosnippet>763</a>
+<a href=#764 id=764 data-nosnippet>764</a>    <span class="attr">#[cfg(feature = <span class="string">"std"</span>)]
+<a href=#765 id=765 data-nosnippet>765</a>    </span><span class="kw">static </span>PROCESS_DEFAULT_PROVIDER: OnceLock&lt;Arc&lt;CryptoProvider&gt;&gt; = OnceLock::new();
+<a href=#766 id=766 data-nosnippet>766</a>    <span class="attr">#[cfg(not(feature = <span class="string">"std"</span>))]
+<a href=#767 id=767 data-nosnippet>767</a>    </span><span class="kw">static </span>PROCESS_DEFAULT_PROVIDER: OnceBox&lt;Arc&lt;CryptoProvider&gt;&gt; = OnceBox::new();
+<a href=#768 id=768 data-nosnippet>768</a>}
+<a href=#769 id=769 data-nosnippet>769</a>
+<a href=#770 id=770 data-nosnippet>770</a><span class="attr">#[cfg(test)]
+<a href=#771 id=771 data-nosnippet>771</a></span><span class="kw">mod </span>tests {
+<a href=#772 id=772 data-nosnippet>772</a>    <span class="kw">use </span>std::vec;
+<a href=#773 id=773 data-nosnippet>773</a>
+<a href=#774 id=774 data-nosnippet>774</a>    <span class="kw">use </span><span class="kw">super</span>::SharedSecret;
+<a href=#775 id=775 data-nosnippet>775</a>
+<a href=#776 id=776 data-nosnippet>776</a>    <span class="attr">#[test]
+<a href=#777 id=777 data-nosnippet>777</a>    </span><span class="kw">fn </span>test_shared_secret_strip_leading_zeros() {
+<a href=#778 id=778 data-nosnippet>778</a>        <span class="kw">let </span>test_cases = [
+<a href=#779 id=779 data-nosnippet>779</a>            (<span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">1</span>], <span class="macro">vec!</span>[<span class="number">1</span>]),
+<a href=#780 id=780 data-nosnippet>780</a>            (<span class="macro">vec!</span>[<span class="number">1</span>], <span class="macro">vec!</span>[<span class="number">1</span>]),
+<a href=#781 id=781 data-nosnippet>781</a>            (<span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">0</span>, <span class="number">2</span>], <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">0</span>, <span class="number">2</span>]),
+<a href=#782 id=782 data-nosnippet>782</a>            (<span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">0</span>, <span class="number">1</span>, <span class="number">2</span>], <span class="macro">vec!</span>[<span class="number">1</span>, <span class="number">2</span>]),
+<a href=#783 id=783 data-nosnippet>783</a>            (<span class="macro">vec!</span>[<span class="number">0</span>, <span class="number">0</span>, <span class="number">0</span>], <span class="macro">vec!</span>[]),
+<a href=#784 id=784 data-nosnippet>784</a>            (<span class="macro">vec!</span>[], <span class="macro">vec!</span>[]),
+<a href=#785 id=785 data-nosnippet>785</a>        ];
+<a href=#786 id=786 data-nosnippet>786</a>        <span class="kw">for </span>(buf, expected) <span class="kw">in </span>test_cases {
+<a href=#787 id=787 data-nosnippet>787</a>            <span class="kw">let </span><span class="kw-2">mut </span>secret = SharedSecret::from(<span class="kw-2">&amp;</span>buf[..]);
+<a href=#788 id=788 data-nosnippet>788</a>            <span class="macro">assert_eq!</span>(secret.secret_bytes(), buf);
+<a href=#789 id=789 data-nosnippet>789</a>            secret.strip_leading_zeros();
+<a href=#790 id=790 data-nosnippet>790</a>            <span class="macro">assert_eq!</span>(secret.secret_bytes(), expected);
+<a href=#791 id=791 data-nosnippet>791</a>        }
+<a href=#792 id=792 data-nosnippet>792</a>    }
+<a href=#793 id=793 data-nosnippet>793</a>}
 </code></pre></div></section></main></body></html>

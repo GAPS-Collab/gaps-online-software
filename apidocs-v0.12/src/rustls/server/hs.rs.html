@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-0.23.48/src/server/hs.rs`."><title>hs.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="rustls" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">rustls/server/</div>hs.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">use </span>alloc::borrow::ToOwned;
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `/home/runner/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/rustls-0.23.49/src/server/hs.rs`."><title>hs.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../../" data-static-root-path="../../../static.files/" data-current-crate="rustls" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../../static.files/storage-41dd4d93.js"></script><script defer src="../../../static.files/src-script-813739b1.js"></script><script defer src="../../../src-files.js"></script><script defer src="../../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../../static.files/favicon-044be391.svg"></head><body class="rustdoc src"><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">rustls/server/</div>hs.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="kw">use </span>alloc::borrow::ToOwned;
 <a href=#2 id=2 data-nosnippet>2</a><span class="kw">use </span>alloc::boxed::Box;
 <a href=#3 id=3 data-nosnippet>3</a><span class="kw">use </span>alloc::vec::Vec;
 <a href=#4 id=4 data-nosnippet>4</a>
@@ -567,7 +567,7 @@
 <a href=#567 id=567 data-nosnippet>567</a>                .provider
 <a href=#568 id=568 data-nosnippet>568</a>                .kx_groups
 <a href=#569 id=569 data-nosnippet>569</a>                .iter()
-<a href=#570 id=570 data-nosnippet>570</a>                .find(|skxg| {
+<a href=#570 id=570 data-nosnippet>570</a>                .find(|&amp;&amp;skxg| {
 <a href=#571 id=571 data-nosnippet>571</a>                    skxg.usable_for_version(selected_version) &amp;&amp; skxg.name() == <span class="kw-2">*</span>offered_group
 <a href=#572 id=572 data-nosnippet>572</a>                });
 <a href=#573 id=573 data-nosnippet>573</a>
@@ -581,206 +581,217 @@
 <a href=#581 id=581 data-nosnippet>581</a>                }
 <a href=#582 id=582 data-nosnippet>582</a>            }
 <a href=#583 id=583 data-nosnippet>583</a>
-<a href=#584 id=584 data-nosnippet>584</a>            supported_groups.push(supported);
-<a href=#585 id=585 data-nosnippet>585</a>        }
-<a href=#586 id=586 data-nosnippet>586</a>
-<a href=#587 id=587 data-nosnippet>587</a>        <span class="kw">let </span>first_supported_dhe_kxg = <span class="kw">if </span>selected_version == ProtocolVersion::TLSv1_2 {
-<a href=#588 id=588 data-nosnippet>588</a>            <span class="comment">// https://datatracker.ietf.org/doc/html/rfc7919#section-4 (paragraph 2)
-<a href=#589 id=589 data-nosnippet>589</a>            </span><span class="kw">let </span>first_supported_dhe_kxg = <span class="self">self
-<a href=#590 id=590 data-nosnippet>590</a>                </span>.config
-<a href=#591 id=591 data-nosnippet>591</a>                .provider
-<a href=#592 id=592 data-nosnippet>592</a>                .kx_groups
-<a href=#593 id=593 data-nosnippet>593</a>                .iter()
-<a href=#594 id=594 data-nosnippet>594</a>                .find(|skxg| skxg.name().key_exchange_algorithm() == KeyExchangeAlgorithm::DHE);
-<a href=#595 id=595 data-nosnippet>595</a>            ffdhe_possible |= !ffdhe_offered &amp;&amp; first_supported_dhe_kxg.is_some();
-<a href=#596 id=596 data-nosnippet>596</a>            first_supported_dhe_kxg
-<a href=#597 id=597 data-nosnippet>597</a>        } <span class="kw">else </span>{
-<a href=#598 id=598 data-nosnippet>598</a>            <span class="comment">// In TLS1.3, the server may only directly negotiate a group.
-<a href=#599 id=599 data-nosnippet>599</a>            </span><span class="prelude-val">None
-<a href=#600 id=600 data-nosnippet>600</a>        </span>};
-<a href=#601 id=601 data-nosnippet>601</a>
-<a href=#602 id=602 data-nosnippet>602</a>        <span class="kw">if </span>!ecdhe_possible &amp;&amp; !ffdhe_possible {
-<a href=#603 id=603 data-nosnippet>603</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(PeerIncompatible::NoKxGroupsInCommon);
-<a href=#604 id=604 data-nosnippet>604</a>        }
-<a href=#605 id=605 data-nosnippet>605</a>
-<a href=#606 id=606 data-nosnippet>606</a>        <span class="kw">let </span><span class="kw-2">mut </span>suitable_suites_iter = <span class="self">self
-<a href=#607 id=607 data-nosnippet>607</a>            </span>.config
-<a href=#608 id=608 data-nosnippet>608</a>            .provider
-<a href=#609 id=609 data-nosnippet>609</a>            .cipher_suites
-<a href=#610 id=610 data-nosnippet>610</a>            .iter()
-<a href=#611 id=611 data-nosnippet>611</a>            .filter(|suite| {
-<a href=#612 id=612 data-nosnippet>612</a>                <span class="comment">// Reduce our supported ciphersuites by the certified key's algorithm.
-<a href=#613 id=613 data-nosnippet>613</a>                </span>suite.usable_for_signature_algorithm(sig_key_algorithm)
-<a href=#614 id=614 data-nosnippet>614</a>                <span class="comment">// And version
-<a href=#615 id=615 data-nosnippet>615</a>                </span>&amp;&amp; suite.version().version == selected_version
-<a href=#616 id=616 data-nosnippet>616</a>                <span class="comment">// And protocol
-<a href=#617 id=617 data-nosnippet>617</a>                </span>&amp;&amp; suite.usable_for_protocol(protocol)
-<a href=#618 id=618 data-nosnippet>618</a>                <span class="comment">// And support one of key exchange groups
-<a href=#619 id=619 data-nosnippet>619</a>                </span>&amp;&amp; (ecdhe_possible &amp;&amp; suite.usable_for_kx_algorithm(KeyExchangeAlgorithm::ECDHE)
-<a href=#620 id=620 data-nosnippet>620</a>                || ffdhe_possible &amp;&amp; suite.usable_for_kx_algorithm(KeyExchangeAlgorithm::DHE))
-<a href=#621 id=621 data-nosnippet>621</a>            });
-<a href=#622 id=622 data-nosnippet>622</a>
-<a href=#623 id=623 data-nosnippet>623</a>        <span class="comment">// RFC 7919 (https://datatracker.ietf.org/doc/html/rfc7919#section-4) requires us to send
-<a href=#624 id=624 data-nosnippet>624</a>        // the InsufficientSecurity alert in case we don't recognize client's FFDHE groups (i.e.,
-<a href=#625 id=625 data-nosnippet>625</a>        // `suitable_suites` becomes empty). But that does not make a lot of sense (e.g., client
-<a href=#626 id=626 data-nosnippet>626</a>        // proposes FFDHE4096 and we only support FFDHE2048), so we ignore that requirement here,
-<a href=#627 id=627 data-nosnippet>627</a>        // and continue to send HandshakeFailure.
-<a href=#628 id=628 data-nosnippet>628</a>
-<a href=#629 id=629 data-nosnippet>629</a>        </span><span class="kw">let </span>suite = <span class="kw">if </span><span class="self">self</span>.config.ignore_client_order {
-<a href=#630 id=630 data-nosnippet>630</a>            suitable_suites_iter.find(|suite| client_suites.contains(<span class="kw-2">&amp;</span>suite.suite()))
-<a href=#631 id=631 data-nosnippet>631</a>        } <span class="kw">else </span>{
-<a href=#632 id=632 data-nosnippet>632</a>            <span class="kw">let </span>suitable_suites = suitable_suites_iter.collect::&lt;Vec&lt;<span class="kw">_</span>&gt;&gt;();
-<a href=#633 id=633 data-nosnippet>633</a>            client_suites
-<a href=#634 id=634 data-nosnippet>634</a>                .iter()
-<a href=#635 id=635 data-nosnippet>635</a>                .find_map(|client_suite| {
-<a href=#636 id=636 data-nosnippet>636</a>                    suitable_suites
-<a href=#637 id=637 data-nosnippet>637</a>                        .iter()
-<a href=#638 id=638 data-nosnippet>638</a>                        .find(|x| <span class="kw-2">*</span>client_suite == x.suite())
-<a href=#639 id=639 data-nosnippet>639</a>                })
-<a href=#640 id=640 data-nosnippet>640</a>                .copied()
-<a href=#641 id=641 data-nosnippet>641</a>        }
-<a href=#642 id=642 data-nosnippet>642</a>        .ok_or(PeerIncompatible::NoCipherSuitesInCommon)<span class="question-mark">?</span>;
-<a href=#643 id=643 data-nosnippet>643</a>
-<a href=#644 id=644 data-nosnippet>644</a>        <span class="comment">// Finally, choose a key exchange group that is compatible with the selected cipher
-<a href=#645 id=645 data-nosnippet>645</a>        // suite.
-<a href=#646 id=646 data-nosnippet>646</a>        </span><span class="kw">let </span>maybe_skxg = supported_groups
-<a href=#647 id=647 data-nosnippet>647</a>            .iter()
-<a href=#648 id=648 data-nosnippet>648</a>            .find_map(|maybe_skxg| <span class="kw">match </span>maybe_skxg {
-<a href=#649 id=649 data-nosnippet>649</a>                <span class="prelude-val">Some</span>(skxg) =&gt; suite
-<a href=#650 id=650 data-nosnippet>650</a>                    .usable_for_kx_algorithm(skxg.name().key_exchange_algorithm())
-<a href=#651 id=651 data-nosnippet>651</a>                    .then_some(<span class="kw-2">*</span>skxg),
-<a href=#652 id=652 data-nosnippet>652</a>                <span class="prelude-val">None </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#653 id=653 data-nosnippet>653</a>            });
-<a href=#654 id=654 data-nosnippet>654</a>
-<a href=#655 id=655 data-nosnippet>655</a>        <span class="kw">if </span>selected_version == ProtocolVersion::TLSv1_3 {
-<a href=#656 id=656 data-nosnippet>656</a>            <span class="comment">// This unwrap is structurally guaranteed by the early return for `!ffdhe_possible &amp;&amp; !ecdhe_possible`
-<a href=#657 id=657 data-nosnippet>657</a>            </span><span class="kw">return </span><span class="prelude-val">Ok</span>((<span class="kw-2">*</span>suite, <span class="kw-2">*</span>maybe_skxg.unwrap()));
-<a href=#658 id=658 data-nosnippet>658</a>        }
-<a href=#659 id=659 data-nosnippet>659</a>
-<a href=#660 id=660 data-nosnippet>660</a>        <span class="comment">// For TLS1.2, the server can unilaterally choose a DHE group if it has one and
-<a href=#661 id=661 data-nosnippet>661</a>        // there was no better option.
-<a href=#662 id=662 data-nosnippet>662</a>        </span><span class="kw">match </span>maybe_skxg {
-<a href=#663 id=663 data-nosnippet>663</a>            <span class="prelude-val">Some</span>(skxg) =&gt; <span class="prelude-val">Ok</span>((<span class="kw-2">*</span>suite, <span class="kw-2">*</span>skxg)),
-<a href=#664 id=664 data-nosnippet>664</a>            <span class="prelude-val">None </span><span class="kw">if </span>suite.usable_for_kx_algorithm(KeyExchangeAlgorithm::DHE) =&gt; {
-<a href=#665 id=665 data-nosnippet>665</a>                <span class="comment">// If kx for the selected cipher suite is DHE and no DHE groups are specified in the extension,
-<a href=#666 id=666 data-nosnippet>666</a>                // the server is free to choose DHE params, we choose the first DHE kx group of the provider.
-<a href=#667 id=667 data-nosnippet>667</a>                </span><span class="kw">if let </span><span class="prelude-val">Some</span>(server_selected_ffdhe_skxg) = first_supported_dhe_kxg {
-<a href=#668 id=668 data-nosnippet>668</a>                    <span class="prelude-val">Ok</span>((<span class="kw-2">*</span>suite, <span class="kw-2">*</span>server_selected_ffdhe_skxg))
-<a href=#669 id=669 data-nosnippet>669</a>                } <span class="kw">else </span>{
-<a href=#670 id=670 data-nosnippet>670</a>                    <span class="prelude-val">Err</span>(PeerIncompatible::NoKxGroupsInCommon)
-<a href=#671 id=671 data-nosnippet>671</a>                }
-<a href=#672 id=672 data-nosnippet>672</a>            }
-<a href=#673 id=673 data-nosnippet>673</a>            <span class="prelude-val">None </span>=&gt; <span class="prelude-val">Err</span>(PeerIncompatible::NoKxGroupsInCommon),
-<a href=#674 id=674 data-nosnippet>674</a>        }
-<a href=#675 id=675 data-nosnippet>675</a>    }
-<a href=#676 id=676 data-nosnippet>676</a>}
-<a href=#677 id=677 data-nosnippet>677</a>
-<a href=#678 id=678 data-nosnippet>678</a><span class="kw">pub</span>(<span class="kw">super</span>) <span class="kw">struct </span>PreviousClientHello {
-<a href=#679 id=679 data-nosnippet>679</a>    <span class="kw">pub</span>(<span class="kw">super</span>) offered_psk: bool,
-<a href=#680 id=680 data-nosnippet>680</a>    <span class="kw">pub</span>(<span class="kw">super</span>) suite: CipherSuite,
-<a href=#681 id=681 data-nosnippet>681</a>}
-<a href=#682 id=682 data-nosnippet>682</a>
-<a href=#683 id=683 data-nosnippet>683</a><span class="kw">impl </span>State&lt;ServerConnectionData&gt; <span class="kw">for </span>ExpectClientHello {
-<a href=#684 id=684 data-nosnippet>684</a>    <span class="kw">fn </span>handle&lt;<span class="lifetime">'m</span>&gt;(
-<a href=#685 id=685 data-nosnippet>685</a>        <span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;,
-<a href=#686 id=686 data-nosnippet>686</a>        cx: <span class="kw-2">&amp;mut </span>ServerContext&lt;<span class="lifetime">'_</span>&gt;,
-<a href=#687 id=687 data-nosnippet>687</a>        m: Message&lt;<span class="lifetime">'m</span>&gt;,
-<a href=#688 id=688 data-nosnippet>688</a>    ) -&gt; NextStateOrError&lt;<span class="lifetime">'m</span>&gt;
-<a href=#689 id=689 data-nosnippet>689</a>    <span class="kw">where
-<a href=#690 id=690 data-nosnippet>690</a>        </span><span class="self">Self</span>: <span class="lifetime">'m</span>,
-<a href=#691 id=691 data-nosnippet>691</a>    {
-<a href=#692 id=692 data-nosnippet>692</a>        <span class="kw">let </span>(client_hello, sig_schemes) =
-<a href=#693 id=693 data-nosnippet>693</a>            process_client_hello(<span class="kw-2">&amp;</span>m, <span class="self">self</span>.previous_hello.is_some(), cx)<span class="question-mark">?</span>;
-<a href=#694 id=694 data-nosnippet>694</a>        <span class="self">self</span>.with_certified_key(sig_schemes, client_hello, <span class="kw-2">&amp;</span>m, cx)
-<a href=#695 id=695 data-nosnippet>695</a>    }
-<a href=#696 id=696 data-nosnippet>696</a>
-<a href=#697 id=697 data-nosnippet>697</a>    <span class="kw">fn </span>into_owned(<span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;) -&gt; NextState&lt;<span class="lifetime">'static</span>&gt; {
-<a href=#698 id=698 data-nosnippet>698</a>        <span class="self">self
-<a href=#699 id=699 data-nosnippet>699</a>    </span>}
-<a href=#700 id=700 data-nosnippet>700</a>}
-<a href=#701 id=701 data-nosnippet>701</a>
-<a href=#702 id=702 data-nosnippet>702</a><span class="doccomment">/// Configuration-independent validation of a `ClientHello` message.
-<a href=#703 id=703 data-nosnippet>703</a>///
-<a href=#704 id=704 data-nosnippet>704</a>/// This represents the first part of the `ClientHello` handling, where we do all validation that
-<a href=#705 id=705 data-nosnippet>705</a>/// doesn't depend on a `ServerConfig` being available and extract everything needed to build a
-<a href=#706 id=706 data-nosnippet>706</a>/// [`ClientHello`] value for a [`ResolvesServerCert`].
-<a href=#707 id=707 data-nosnippet>707</a>///
-<a href=#708 id=708 data-nosnippet>708</a>/// Note that this will modify `data.sni` even if config or certificate resolution fail.
-<a href=#709 id=709 data-nosnippet>709</a>///
-<a href=#710 id=710 data-nosnippet>710</a>/// [`ResolvesServerCert`]: crate::server::ResolvesServerCert
-<a href=#711 id=711 data-nosnippet>711</a></span><span class="kw">pub</span>(<span class="kw">super</span>) <span class="kw">fn </span>process_client_hello&lt;<span class="lifetime">'m</span>&gt;(
-<a href=#712 id=712 data-nosnippet>712</a>    m: <span class="kw-2">&amp;</span><span class="lifetime">'m </span>Message&lt;<span class="lifetime">'m</span>&gt;,
-<a href=#713 id=713 data-nosnippet>713</a>    done_retry: bool,
-<a href=#714 id=714 data-nosnippet>714</a>    cx: <span class="kw-2">&amp;mut </span>ServerContext&lt;<span class="lifetime">'_</span>&gt;,
-<a href=#715 id=715 data-nosnippet>715</a>) -&gt; <span class="prelude-ty">Result</span>&lt;(<span class="kw-2">&amp;</span><span class="lifetime">'m </span>ClientHelloPayload, Vec&lt;SignatureScheme&gt;), Error&gt; {
-<a href=#716 id=716 data-nosnippet>716</a>    <span class="kw">let </span>client_hello =
-<a href=#717 id=717 data-nosnippet>717</a>        <span class="macro">require_handshake_msg!</span>(m, HandshakeType::ClientHello, HandshakePayload::ClientHello)<span class="question-mark">?</span>;
-<a href=#718 id=718 data-nosnippet>718</a>    <span class="macro">trace!</span>(<span class="string">"we got a clienthello {client_hello:?}"</span>);
-<a href=#719 id=719 data-nosnippet>719</a>
-<a href=#720 id=720 data-nosnippet>720</a>    <span class="kw">if </span>!client_hello
-<a href=#721 id=721 data-nosnippet>721</a>        .compression_methods
-<a href=#722 id=722 data-nosnippet>722</a>        .contains(<span class="kw-2">&amp;</span>Compression::Null)
-<a href=#723 id=723 data-nosnippet>723</a>    {
-<a href=#724 id=724 data-nosnippet>724</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(cx.common.send_fatal_alert(
-<a href=#725 id=725 data-nosnippet>725</a>            AlertDescription::IllegalParameter,
-<a href=#726 id=726 data-nosnippet>726</a>            PeerIncompatible::NullCompressionRequired,
-<a href=#727 id=727 data-nosnippet>727</a>        ));
-<a href=#728 id=728 data-nosnippet>728</a>    }
-<a href=#729 id=729 data-nosnippet>729</a>
-<a href=#730 id=730 data-nosnippet>730</a>    <span class="comment">// No handshake messages should follow this one in this flight.
-<a href=#731 id=731 data-nosnippet>731</a>    </span>cx.common.check_aligned_handshake()<span class="question-mark">?</span>;
-<a href=#732 id=732 data-nosnippet>732</a>
-<a href=#733 id=733 data-nosnippet>733</a>    <span class="comment">// Extract and validate the SNI DNS name, if any, before giving it to
-<a href=#734 id=734 data-nosnippet>734</a>    // the cert resolver. In particular, if it is invalid then we should
-<a href=#735 id=735 data-nosnippet>735</a>    // send an Illegal Parameter alert instead of the Internal Error alert
-<a href=#736 id=736 data-nosnippet>736</a>    // (or whatever) that we'd send if this were checked later or in a
-<a href=#737 id=737 data-nosnippet>737</a>    // different way.
-<a href=#738 id=738 data-nosnippet>738</a>    //
-<a href=#739 id=739 data-nosnippet>739</a>    // [RFC6066][] specifies that literal IP addresses are illegal in
-<a href=#740 id=740 data-nosnippet>740</a>    // `ServerName`s with a `name_type` of `host_name`.
-<a href=#741 id=741 data-nosnippet>741</a>    //
-<a href=#742 id=742 data-nosnippet>742</a>    // Some clients incorrectly send such extensions: we choose to
-<a href=#743 id=743 data-nosnippet>743</a>    // successfully parse these (into `ServerNamePayload::IpAddress`)
-<a href=#744 id=744 data-nosnippet>744</a>    // but then act like the client sent no `server_name` extension.
-<a href=#745 id=745 data-nosnippet>745</a>    //
-<a href=#746 id=746 data-nosnippet>746</a>    // [RFC6066]: https://datatracker.ietf.org/doc/html/rfc6066#section-3
-<a href=#747 id=747 data-nosnippet>747</a>    </span><span class="kw">let </span>sni = <span class="kw">match </span><span class="kw-2">&amp;</span>client_hello.server_name {
-<a href=#748 id=748 data-nosnippet>748</a>        <span class="prelude-val">Some</span>(ServerNamePayload::SingleDnsName(dns_name)) =&gt; <span class="prelude-val">Some</span>(dns_name.to_lowercase_owned()),
-<a href=#749 id=749 data-nosnippet>749</a>        <span class="prelude-val">Some</span>(ServerNamePayload::IpAddress) =&gt; <span class="prelude-val">None</span>,
-<a href=#750 id=750 data-nosnippet>750</a>        <span class="prelude-val">Some</span>(ServerNamePayload::Invalid) =&gt; {
-<a href=#751 id=751 data-nosnippet>751</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(cx.common.send_fatal_alert(
-<a href=#752 id=752 data-nosnippet>752</a>                AlertDescription::IllegalParameter,
-<a href=#753 id=753 data-nosnippet>753</a>                PeerMisbehaved::ServerNameMustContainOneHostName,
-<a href=#754 id=754 data-nosnippet>754</a>            ));
-<a href=#755 id=755 data-nosnippet>755</a>        }
-<a href=#756 id=756 data-nosnippet>756</a>        <span class="prelude-val">None </span>=&gt; <span class="prelude-val">None</span>,
-<a href=#757 id=757 data-nosnippet>757</a>    };
-<a href=#758 id=758 data-nosnippet>758</a>
-<a href=#759 id=759 data-nosnippet>759</a>    <span class="comment">// save only the first SNI
-<a href=#760 id=760 data-nosnippet>760</a>    </span><span class="kw">if let </span>(<span class="prelude-val">Some</span>(sni), <span class="bool-val">false</span>) = (<span class="kw-2">&amp;</span>sni, done_retry) {
-<a href=#761 id=761 data-nosnippet>761</a>        <span class="comment">// Save the SNI into the session.
-<a href=#762 id=762 data-nosnippet>762</a>        // The SNI hostname is immutable once set.
-<a href=#763 id=763 data-nosnippet>763</a>        </span><span class="macro">assert!</span>(cx.data.sni.is_none());
-<a href=#764 id=764 data-nosnippet>764</a>        cx.data.sni = <span class="prelude-val">Some</span>(sni.clone());
-<a href=#765 id=765 data-nosnippet>765</a>    } <span class="kw">else if </span>cx.data.sni != sni {
-<a href=#766 id=766 data-nosnippet>766</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(PeerMisbehaved::ServerNameDifferedOnRetry.into());
-<a href=#767 id=767 data-nosnippet>767</a>    }
-<a href=#768 id=768 data-nosnippet>768</a>
-<a href=#769 id=769 data-nosnippet>769</a>    <span class="kw">let </span>sig_schemes = client_hello
-<a href=#770 id=770 data-nosnippet>770</a>        .signature_schemes
-<a href=#771 id=771 data-nosnippet>771</a>        .as_ref()
-<a href=#772 id=772 data-nosnippet>772</a>        .ok_or_else(|| {
-<a href=#773 id=773 data-nosnippet>773</a>            cx.common.send_fatal_alert(
-<a href=#774 id=774 data-nosnippet>774</a>                AlertDescription::HandshakeFailure,
-<a href=#775 id=775 data-nosnippet>775</a>                PeerIncompatible::SignatureAlgorithmsExtensionRequired,
-<a href=#776 id=776 data-nosnippet>776</a>            )
-<a href=#777 id=777 data-nosnippet>777</a>        })<span class="question-mark">?</span>;
-<a href=#778 id=778 data-nosnippet>778</a>
-<a href=#779 id=779 data-nosnippet>779</a>    <span class="prelude-val">Ok</span>((client_hello, sig_schemes.to_owned()))
-<a href=#780 id=780 data-nosnippet>780</a>}
-<a href=#781 id=781 data-nosnippet>781</a>
-<a href=#782 id=782 data-nosnippet>782</a><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">enum </span>HandshakeHashOrBuffer {
-<a href=#783 id=783 data-nosnippet>783</a>    Buffer(HandshakeHashBuffer),
-<a href=#784 id=784 data-nosnippet>784</a>    Hash(HandshakeHash),
-<a href=#785 id=785 data-nosnippet>785</a>}
+<a href=#584 id=584 data-nosnippet>584</a>            <span class="kw">if let </span><span class="prelude-val">Some</span>(<span class="kw-2">&amp;</span>supported) = supported {
+<a href=#585 id=585 data-nosnippet>585</a>                supported_groups.push(supported);
+<a href=#586 id=586 data-nosnippet>586</a>            }
+<a href=#587 id=587 data-nosnippet>587</a>        }
+<a href=#588 id=588 data-nosnippet>588</a>
+<a href=#589 id=589 data-nosnippet>589</a>        <span class="kw">let </span>first_supported_dhe_kxg = <span class="kw">if </span>selected_version == ProtocolVersion::TLSv1_2 {
+<a href=#590 id=590 data-nosnippet>590</a>            <span class="comment">// https://datatracker.ietf.org/doc/html/rfc7919#section-4 (paragraph 2)
+<a href=#591 id=591 data-nosnippet>591</a>            </span><span class="kw">let </span>first_supported_dhe_kxg = <span class="self">self
+<a href=#592 id=592 data-nosnippet>592</a>                </span>.config
+<a href=#593 id=593 data-nosnippet>593</a>                .provider
+<a href=#594 id=594 data-nosnippet>594</a>                .kx_groups
+<a href=#595 id=595 data-nosnippet>595</a>                .iter()
+<a href=#596 id=596 data-nosnippet>596</a>                .find(|skxg| skxg.name().key_exchange_algorithm() == KeyExchangeAlgorithm::DHE);
+<a href=#597 id=597 data-nosnippet>597</a>            ffdhe_possible |= !ffdhe_offered &amp;&amp; first_supported_dhe_kxg.is_some();
+<a href=#598 id=598 data-nosnippet>598</a>            first_supported_dhe_kxg
+<a href=#599 id=599 data-nosnippet>599</a>        } <span class="kw">else </span>{
+<a href=#600 id=600 data-nosnippet>600</a>            <span class="comment">// In TLS1.3, the server may only directly negotiate a group.
+<a href=#601 id=601 data-nosnippet>601</a>            </span><span class="prelude-val">None
+<a href=#602 id=602 data-nosnippet>602</a>        </span>};
+<a href=#603 id=603 data-nosnippet>603</a>
+<a href=#604 id=604 data-nosnippet>604</a>        <span class="kw">if </span>!ecdhe_possible &amp;&amp; !ffdhe_possible {
+<a href=#605 id=605 data-nosnippet>605</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(PeerIncompatible::NoKxGroupsInCommon);
+<a href=#606 id=606 data-nosnippet>606</a>        }
+<a href=#607 id=607 data-nosnippet>607</a>
+<a href=#608 id=608 data-nosnippet>608</a>        <span class="kw">let </span><span class="kw-2">mut </span>suitable_suites_iter = <span class="self">self
+<a href=#609 id=609 data-nosnippet>609</a>            </span>.config
+<a href=#610 id=610 data-nosnippet>610</a>            .provider
+<a href=#611 id=611 data-nosnippet>611</a>            .cipher_suites
+<a href=#612 id=612 data-nosnippet>612</a>            .iter()
+<a href=#613 id=613 data-nosnippet>613</a>            .filter(|suite| {
+<a href=#614 id=614 data-nosnippet>614</a>                <span class="comment">// Reduce our supported ciphersuites by the certified key's algorithm.
+<a href=#615 id=615 data-nosnippet>615</a>                </span>suite.usable_for_signature_algorithm(sig_key_algorithm)
+<a href=#616 id=616 data-nosnippet>616</a>                <span class="comment">// And version
+<a href=#617 id=617 data-nosnippet>617</a>                </span>&amp;&amp; suite.version().version == selected_version
+<a href=#618 id=618 data-nosnippet>618</a>                <span class="comment">// And protocol
+<a href=#619 id=619 data-nosnippet>619</a>                </span>&amp;&amp; suite.usable_for_protocol(protocol)
+<a href=#620 id=620 data-nosnippet>620</a>                <span class="comment">// And support one of key exchange groups
+<a href=#621 id=621 data-nosnippet>621</a>                </span>&amp;&amp; (ecdhe_possible &amp;&amp; suite.usable_for_kx_algorithm(KeyExchangeAlgorithm::ECDHE)
+<a href=#622 id=622 data-nosnippet>622</a>                || ffdhe_possible &amp;&amp; suite.usable_for_kx_algorithm(KeyExchangeAlgorithm::DHE))
+<a href=#623 id=623 data-nosnippet>623</a>            });
+<a href=#624 id=624 data-nosnippet>624</a>
+<a href=#625 id=625 data-nosnippet>625</a>        <span class="comment">// RFC 7919 (https://datatracker.ietf.org/doc/html/rfc7919#section-4) requires us to send
+<a href=#626 id=626 data-nosnippet>626</a>        // the InsufficientSecurity alert in case we don't recognize client's FFDHE groups (i.e.,
+<a href=#627 id=627 data-nosnippet>627</a>        // `suitable_suites` becomes empty). But that does not make a lot of sense (e.g., client
+<a href=#628 id=628 data-nosnippet>628</a>        // proposes FFDHE4096 and we only support FFDHE2048), so we ignore that requirement here,
+<a href=#629 id=629 data-nosnippet>629</a>        // and continue to send HandshakeFailure.
+<a href=#630 id=630 data-nosnippet>630</a>
+<a href=#631 id=631 data-nosnippet>631</a>        </span><span class="kw">let </span>suite = <span class="kw">if </span><span class="self">self</span>.config.ignore_client_order {
+<a href=#632 id=632 data-nosnippet>632</a>            suitable_suites_iter.find(|suite| client_suites.contains(<span class="kw-2">&amp;</span>suite.suite()))
+<a href=#633 id=633 data-nosnippet>633</a>        } <span class="kw">else </span>{
+<a href=#634 id=634 data-nosnippet>634</a>            <span class="kw">let </span>suitable_suites = suitable_suites_iter.collect::&lt;Vec&lt;<span class="kw">_</span>&gt;&gt;();
+<a href=#635 id=635 data-nosnippet>635</a>            client_suites
+<a href=#636 id=636 data-nosnippet>636</a>                .iter()
+<a href=#637 id=637 data-nosnippet>637</a>                .find_map(|client_suite| {
+<a href=#638 id=638 data-nosnippet>638</a>                    suitable_suites
+<a href=#639 id=639 data-nosnippet>639</a>                        .iter()
+<a href=#640 id=640 data-nosnippet>640</a>                        .find(|x| <span class="kw-2">*</span>client_suite == x.suite())
+<a href=#641 id=641 data-nosnippet>641</a>                })
+<a href=#642 id=642 data-nosnippet>642</a>                .copied()
+<a href=#643 id=643 data-nosnippet>643</a>        }
+<a href=#644 id=644 data-nosnippet>644</a>        .ok_or(PeerIncompatible::NoCipherSuitesInCommon)<span class="question-mark">?</span>;
+<a href=#645 id=645 data-nosnippet>645</a>
+<a href=#646 id=646 data-nosnippet>646</a>        <span class="comment">// Finally, choose a key exchange group that is compatible with the selected cipher suite.
+<a href=#647 id=647 data-nosnippet>647</a>        // Determine the preferred key exchange group based on our preference ranking.
+<a href=#648 id=648 data-nosnippet>648</a>        </span><span class="kw">let </span><span class="kw-2">mut </span>preferred_group = <span class="prelude-val">None</span>::&lt;<span class="kw-2">&amp;</span><span class="lifetime">'static </span><span class="kw">dyn </span>SupportedKxGroup&gt;;
+<a href=#649 id=649 data-nosnippet>649</a>        supported_groups.retain(|<span class="kw-2">&amp;</span>skxg| {
+<a href=#650 id=650 data-nosnippet>650</a>            <span class="kw">if </span>!suite.usable_for_kx_algorithm(skxg.name().key_exchange_algorithm()) {
+<a href=#651 id=651 data-nosnippet>651</a>                <span class="kw">return </span><span class="bool-val">false</span>;
+<a href=#652 id=652 data-nosnippet>652</a>            }
+<a href=#653 id=653 data-nosnippet>653</a>
+<a href=#654 id=654 data-nosnippet>654</a>            <span class="kw">match </span>preferred_group {
+<a href=#655 id=655 data-nosnippet>655</a>                <span class="comment">// Higher `rank()` means worse, so overwrite if `preferred` &gt; current `skxg`
+<a href=#656 id=656 data-nosnippet>656</a>                </span><span class="prelude-val">Some</span>(preferred) <span class="kw">if </span>preferred.name().rank() &gt; skxg.name().rank() =&gt; {
+<a href=#657 id=657 data-nosnippet>657</a>                    preferred_group = <span class="prelude-val">Some</span>(skxg)
+<a href=#658 id=658 data-nosnippet>658</a>                }
+<a href=#659 id=659 data-nosnippet>659</a>                <span class="prelude-val">None </span>=&gt; preferred_group = <span class="prelude-val">Some</span>(skxg),
+<a href=#660 id=660 data-nosnippet>660</a>                <span class="prelude-val">Some</span>(<span class="kw">_</span>) =&gt; {}
+<a href=#661 id=661 data-nosnippet>661</a>            }
+<a href=#662 id=662 data-nosnippet>662</a>
+<a href=#663 id=663 data-nosnippet>663</a>            <span class="bool-val">true
+<a href=#664 id=664 data-nosnippet>664</a>        </span>});
+<a href=#665 id=665 data-nosnippet>665</a>
+<a href=#666 id=666 data-nosnippet>666</a>        <span class="kw">let </span>skxg = preferred_group.or(supported_groups.first().copied());
+<a href=#667 id=667 data-nosnippet>667</a>        <span class="kw">if </span>selected_version == ProtocolVersion::TLSv1_3 {
+<a href=#668 id=668 data-nosnippet>668</a>            <span class="comment">// This unwrap is structurally guaranteed by the early return for `!ffdhe_possible &amp;&amp; !ecdhe_possible`
+<a href=#669 id=669 data-nosnippet>669</a>            </span><span class="kw">return </span><span class="prelude-val">Ok</span>((<span class="kw-2">*</span>suite, skxg.unwrap()));
+<a href=#670 id=670 data-nosnippet>670</a>        }
+<a href=#671 id=671 data-nosnippet>671</a>
+<a href=#672 id=672 data-nosnippet>672</a>        <span class="comment">// For TLS1.2, the server can unilaterally choose a DHE group if it has one and
+<a href=#673 id=673 data-nosnippet>673</a>        // there was no better option.
+<a href=#674 id=674 data-nosnippet>674</a>        </span><span class="kw">match </span>skxg {
+<a href=#675 id=675 data-nosnippet>675</a>            <span class="prelude-val">Some</span>(skxg) =&gt; <span class="prelude-val">Ok</span>((<span class="kw-2">*</span>suite, skxg)),
+<a href=#676 id=676 data-nosnippet>676</a>            <span class="prelude-val">None </span><span class="kw">if </span>suite.usable_for_kx_algorithm(KeyExchangeAlgorithm::DHE) =&gt; {
+<a href=#677 id=677 data-nosnippet>677</a>                <span class="comment">// If kx for the selected cipher suite is DHE and no DHE groups are specified in the extension,
+<a href=#678 id=678 data-nosnippet>678</a>                // the server is free to choose DHE params, we choose the first DHE kx group of the provider.
+<a href=#679 id=679 data-nosnippet>679</a>                </span><span class="kw">if let </span><span class="prelude-val">Some</span>(server_selected_ffdhe_skxg) = first_supported_dhe_kxg {
+<a href=#680 id=680 data-nosnippet>680</a>                    <span class="prelude-val">Ok</span>((<span class="kw-2">*</span>suite, <span class="kw-2">*</span>server_selected_ffdhe_skxg))
+<a href=#681 id=681 data-nosnippet>681</a>                } <span class="kw">else </span>{
+<a href=#682 id=682 data-nosnippet>682</a>                    <span class="prelude-val">Err</span>(PeerIncompatible::NoKxGroupsInCommon)
+<a href=#683 id=683 data-nosnippet>683</a>                }
+<a href=#684 id=684 data-nosnippet>684</a>            }
+<a href=#685 id=685 data-nosnippet>685</a>            <span class="prelude-val">None </span>=&gt; <span class="prelude-val">Err</span>(PeerIncompatible::NoKxGroupsInCommon),
+<a href=#686 id=686 data-nosnippet>686</a>        }
+<a href=#687 id=687 data-nosnippet>687</a>    }
+<a href=#688 id=688 data-nosnippet>688</a>}
+<a href=#689 id=689 data-nosnippet>689</a>
+<a href=#690 id=690 data-nosnippet>690</a><span class="kw">pub</span>(<span class="kw">super</span>) <span class="kw">struct </span>PreviousClientHello {
+<a href=#691 id=691 data-nosnippet>691</a>    <span class="kw">pub</span>(<span class="kw">super</span>) suite: CipherSuite,
+<a href=#692 id=692 data-nosnippet>692</a>}
+<a href=#693 id=693 data-nosnippet>693</a>
+<a href=#694 id=694 data-nosnippet>694</a><span class="kw">impl </span>State&lt;ServerConnectionData&gt; <span class="kw">for </span>ExpectClientHello {
+<a href=#695 id=695 data-nosnippet>695</a>    <span class="kw">fn </span>handle&lt;<span class="lifetime">'m</span>&gt;(
+<a href=#696 id=696 data-nosnippet>696</a>        <span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;,
+<a href=#697 id=697 data-nosnippet>697</a>        cx: <span class="kw-2">&amp;mut </span>ServerContext&lt;<span class="lifetime">'_</span>&gt;,
+<a href=#698 id=698 data-nosnippet>698</a>        m: Message&lt;<span class="lifetime">'m</span>&gt;,
+<a href=#699 id=699 data-nosnippet>699</a>    ) -&gt; NextStateOrError&lt;<span class="lifetime">'m</span>&gt;
+<a href=#700 id=700 data-nosnippet>700</a>    <span class="kw">where
+<a href=#701 id=701 data-nosnippet>701</a>        </span><span class="self">Self</span>: <span class="lifetime">'m</span>,
+<a href=#702 id=702 data-nosnippet>702</a>    {
+<a href=#703 id=703 data-nosnippet>703</a>        <span class="kw">let </span>(client_hello, sig_schemes) =
+<a href=#704 id=704 data-nosnippet>704</a>            process_client_hello(<span class="kw-2">&amp;</span>m, <span class="self">self</span>.previous_hello.is_some(), cx)<span class="question-mark">?</span>;
+<a href=#705 id=705 data-nosnippet>705</a>        <span class="self">self</span>.with_certified_key(sig_schemes, client_hello, <span class="kw-2">&amp;</span>m, cx)
+<a href=#706 id=706 data-nosnippet>706</a>    }
+<a href=#707 id=707 data-nosnippet>707</a>
+<a href=#708 id=708 data-nosnippet>708</a>    <span class="kw">fn </span>into_owned(<span class="self">self</span>: Box&lt;<span class="self">Self</span>&gt;) -&gt; NextState&lt;<span class="lifetime">'static</span>&gt; {
+<a href=#709 id=709 data-nosnippet>709</a>        <span class="self">self
+<a href=#710 id=710 data-nosnippet>710</a>    </span>}
+<a href=#711 id=711 data-nosnippet>711</a>}
+<a href=#712 id=712 data-nosnippet>712</a>
+<a href=#713 id=713 data-nosnippet>713</a><span class="doccomment">/// Configuration-independent validation of a `ClientHello` message.
+<a href=#714 id=714 data-nosnippet>714</a>///
+<a href=#715 id=715 data-nosnippet>715</a>/// This represents the first part of the `ClientHello` handling, where we do all validation that
+<a href=#716 id=716 data-nosnippet>716</a>/// doesn't depend on a `ServerConfig` being available and extract everything needed to build a
+<a href=#717 id=717 data-nosnippet>717</a>/// [`ClientHello`] value for a [`ResolvesServerCert`].
+<a href=#718 id=718 data-nosnippet>718</a>///
+<a href=#719 id=719 data-nosnippet>719</a>/// Note that this will modify `data.sni` even if config or certificate resolution fail.
+<a href=#720 id=720 data-nosnippet>720</a>///
+<a href=#721 id=721 data-nosnippet>721</a>/// [`ResolvesServerCert`]: crate::server::ResolvesServerCert
+<a href=#722 id=722 data-nosnippet>722</a></span><span class="kw">pub</span>(<span class="kw">super</span>) <span class="kw">fn </span>process_client_hello&lt;<span class="lifetime">'m</span>&gt;(
+<a href=#723 id=723 data-nosnippet>723</a>    m: <span class="kw-2">&amp;</span><span class="lifetime">'m </span>Message&lt;<span class="lifetime">'m</span>&gt;,
+<a href=#724 id=724 data-nosnippet>724</a>    done_retry: bool,
+<a href=#725 id=725 data-nosnippet>725</a>    cx: <span class="kw-2">&amp;mut </span>ServerContext&lt;<span class="lifetime">'_</span>&gt;,
+<a href=#726 id=726 data-nosnippet>726</a>) -&gt; <span class="prelude-ty">Result</span>&lt;(<span class="kw-2">&amp;</span><span class="lifetime">'m </span>ClientHelloPayload, Vec&lt;SignatureScheme&gt;), Error&gt; {
+<a href=#727 id=727 data-nosnippet>727</a>    <span class="kw">let </span>client_hello =
+<a href=#728 id=728 data-nosnippet>728</a>        <span class="macro">require_handshake_msg!</span>(m, HandshakeType::ClientHello, HandshakePayload::ClientHello)<span class="question-mark">?</span>;
+<a href=#729 id=729 data-nosnippet>729</a>    <span class="macro">trace!</span>(<span class="string">"we got a clienthello {client_hello:?}"</span>);
+<a href=#730 id=730 data-nosnippet>730</a>
+<a href=#731 id=731 data-nosnippet>731</a>    <span class="kw">if </span>!client_hello
+<a href=#732 id=732 data-nosnippet>732</a>        .compression_methods
+<a href=#733 id=733 data-nosnippet>733</a>        .contains(<span class="kw-2">&amp;</span>Compression::Null)
+<a href=#734 id=734 data-nosnippet>734</a>    {
+<a href=#735 id=735 data-nosnippet>735</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(cx.common.send_fatal_alert(
+<a href=#736 id=736 data-nosnippet>736</a>            AlertDescription::IllegalParameter,
+<a href=#737 id=737 data-nosnippet>737</a>            PeerIncompatible::NullCompressionRequired,
+<a href=#738 id=738 data-nosnippet>738</a>        ));
+<a href=#739 id=739 data-nosnippet>739</a>    }
+<a href=#740 id=740 data-nosnippet>740</a>
+<a href=#741 id=741 data-nosnippet>741</a>    <span class="comment">// No handshake messages should follow this one in this flight.
+<a href=#742 id=742 data-nosnippet>742</a>    </span>cx.common.check_aligned_handshake()<span class="question-mark">?</span>;
+<a href=#743 id=743 data-nosnippet>743</a>
+<a href=#744 id=744 data-nosnippet>744</a>    <span class="comment">// Extract and validate the SNI DNS name, if any, before giving it to
+<a href=#745 id=745 data-nosnippet>745</a>    // the cert resolver. In particular, if it is invalid then we should
+<a href=#746 id=746 data-nosnippet>746</a>    // send an Illegal Parameter alert instead of the Internal Error alert
+<a href=#747 id=747 data-nosnippet>747</a>    // (or whatever) that we'd send if this were checked later or in a
+<a href=#748 id=748 data-nosnippet>748</a>    // different way.
+<a href=#749 id=749 data-nosnippet>749</a>    //
+<a href=#750 id=750 data-nosnippet>750</a>    // [RFC6066][] specifies that literal IP addresses are illegal in
+<a href=#751 id=751 data-nosnippet>751</a>    // `ServerName`s with a `name_type` of `host_name`.
+<a href=#752 id=752 data-nosnippet>752</a>    //
+<a href=#753 id=753 data-nosnippet>753</a>    // Some clients incorrectly send such extensions: we choose to
+<a href=#754 id=754 data-nosnippet>754</a>    // successfully parse these (into `ServerNamePayload::IpAddress`)
+<a href=#755 id=755 data-nosnippet>755</a>    // but then act like the client sent no `server_name` extension.
+<a href=#756 id=756 data-nosnippet>756</a>    //
+<a href=#757 id=757 data-nosnippet>757</a>    // [RFC6066]: https://datatracker.ietf.org/doc/html/rfc6066#section-3
+<a href=#758 id=758 data-nosnippet>758</a>    </span><span class="kw">let </span>sni = <span class="kw">match </span><span class="kw-2">&amp;</span>client_hello.server_name {
+<a href=#759 id=759 data-nosnippet>759</a>        <span class="prelude-val">Some</span>(ServerNamePayload::SingleDnsName(dns_name)) =&gt; <span class="prelude-val">Some</span>(dns_name.to_lowercase_owned()),
+<a href=#760 id=760 data-nosnippet>760</a>        <span class="prelude-val">Some</span>(ServerNamePayload::IpAddress) =&gt; <span class="prelude-val">None</span>,
+<a href=#761 id=761 data-nosnippet>761</a>        <span class="prelude-val">Some</span>(ServerNamePayload::Invalid) =&gt; {
+<a href=#762 id=762 data-nosnippet>762</a>            <span class="kw">return </span><span class="prelude-val">Err</span>(cx.common.send_fatal_alert(
+<a href=#763 id=763 data-nosnippet>763</a>                AlertDescription::IllegalParameter,
+<a href=#764 id=764 data-nosnippet>764</a>                PeerMisbehaved::ServerNameMustContainOneHostName,
+<a href=#765 id=765 data-nosnippet>765</a>            ));
+<a href=#766 id=766 data-nosnippet>766</a>        }
+<a href=#767 id=767 data-nosnippet>767</a>        <span class="prelude-val">None </span>=&gt; <span class="prelude-val">None</span>,
+<a href=#768 id=768 data-nosnippet>768</a>    };
+<a href=#769 id=769 data-nosnippet>769</a>
+<a href=#770 id=770 data-nosnippet>770</a>    <span class="comment">// save only the first SNI
+<a href=#771 id=771 data-nosnippet>771</a>    </span><span class="kw">if let </span>(<span class="prelude-val">Some</span>(sni), <span class="bool-val">false</span>) = (<span class="kw-2">&amp;</span>sni, done_retry) {
+<a href=#772 id=772 data-nosnippet>772</a>        <span class="comment">// Save the SNI into the session.
+<a href=#773 id=773 data-nosnippet>773</a>        // The SNI hostname is immutable once set.
+<a href=#774 id=774 data-nosnippet>774</a>        </span><span class="macro">assert!</span>(cx.data.sni.is_none());
+<a href=#775 id=775 data-nosnippet>775</a>        cx.data.sni = <span class="prelude-val">Some</span>(sni.clone());
+<a href=#776 id=776 data-nosnippet>776</a>    } <span class="kw">else if </span>cx.data.sni != sni {
+<a href=#777 id=777 data-nosnippet>777</a>        <span class="kw">return </span><span class="prelude-val">Err</span>(PeerMisbehaved::ServerNameDifferedOnRetry.into());
+<a href=#778 id=778 data-nosnippet>778</a>    }
+<a href=#779 id=779 data-nosnippet>779</a>
+<a href=#780 id=780 data-nosnippet>780</a>    <span class="kw">let </span>sig_schemes = client_hello
+<a href=#781 id=781 data-nosnippet>781</a>        .signature_schemes
+<a href=#782 id=782 data-nosnippet>782</a>        .as_ref()
+<a href=#783 id=783 data-nosnippet>783</a>        .ok_or_else(|| {
+<a href=#784 id=784 data-nosnippet>784</a>            cx.common.send_fatal_alert(
+<a href=#785 id=785 data-nosnippet>785</a>                AlertDescription::HandshakeFailure,
+<a href=#786 id=786 data-nosnippet>786</a>                PeerIncompatible::SignatureAlgorithmsExtensionRequired,
+<a href=#787 id=787 data-nosnippet>787</a>            )
+<a href=#788 id=788 data-nosnippet>788</a>        })<span class="question-mark">?</span>;
+<a href=#789 id=789 data-nosnippet>789</a>
+<a href=#790 id=790 data-nosnippet>790</a>    <span class="prelude-val">Ok</span>((client_hello, sig_schemes.to_owned()))
+<a href=#791 id=791 data-nosnippet>791</a>}
+<a href=#792 id=792 data-nosnippet>792</a>
+<a href=#793 id=793 data-nosnippet>793</a><span class="kw">pub</span>(<span class="kw">crate</span>) <span class="kw">enum </span>HandshakeHashOrBuffer {
+<a href=#794 id=794 data-nosnippet>794</a>    Buffer(HandshakeHashBuffer),
+<a href=#795 id=795 data-nosnippet>795</a>    Hash(HandshakeHash),
+<a href=#796 id=796 data-nosnippet>796</a>}
 </code></pre></div></section></main></body></html>
